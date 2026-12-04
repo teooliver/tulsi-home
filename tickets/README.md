@@ -1,0 +1,46 @@
+# Tickets
+
+The backlog of work we might want to do on Tulsi later: features, fixes,
+refactors and ops chores. One Markdown file per Ticket.
+
+A Ticket is a piece of *development work on Tulsi*. It is not a Tulsi **Task**
+(the thing users create in the app; see [`GLOSSARY.md`](../GLOSSARY.md)).
+Keeping the two words apart avoids confusing "a Ticket to add Task labels" with
+a Task.
+
+## Naming
+
+```
+TUL-<number>-<short-kebab-title>.md
+```
+
+For example `TUL-001-fix-board-column-reorder.md`.
+
+- **`TUL`** is the prefix for every Ticket. One prefix, not one per repo,
+  because a Ticket can touch several repos (say, a backend endpoint plus the web
+  client screen). The `Repos` field says which.
+- **`<number>`** counts up from `001`, zero-padded to three digits so files sort
+  in order. Never reuse or renumber: once a number is given, it stays with that
+  Ticket even if the Ticket is dropped.
+- **`<short-kebab-title>`** is a few lowercase words, enough to recognise the
+  Ticket in a file list.
+
+To find the next number:
+
+```bash
+ls tickets | grep -o '^TUL-[0-9]*' | sort | tail -1
+```
+
+## Writing a Ticket
+
+Copy [`TEMPLATE.md`](./TEMPLATE.md), rename it, and fill it in. Keep the file
+when the Ticket is done or dropped: change its `Status` instead of deleting it,
+so its number and history stay.
+
+| Status | Meaning |
+|---|---|
+| `Backlog` | Something we might do. Not started. |
+| `Ready` | Clear enough to pick up: acceptance criteria are written. |
+| `In progress` | Someone is working on it. |
+| `Done` | All acceptance criteria are met. |
+| `Dropped` | Decided not to do it. Add a line saying why. |
