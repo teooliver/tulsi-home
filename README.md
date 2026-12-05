@@ -55,9 +55,36 @@ git clone git@github.com:teooliver/homelab-k3s.git homelab-k3s
 git clone https://github.com/teooliver/tulsi-grafana.git observability
 ```
 
-To run Tulsi locally, start the backend first (it serves the API on
-`http://localhost:8080`), then the web client (`http://localhost:5173`). See
-each repo's README for details.
+## Running Tulsi locally
+
+From this folder (needs Docker running, plus `cargo` and `pnpm`):
+
+```bash
+make up        # db → observability → backend → web, each waits for the previous one
+make status    # what's running
+make down      # stop everything, in reverse order
+```
+
+Each service also has its own targets: `make <service>-up`, `-down`,
+`-restart` and `-logs`, where `<service>` is `db`, `observability`, `backend`
+or `web`. Run `make help` to list them.
+
+| Service | What starts | URL |
+|---|---|---|
+| `db` | Postgres, test Postgres and Redis (backend's docker compose) | `:5432`, `:5433`, `:6379` |
+| `observability` | Grafana, Prometheus, Tempo, Loki and friends | http://localhost:3001 |
+| `backend` | `cargo run -p server` | http://localhost:8080/swagger-ui/ |
+| `web` | `pnpm dev` | http://localhost:5173 |
+
+The backend and web client run in the background. Their PIDs and logs go in
+`.run/` (gitignored). If observability is running when the backend starts, the
+backend also sends traces and metrics to it, and writes JSON logs to
+`observability/logs/backend.log` so they show up in Grafana. The backend runs
+with `COOKIE_SECURE=false` so the refresh cookie works over plain http. Set
+`COOKIE_SECURE=true` to change that.
+
+The logic lives in `scripts/services.sh`, which you can also call directly:
+`scripts/services.sh up backend`.
 
 ## Working with coding agents
 
