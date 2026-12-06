@@ -19,11 +19,15 @@ awake:
 - A check more often than every 5 minutes means Neon never sleeps. At 0.25 CU
   that is about 0.25 × 730 ≈ 182 CU-hours a month, so the database would stop
   partway through the month and the API would stop working.
-- Fly.io health checks in `fly.toml` (`[[http_service.checks]]`) and external
-  uptime monitors would both call it often.
+- External uptime monitors (UptimeRobot etc.) would call it every few
+  minutes. Railway's own health check is not a problem: it runs only while a
+  deploy goes live ([healthchecks](https://docs.railway.com/deployments/healthchecks)).
+  It would matter again if we moved to a host with continuous health checks
+  (Fly.io, Render).
 
 We want a second route that only says "the server process is up" and never
-touches the database, for platform health checks and uptime monitors. `/health`
+touches the database, for uptime monitors (and continuous platform health
+checks, if we ever have them). `/health`
 stays as the check that also covers the database, for when we actually want
 to know that.
 
@@ -34,13 +38,13 @@ to know that.
 - [ ] `GET /health` behaves as before.
 - [ ] An integration test in `crates/api/tests/` covers `/livez`.
 - [ ] `/livez` appears in the OpenAPI doc if `/health` does.
-- [ ] `docs/deployment.md` (Fly setup → Health check) says to point the Fly
-      check and any uptime monitor at `/livez`, and the endpoint table in
-      `AGENTS.md` lists it.
+- [ ] `docs/deployment.md` (Railway setup → Health check) says to point any
+      uptime monitor at `/livez`, and the endpoint table in `AGENTS.md` lists
+      it.
 
 ## Notes
 
-- Found while choosing a host for the backend. Fly.io + Neon was chosen; the
+- Found while choosing a host for the backend. Railway + Neon was chosen; the
   comparison is in `tulsi-rust-backend/docs/hosting-options.md` (section
   "Health checks and Neon wake-ups"), and the deployment steps in
   `docs/deployment.md`.
@@ -49,5 +53,4 @@ to know that.
   (`crates/api/src/lib.rs`).
 - The name `/livez` follows the Kubernetes convention. `/ping` or `/healthz`
   would work too; decide before starting.
-- Until this is done, a Fly config should use a TCP check or no check rather
-  than an HTTP check on `/health`.
+- Until this is done, don't point an uptime monitor at `/health`.
