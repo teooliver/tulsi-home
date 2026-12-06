@@ -1,6 +1,6 @@
 # TUL-005: Add a liveness route that doesn't query the database
 
-- **Status:** Backlog
+- **Status:** Done
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-06
 
@@ -33,12 +33,12 @@ to know that.
 
 ## Acceptance criteria
 
-- [ ] `GET /livez` returns `200 ok`, is public (no JWT), and runs no database
+- [x] `GET /livez` returns `200 ok`, is public (no JWT), and runs no database
       query.
-- [ ] `GET /health` behaves as before.
-- [ ] An integration test in `crates/api/tests/` covers `/livez`.
-- [ ] `/livez` appears in the OpenAPI doc if `/health` does.
-- [ ] `docs/deployment.md` (Railway setup → Health check) says to point any
+- [x] `GET /health` behaves as before.
+- [x] An integration test in `crates/api/tests/` covers `/livez`.
+- [x] `/livez` appears in the OpenAPI doc if `/health` does.
+- [x] `docs/deployment.md` (Railway setup → Health check) says to point any
       uptime monitor at `/livez`, and the endpoint table in `AGENTS.md` lists
       it.
 
@@ -51,6 +51,8 @@ to know that.
 - Put the handler next to `health_handler` in `crates/observability` (it needs
   no state), and register it in the public routes in `build_app()`
   (`crates/api/src/lib.rs`).
-- The name `/livez` follows the Kubernetes convention. `/ping` or `/healthz`
-  would work too; decide before starting.
-- Until this is done, don't point an uptime monitor at `/health`.
+- Named `/livez`, after the Kubernetes convention.
+- `/health` isn't in the OpenAPI doc, so `/livez` isn't either.
+- `crates/api/tests/http_health_test.rs` builds the app with a pool pointing at
+  a database that doesn't exist: `/livez` still answers `200 ok`, `/health`
+  answers `503`.
