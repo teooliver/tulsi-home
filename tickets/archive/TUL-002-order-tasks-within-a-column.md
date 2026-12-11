@@ -1,6 +1,6 @@
 # TUL-002: Let Users order the Tasks within a Column
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-05
 
@@ -37,11 +37,18 @@ for everyone who sees the Board and should survive a reload.
       Tasks in the same place or lose a Task from the Column.
 - [x] A migration gives existing Tasks a place in their Column matching today's
       order (oldest first).
-- [ ] The web client sends the drop place for drops inside a Column and between
+- [x] The web client sends the drop place for drops inside a Column and between
       Columns, and a reload shows the Tasks in the order the User left them.
 - [x] `GLOSSARY.md` names a Task's place in its Column (see Notes).
 - [x] Integration tests cover reordering within a Column, a Move with and
       without a place, and Tasks added or deleted around a reordered Column.
+
+## Done (2026-12-11)
+
+- tulsi-rust-backend: `feat/task-positions`, merged into `main`.
+- tulsi-web: `task-positions`, merged into `main`. A `409` reloads the Board,
+  and deleting a Column moves its Tasks one at a time so they keep their
+  order.
 
 ## Decisions (2026-12-11)
 
