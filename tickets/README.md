@@ -28,8 +28,10 @@ For example `TUL-001-fix-board-column-reorder.md`.
 To find the next number:
 
 ```bash
-ls tickets | grep -o '^TUL-[0-9]*' | sort | tail -1
+ls tickets tickets/archive | grep -o '^TUL-[0-9]*' | sort | tail -1
 ```
+
+Include `archive/` (as above), or you may reuse a finished Ticket's number.
 
 ## Writing a Ticket
 
@@ -44,3 +46,31 @@ so its number and history stay.
 | `In progress` | Someone is working on it. |
 | `Done` | All acceptance criteria are met. |
 | `Dropped` | Decided not to do it. Add a line saying why. |
+
+## Folders
+
+```
+tickets/
+├── TUL-*.md     open Tickets: Backlog, Ready, In progress
+├── archive/     finished Tickets: Done, Dropped
+└── BOARD.md     generated overview of every Ticket
+```
+
+The `Status` field is the source of truth; the folder only follows it. Don't
+encode Status (or Repos) in the file name: it never changes. Link to other
+Tickets by number in prose (`TUL-002`) rather than by file path, so archiving
+doesn't break links.
+
+## Keeping it up to date
+
+After creating a Ticket or changing a Ticket's Status, run
+
+```bash
+make board   # or scripts/board.sh
+```
+
+It moves Done and Dropped Tickets into `archive/` (and reopened ones back out),
+using `git mv` so their history follows them. Then it regenerates
+[`BOARD.md`](./BOARD.md), which lists every Ticket grouped by Status with the
+repos it touches. Don't move Tickets or edit `BOARD.md` by hand. Commit the
+moves and `BOARD.md` with the Status change.

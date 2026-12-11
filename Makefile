@@ -1,11 +1,11 @@
 # Run Tulsi locally. `make help` lists the targets.
-# The logic lives in scripts/services.sh; these targets are shortcuts to it.
+# The logic lives in scripts/; these targets are shortcuts to it.
 
 SVC := ./scripts/services.sh
 SERVICES := db observability backend web
 
 .DEFAULT_GOAL := help
-.PHONY: help up down restart status $(foreach s,$(SERVICES),$(s) $(s)-up $(s)-down $(s)-restart $(s)-logs)
+.PHONY: help board up down restart status $(foreach s,$(SERVICES),$(s) $(s)-up $(s)-down $(s)-restart $(s)-logs)
 
 help: ## List the targets
 	@echo "Everything (db -> observability -> backend -> web):"
@@ -16,11 +16,16 @@ help: ## List the targets
 	@echo "  make <service>            same as <service>-up"
 	@echo ""
 	@echo "Examples: make db-up, make backend-restart, make web-logs"
+	@echo ""
+	@echo "Tickets:"
+	@echo "  make board                archive finished Tickets, regenerate tickets/BOARD.md"
 
 up:      ; @$(SVC) up all
 down:    ; @$(SVC) down all
 restart: ; @$(SVC) restart all
 status:  ; @$(SVC) status all
+
+board:   ; @./scripts/board.sh
 
 $(SERVICES): %: %-up
 $(addsuffix -up,$(SERVICES)):      ; @$(SVC) up $(@:-up=)
