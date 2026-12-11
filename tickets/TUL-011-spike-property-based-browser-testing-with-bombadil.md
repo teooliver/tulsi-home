@@ -1,6 +1,6 @@
 # TUL-011: Spike: property-based browser testing with Bombadil
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-web, tulsi-rust-backend
 - **Created:** 2026-12-09
 
