@@ -16,7 +16,7 @@ agents (Claude Code and others) that work on more than one repo at once.
 | [`GLOSSARY.md`](./GLOSSARY.md) | Tulsi's domain language: the terms to use in code, docs and conversation, and the synonyms to avoid. |
 | [`AGENTS.md`](./AGENTS.md) | Instructions for coding agents: where the other repos live and how to work across them. |
 | `CLAUDE.md` | Points Claude Code at `AGENTS.md`. |
-| [`tickets/`](./tickets/) | The backlog: one file per Ticket (`TUL-001-title.md`). See its README for the convention. |
+| [`tickets/`](./tickets/) | The backlog: one file per Ticket (`TUL-001-title.md`), finished ones in `archive/`, overview in `BOARD.md` (`scripts/board.sh`). See its README for the convention. |
 
 ## The Tulsi repos
 

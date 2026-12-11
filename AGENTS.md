@@ -10,7 +10,9 @@ below is its own git repo: commit inside that repo, not here.
   replies in every repo, and avoid the synonyms it lists.
 - `tickets/`: the backlog of planned work, one `TUL-<number>-<title>.md` file
   per Ticket. Follow `tickets/README.md` when creating or updating one, and
-  start from `tickets/TEMPLATE.md`.
+  start from `tickets/TEMPLATE.md`. Whenever you create a Ticket or change
+  its Status, run `make board`: it archives Done and Dropped Tickets and
+  regenerates `tickets/BOARD.md`. Commit its changes with the Ticket.
 
 ## Other Repos
 
