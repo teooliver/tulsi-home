@@ -1,6 +1,6 @@
 # TUL-003: Give each Task a short, readable number
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-05
 
@@ -13,28 +13,34 @@ characters of the id (`#9c4e1a2b`) at the top of the Task dialog, which is
 neither memorable nor guaranteed to be unique.
 
 We want every Task to get a short Task Reference when it is created, made of
-its Project's Prefix and a number, such as `ABC-42`. It should appear wherever a Task is shown and work in
-links, so a User can share `/tasks/ABC-42` and someone else can open it.
+its Project's Prefix and a number, such as `ABC-42`. It should appear
+wherever a Task is shown and work in links, so a User can share
+`/tasks/ABC-42` and someone else can open it.
 
 ## Acceptance criteria
 
-- [ ] Every new Task gets a number when it is created. Numbers are unique and
+- [x] Every new Task gets a number when it is created. Numbers are unique and
       count up.
-- [ ] A Task keeps its number for its whole life: a Move, a change of Project
+- [x] A Task keeps its number for its whole life: a Move, a change of Project
       or a change of Board never changes it.
-- [ ] A number is never reused, including the number of a Deleted Task.
-- [ ] Two Tasks created at the same moment can't get the same number.
-- [ ] A migration gives existing Tasks numbers in `created_at` order.
-- [ ] The `Task` returned by the API includes the number (and the prefixed
+- [x] A number is never reused, including the number of a Deleted Task.
+- [x] Two Tasks created at the same moment can't get the same number.
+- [x] A migration gives existing Tasks numbers in `created_at` order.
+- [x] The `Task` returned by the API includes the number (and the prefixed
       form, if the prefix lives in the backend).
-- [ ] A Task can be fetched by its number as well as by its id.
-- [ ] The web client shows the number on each Task on a Board, at the top of
-      the Task dialog (replacing the shortened id) and on the Task page.
-- [ ] The Task page URL uses the number (`/tasks/ABC-42`). Links that use
-      the id still work.
-- [ ] `GLOSSARY.md` names the number (see Notes).
-- [ ] Integration tests cover numbering, concurrent creation, fetching by
+- [x] A Task can be fetched by its number as well as by its id.
+- [ ] **Moved to TUL-012.** The web client shows the number on each Task on
+      a Board, at the top of the Task dialog (replacing the shortened id)
+      and on the Task page.
+- [ ] **Moved to TUL-012.** The Task page URL uses the number
+      (`/tasks/ABC-42`). Links that use the id still work.
+- [x] `GLOSSARY.md` names the number (see Notes).
+- [x] Integration tests cover numbering, concurrent creation, fetching by
       number and a Deleted Task's number not being reused.
+
+Done 2026-12-11 for the backend (tulsi-rust-backend `805017c`). The two
+web client criteria are tracked in TUL-012, which also covers the breaking
+API changes the web client must adapt to.
 
 ## Decisions (2026-12-10)
 
