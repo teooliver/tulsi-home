@@ -10,13 +10,21 @@ Tulsi is a task management tool: people organise work into Tasks, group them und
 A single unit of work with a title and description. The central thing everything else in Tulsi organises, tracks or filters.
 _Avoid_: Ticket, issue, card, item
 
+**Task Reference**:
+A Task's short, readable name, such as `WEB-42`: the Prefix of the Project the Task was created in, then a number counting up per Prefix. It is given when the Task is created and never changes or gets reused, even if the Task changes Project or is deleted. Use it to point people at a Task.
+_Avoid_: Task number, task key, task ID (the UUID), ticket number, issue key
+
 **Deleted Task**:
 A Task that someone has deleted. It no longer appears anywhere and can't be changed, but its History is kept.
 _Avoid_: Archived task, removed task, trashed task
 
 **Project**:
-A named grouping of related Tasks. A Task belongs to at most one Project; deleting a Project leaves its Tasks in place, just without a Project. A Project is not tied to any Board: its Tasks may sit on different Boards.
+A named grouping of related Tasks. Every Task belongs to exactly one Project, and a Project can only be deleted once it has no Tasks left. A Project is not tied to any Board: its Tasks may sit on different Boards.
 _Avoid_: Epic, initiative
+
+**Prefix**:
+A Project's short code of 2–5 capital letters or digits, such as `WEB`, that starts the Task Reference of every Task created in it. Each Prefix belongs to one Project, and can only be changed while the Project has no Tasks. `TUL` is reserved for Tickets.
+_Avoid_: Key, project key, code
 
 **Label**:
 A named, optionally coloured tag that can be attached to any number of Tasks. Labels are shared across the whole system, so each Label name exists only once.
