@@ -41,11 +41,11 @@ One ordered stage of a Board (e.g. "To do", "In progress", "Done"). A Column bel
 _Avoid_: Status, lane, stage, list
 
 **Position**:
-A Column's place in the left-to-right order of its Board.
+A Column's place in the left-to-right order of its Board, or a Task's place in the top-to-bottom order of its Column. Every User sees the same Positions. Changing a Task's Position within its Column is not a Move and is not recorded in its History.
 _Avoid_: Order, index, rank
 
 **Move**:
-Placing a Task into a different Column. A Move is recorded in the Task's History.
+Placing a Task into a different Column, optionally at a given Position (at the bottom otherwise). A Move is recorded in the Task's History.
 _Avoid_: Transition, drag
 
 ### People
