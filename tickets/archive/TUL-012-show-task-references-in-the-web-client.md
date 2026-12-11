@@ -42,8 +42,7 @@ Regenerate the TS types from `/api-docs/openapi.json` first.
       `GET /tasks/by-reference/{reference}`. Old links that use the UUID
       still work.
 
-Done 2026-12-11 on tulsi-web's `task-references` branch (`c6c0056f`, not yet
-merged). The Projects page gained an Edit dialog for this, which also deletes
+Done 2026-12-11 in tulsi-web (merged to `main` in `dec90336`). The Projects page gained an Edit dialog for this, which also deletes
 Projects. Known gaps:
 
 - The Edit dialog decides whether the Prefix can change from
