@@ -1,6 +1,6 @@
 # TUL-002: Let Users order the Tasks within a Column
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-05
 
@@ -23,25 +23,48 @@ for everyone who sees the Board and should survive a reload.
 
 ## Acceptance criteria
 
-- [ ] Each Task in a Column has a stored place in that Column.
+- [x] Each Task in a Column has a stored place in that Column.
       `GET /boards/{board_id}/columns/{column_id}/tasks` returns the Tasks in
       that order.
-- [ ] A User can move a Task to a given place within its own Column, and the
+- [x] A User can move a Task to a given place within its own Column, and the
       other Tasks in the Column keep their relative order.
-- [ ] A Move to another Column can say where in the new Column the Task goes.
+- [x] A Move to another Column can say where in the new Column the Task goes.
       Without one, the Task goes to the bottom of the Column.
-- [ ] A new Task added to a Column goes to the bottom of it.
-- [ ] Deleting a Task or moving it out of a Column leaves the remaining Tasks in
+- [x] A new Task added to a Column goes to the bottom of it.
+- [x] Deleting a Task or moving it out of a Column leaves the remaining Tasks in
       the same order.
-- [ ] Two Users reordering the same Column at the same time can't leave two
+- [x] Two Users reordering the same Column at the same time can't leave two
       Tasks in the same place or lose a Task from the Column.
-- [ ] A migration gives existing Tasks a place in their Column matching today's
+- [x] A migration gives existing Tasks a place in their Column matching today's
       order (oldest first).
 - [ ] The web client sends the drop place for drops inside a Column and between
       Columns, and a reload shows the Tasks in the order the User left them.
-- [ ] `GLOSSARY.md` names a Task's place in its Column (see Notes).
-- [ ] Integration tests cover reordering within a Column, a Move with and
+- [x] `GLOSSARY.md` names a Task's place in its Column (see Notes).
+- [x] Integration tests cover reordering within a Column, a Move with and
       without a place, and Tasks added or deleted around a reordered Column.
+
+## Decisions (2026-12-11)
+
+- **Name:** a Task's place in its Column is its **Position**. The glossary
+  entry now covers both a Column's Position on its Board and a Task's Position
+  in its Column.
+- **Not a Move, no History:** changing a Task's Position within its own Column
+  is not a Move and adds no History Event. A Move to another Column still
+  records one `column_changed` event, with or without a Position.
+- **Storage:** `tasks.position` holds integers 0, 1, 2… with no gaps. A
+  reorder locks the Column and shifts only the Tasks between the old and new
+  Position, in one `UPDATE`. A deferred `UNIQUE (column_id, position)` makes
+  two Tasks in the same Position impossible.
+- **API:** `PUT /tasks/{task_id}/move` takes an optional `before_task_id`: the
+  Task goes just above that Task, or at the bottom when it's left out.
+  `before_task_id` (rather than "after Task X") makes "left out" mean "bottom"
+  with no extra "top" value, and matches the drop index the web client already
+  has (the Task currently at `toIndex`). If `before_task_id` isn't in the
+  target Column any more, the request fails with `409` so the client reloads
+  instead of placing the Task in the wrong spot.
+- **Not in the Task JSON:** a Task's Position is shown only by the order of
+  the Column's Task list. Exposing it would make every reorder invalidate the
+  cached copy of every shifted Task.
 
 ## Notes
 
