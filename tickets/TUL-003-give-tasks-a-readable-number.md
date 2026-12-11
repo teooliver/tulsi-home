@@ -1,6 +1,6 @@
 # TUL-003: Give each Task a short, readable number
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-05
 
@@ -12,8 +12,8 @@ look at 42?"). The web client works around it by showing the first 8
 characters of the id (`#9c4e1a2b`) at the top of the Task dialog, which is
 neither memorable nor guaranteed to be unique.
 
-We want every Task to get a short number when it is created, shown with a
-prefix, such as `ABC-42`. It should appear wherever a Task is shown and work in
+We want every Task to get a short Task Reference when it is created, made of
+its Project's Prefix and a number, such as `ABC-42`. It should appear wherever a Task is shown and work in
 links, so a User can share `/tasks/ABC-42` and someone else can open it.
 
 ## Acceptance criteria
@@ -35,6 +35,28 @@ links, so a User can share `/tasks/ABC-42` and someone else can open it.
 - [ ] `GLOSSARY.md` names the number (see Notes).
 - [ ] Integration tests cover numbering, concurrent creation, fetching by
       number and a Deleted Task's number not being reused.
+
+## Decisions (2026-12-10)
+
+- **Term:** Task Reference (`WEB-42`), from the Project's **Prefix** (`WEB`).
+  Both are in `GLOSSARY.md`.
+- **Prefix per Project**, fixed when the Task is created and copied onto it,
+  so a change of Project or a Move never changes the Task Reference.
+- **One counter per Prefix** (`WEB-1`, `WEB-2`, `API-1`). Counters are never
+  deleted, so numbers aren't reused, even if a deleted Project's Prefix is
+  taken again.
+- **Every Task needs a Project.** `POST /tasks` requires `project_id`.
+  Deleting a Project that still has Tasks returns `409`. The migration moves
+  existing Tasks with no Project into a new "Inbox" Project (Prefix `INBOX`).
+- **Prefix rules:** required on `POST /projects`. It must be 2–5 capital
+  letters or digits, start with a letter, and be unique (`409` if taken).
+  `TUL` is reserved. It can be changed (`PUT /projects/{id}`) only while
+  the Project has no Tasks, Deleted ones included; otherwise `409`.
+  Changing it later is TUL-013. The migration derives
+  Prefixes for existing Projects from their names (`Website` → `WEBS`).
+- **Lookup:** `GET /tasks/by-reference/{reference}` (case-insensitive).
+  `GET /tasks/{id}` stays UUID-only.
+- Backend: ADR 0004 in tulsi-rust-backend. Web client: TUL-012.
 
 ## Notes
 
