@@ -13,7 +13,7 @@ change a Ticket's Status and re-run the script.
 
 _None._
 
-## Backlog (10)
+## Backlog (9)
 
 | Ticket | Title | Repos |
 |---|---|---|
@@ -24,17 +24,17 @@ _None._
 | [TUL-008](TUL-008-delete-a-column-and-move-its-tasks-in-one-request.md) | Delete a Column and Move its Tasks in one request | backend, web |
 | [TUL-009](TUL-009-save-column-positions-in-one-request.md) | Save a Board's Column Positions in one request | backend, web |
 | [TUL-010](TUL-010-fetch-a-board-with-its-columns-and-tasks.md) | Fetch a Board with its Columns and Tasks in one request | backend, web |
-| [TUL-012](TUL-012-show-task-references-in-the-web-client.md) | Show Task References in the web client | web |
 | [TUL-013](TUL-013-change-a-project-prefix-after-it-has-tasks.md) | Change a Project's Prefix after it has Tasks | backend, web |
 | [TUL-014](TUL-014-learning-rewrite-the-prefix-backfill-in-rust.md) | Learning: rewrite the Prefix backfill in Rust | backend |
 
-## Done (3)
+## Done (4)
 
 | Ticket | Title | Repos |
 |---|---|---|
 | [TUL-003](archive/TUL-003-give-tasks-a-readable-number.md) | Give each Task a short, readable number | backend, web |
 | [TUL-005](archive/TUL-005-add-a-liveness-route-that-skips-the-database.md) | Add a liveness route that doesn't query the database | backend |
 | [TUL-006](archive/TUL-006-connect-to-postgres-over-verified-tls.md) | Connect to Postgres over verified TLS, locally and in production | backend |
+| [TUL-012](archive/TUL-012-show-task-references-in-the-web-client.md) | Show Task References in the web client | web |
 
 ## Dropped (0)
 
