@@ -18,7 +18,7 @@ _None._
 | Ticket | Title | Repos |
 |---|---|---|
 | [TUL-001](TUL-001-restrict-boards-to-teams.md) | Restrict Boards to the Teams they're shared with | backend, web |
-| [TUL-004](TUL-004-keep-users-signed-in-with-refresh-tokens.md) | Keep Users signed in in the web client with refresh tokens | web, backend |
+| [TUL-004](TUL-004-keep-users-signed-in-with-refresh-tokens.md) | Keep Users logged in in the web client with refresh tokens | web, backend |
 | [TUL-007](TUL-007-name-what-history-events-refer-to.md) | Name what History Events refer to | backend, web |
 | [TUL-008](TUL-008-delete-a-column-and-move-its-tasks-in-one-request.md) | Delete a Column and Move its Tasks in one request | backend, web |
 | [TUL-009](TUL-009-save-column-positions-in-one-request.md) | Save a Board's Column Positions in one request | backend, web |

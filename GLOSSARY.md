@@ -51,8 +51,20 @@ _Avoid_: Transition, drag
 ### People
 
 **User**:
-A person with an account who can sign in to Tulsi.
+A person with an account who can Log in to Tulsi.
 _Avoid_: Account, member, person
+
+**Log in**:
+What a User does to start a Session, by giving their email and password. Also the name of the button and page for it.
+_Avoid_: Sign in, sign on, authenticate (as a word for the User's action)
+
+**Log out**:
+What a User does to end their Session. After it, that browser has to Log in again.
+_Avoid_: Sign out, sign off
+
+**Session**:
+The time a User stays logged in to Tulsi in one browser, from Log in until Log out, or until it expires after 30 days without use.
+_Avoid_: Login (as a noun), auth state
 
 **Author**:
 The User who created a Task. It is set once, when the Task is created, and never changes.
