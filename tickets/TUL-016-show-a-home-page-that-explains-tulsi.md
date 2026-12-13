@@ -1,6 +1,6 @@
 # TUL-016: Show a Home page that explains Tulsi
 
-- **Status:** Backlog
+- **Status:** Ready
 - **Repos:** tulsi-web
 - **Created:** 2026-12-13
 
@@ -34,20 +34,21 @@ It should say roughly:
 - [ ] It has links to Log in and Register, and to the GitHub repos.
 - [ ] Routes that need a Session (`/boards`, `/projects`, ...) still
       redirect a logged-out visitor to Log in.
-- [ ] Logged-in Users still land on their Home page after Log in and
-      Register, and its content is decided (see Notes).
+- [ ] Logged-in Users see the same explanation at `/`, with the welcome
+      line ("Welcome, {name}.") and a link to their Boards in place of the
+      Log in and Register links.
+- [ ] Log in and Register still land on Home.
 - [ ] The page reads well on a phone and a desktop width.
 - [ ] `story`/`scene` tests cover: a logged-out visitor sees the Home page
       at `/`, and its links lead to Log in and Register.
 
 ## Notes
 
-**Open question: what logged-in Users see at `/`.** Options:
-1. The same explanation, plus the current welcome line and a link to their
-   Boards.
-2. Keep the logged-in Home as it is, and only add the page for logged-out
-   visitors.
-3. Send logged-in Users from `/` to Boards, and drop the logged-in Home.
+**Decided: one Home page for everyone.** Logged-in Users get the same
+explanation as visitors, plus the welcome line and a link to their Boards.
+We chose this over keeping the logged-in Home as a bare welcome, or sending
+logged-in Users from `/` to Boards. Write the explanation once and share it
+between the logged-in and logged-out views.
 
 **Routing.** `Home` is only in `LoggedInRoute` today. Either add it to
 `LoggedOutRoute` as well, or give the logged-out page its own route. Also

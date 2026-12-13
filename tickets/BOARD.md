@@ -9,11 +9,13 @@ change a Ticket's Status and re-run the script.
 |---|---|---|
 | [TUL-011](TUL-011-spike-property-based-browser-testing-with-bombadil.md) | Spike: property-based browser testing with Bombadil | web, backend |
 
-## Ready (0)
+## Ready (1)
 
-_None._
+| Ticket | Title | Repos |
+|---|---|---|
+| [TUL-016](TUL-016-show-a-home-page-that-explains-tulsi.md) | Show a Home page that explains Tulsi | web |
 
-## Backlog (9)
+## Backlog (8)
 
 | Ticket | Title | Repos |
 |---|---|---|
@@ -25,7 +27,6 @@ _None._
 | [TUL-010](TUL-010-fetch-a-board-with-its-columns-and-tasks.md) | Fetch a Board with its Columns and Tasks in one request | backend, web |
 | [TUL-013](TUL-013-change-a-project-prefix-after-it-has-tasks.md) | Change a Project's Prefix after it has Tasks | backend, web |
 | [TUL-014](TUL-014-learning-rewrite-the-prefix-backfill-in-rust.md) | Learning: rewrite the Prefix backfill in Rust | backend |
-| [TUL-016](TUL-016-show-a-home-page-that-explains-tulsi.md) | Show a Home page that explains Tulsi | web |
 
 ## Done (5)
 
