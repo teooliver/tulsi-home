@@ -1,6 +1,6 @@
 # TUL-004: Keep Users logged in in the web client with refresh tokens
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-web, tulsi-rust-backend
 - **Created:** 2026-12-05
 
@@ -50,35 +50,35 @@ Two credentials, each kept in one place:
 
 ## Acceptance criteria
 
-- [ ] The access token is kept only in memory. Nothing auth-related is written
+- [x] The access token is kept only in memory. Nothing auth-related is written
       to localStorage, and any token left there by the current client is
       removed.
-- [ ] A User who keeps using Tulsi stays logged in past 15 minutes without
+- [x] A User who keeps using Tulsi stays logged in past 15 minutes without
       seeing anything.
-- [ ] When an authorized request gets a 401, the client refreshes and retries
+- [x] When an authorized request gets a 401, the client refreshes and retries
       the request. Only when the refresh itself fails (401) does the Session
       end and the Log in page show.
-- [ ] Each request is refreshed and retried at most once. If the retried
+- [x] Each request is refreshed and retried at most once. If the retried
       request still gets a 401, the Session ends; the client never loops.
-- [ ] Several requests that get a 401 at the same time cause one refresh, not
+- [x] Several requests that get a 401 at the same time cause one refresh, not
       one each. Each refresh token works only once, and reusing one revokes
       all of the User's refresh tokens, so parallel refreshes would log the
       User out.
-- [ ] On page load the client calls `/auth/refresh` and shows a loading state
+- [x] On page load the client calls `/auth/refresh` and shows a loading state
       until it answers: the app on `200`, the Log in page on `401`. The Log in
       page never flashes for a User who is still logged in.
-- [ ] Log out calls `POST /auth/logout`, so the refresh token stops working,
+- [x] Log out calls `POST /auth/logout`, so the refresh token stops working,
       and then clears the token and the Session.
-- [ ] Every request uses `credentials: 'include'`, and the browser keeps and
+- [x] Every request uses `credentials: 'include'`, and the browser keeps and
       sends the `refresh_token` cookie in development (web on `:5173`, API on
       `:8080`).
 - [ ] The cookie works in the production deployment (web client on
       Cloudflare, API on Railway): both are served from custom subdomains of
       one domain we own, so they count as the same site (see Notes).
-- [ ] The web client uses "Log in", "Log out" and "Session" (`GLOSSARY.md`)
+- [x] The web client uses "Log in", "Log out" and "Session" (`GLOSSARY.md`)
       in UI text, code and its `AGENTS.md`, instead of "sign in" and "sign
       out".
-- [ ] Story tests cover refresh-and-retry, a failed refresh, a retried request
+- [x] Story tests cover refresh-and-retry, a failed refresh, a retried request
       that still gets a 401, one refresh for parallel 401s, the page-load
       refresh, and Log out.
 
