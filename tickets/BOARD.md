@@ -15,7 +15,7 @@ change a Ticket's Status and re-run the script.
 |---|---|---|
 | [TUL-016](TUL-016-show-a-home-page-that-explains-tulsi.md) | Show a Home page that explains Tulsi | web |
 
-## Backlog (8)
+## Backlog (9)
 
 | Ticket | Title | Repos |
 |---|---|---|
@@ -27,6 +27,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-010](TUL-010-fetch-a-board-with-its-columns-and-tasks.md) | Fetch a Board with its Columns and Tasks in one request | backend, web |
 | [TUL-013](TUL-013-change-a-project-prefix-after-it-has-tasks.md) | Change a Project's Prefix after it has Tasks | backend, web |
 | [TUL-014](TUL-014-learning-rewrite-the-prefix-backfill-in-rust.md) | Learning: rewrite the Prefix backfill in Rust | backend |
+| [TUL-018](TUL-018-publish-a-status-page.md) | Publish a status page | web, backend, new status page repo |
 
 ## Done (5)
 
