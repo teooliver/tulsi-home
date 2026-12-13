@@ -1,6 +1,6 @@
 # TUL-004: Keep Users logged in in the web client with refresh tokens
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-web, tulsi-rust-backend
 - **Created:** 2026-12-05
 
@@ -72,9 +72,9 @@ Two credentials, each kept in one place:
 - [x] Every request uses `credentials: 'include'`, and the browser keeps and
       sends the `refresh_token` cookie in development (web on `:5173`, API on
       `:8080`).
-- [ ] The cookie works in the production deployment (web client on
-      Cloudflare, API on Railway): both are served from custom subdomains of
-      one domain we own, so they count as the same site (see Notes).
+- Moved to TUL-019: the cookie works in the production deployment (web
+  client on Cloudflare, API on Railway), served from custom subdomains of
+  one domain we own.
 - [x] The web client uses "Log in", "Log out" and "Session" (`GLOSSARY.md`)
       in UI text, code and its `AGENTS.md`, instead of "sign in" and "sign
       out".
