@@ -1,6 +1,6 @@
 # TUL-017: Stop flashing the loading state on navigation
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-13
 
@@ -25,23 +25,23 @@ people need to see that something is happening.
 
 ## Acceptance criteria
 
-- [ ] Going back to the Boards or Projects page shows the loaded list at
+- [x] Going back to the Boards or Projects page shows the loaded list at
       once and refreshes it in the background (stale-while-revalidate, using
       Foldkit's `AsyncData.Refreshing`/`revalidateOrLoad`).
-- [ ] Reloading the Board that is already loaded keeps it on screen while it
+- [x] Reloading the Board that is already loaded keeps it on screen while it
       refreshes. Switching to a different Board never shows the previous
       Board.
-- [ ] A failed background refresh keeps the shown data (`Stale`) and does
+- [x] A failed background refresh keeps the shown data (`Stale`) and does
       not replace it with the failure.
-- [ ] The page-level loading messages (Boards, Projects, Board, Board config,
+- [x] The page-level loading messages (Boards, Projects, Board, Board config,
       Task, Task History) appear only once a load has taken longer than a
       threshold (about 300–500 ms). Faster loads show no loading message.
-- [ ] The threshold is tied to the key of the load that started it (the
+- [x] The threshold is tied to the key of the load that started it (the
       Board, Task or none for a list), so a timer left from a load of
       another Board or Task never marks a newer one as slow.
-- [ ] User-started loads keep their immediate feedback: "Loading older
+- [x] User-started loads keep their immediate feedback: "Loading older
       History…" and form submissions are unchanged.
-- [ ] `story`/`scene` tests cover: a fast load never shows the loading
+- [x] `story`/`scene` tests cover: a fast load never shows the loading
       message; a slow load shows it after the threshold; revisiting a list
       keeps its data while it refreshes.
 
@@ -70,5 +70,5 @@ every Model comparison in the tests must match; not worth it for now.
 so it doesn't flash on loads that end just after the threshold. Skeleton
 screens instead of the text.
 
-**To check.** `editProject` and `newTask` also use `remoteData` but show no
-loading message; see whether they flash too.
+**Checked.** `editProject` and `newTask` only use `ApiData` for their form
+submissions, which keep their immediate feedback, so they don't flash.
