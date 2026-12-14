@@ -14,12 +14,13 @@ branch, and then run the migrations again.
 
 We want two things:
 
-1. **A reset on demand:** one command that deletes all the data, Users
-   included, and leaves the schema (migrations) in place. Afterwards the
+1. **A reset on demand:** an endpoint, `POST /admin/reset`, that deletes
+   all the data, Users included, and leaves the schema (migrations) in place. Afterwards the
    app is like a fresh install: no Users, nothing to Log in to until someone
    Registers.
 2. **A scheduled reset**, such as every night, so the demo goes back to
-   empty without anyone having to remember.
+   empty without anyone having to remember. A cron job runs the same reset
+   as a command.
 
 ## Acceptance criteria
 
@@ -28,26 +29,38 @@ We want two things:
       Labels, Saved Views and Task Reference counters. The migrations and the
       `_sqlx_migrations` table are left alone, and the API works afterwards
       without running migrations again.
-- [ ] Ordinary Users can't trigger it. It isn't an HTTP route (see Notes);
-      it's a command that needs `DATABASE_URL`.
-- [ ] It refuses to run unless `RESET_ENABLED=true` is set, so pointing it
-      at the wrong database by mistake does nothing.
+- [ ] The endpoint and the command run the same reset code.
+- [ ] `POST /admin/reset` is only mounted when `RESET_ENABLED=true`;
+      otherwise it returns 404 like any unknown route.
+- [ ] It needs a `RESET_TOKEN` (set in the environment, separate from the
+      JWT secret) in a header, compared in constant time. A missing or wrong
+      token gets 401 and deletes nothing. A logged-in User's Session is not
+      enough.
+- [ ] If `RESET_ENABLED=true` but `RESET_TOKEN` is empty or missing, the
+      server refuses to start.
+- [ ] A successful call returns 204, and the reset is logged (without the
+      token).
+- [ ] The command refuses to run unless `RESET_ENABLED=true` is set, so
+      pointing it at the wrong database by mistake does nothing.
 - [ ] A reset runs in a single transaction: if it fails halfway, nothing is
       deleted.
 - [ ] After a reset, the Redis cache is cleared too (when Redis is in use),
       so the API doesn't serve data that's gone.
 - [ ] A User who was logged in before a reset is sent to Log in on their
       next request, without errors.
-- [ ] `make reset-neon` in the backend runs the reset against the Neon
-      branch, like `make seed-neon`.
 - [ ] On Railway, a cron service runs the reset every night at a fixed UTC
       time, with the schedule kept in config.
-- [ ] An integration test fills a database, resets it, and checks that every
-      data table is empty and a new User can Register and create a Board.
+- [ ] An integration test fills a database, calls `POST /admin/reset`, and
+      checks that every data table is empty and a new User can Register and
+      create a Board.
+- [ ] Integration tests cover the endpoint's refusals: not mounted when
+      disabled, 401 with no token, 401 with a wrong token, 401 with only a
+      User's access token. Each leaves the data untouched.
 - [ ] A test fails when a migration adds a table that the reset doesn't
       list (so new tables get a deliberate decision).
 - [ ] `docs/deployment.md` says what the reset deletes, when the schedule
-      runs, how to run it by hand, and how to turn it off.
+      runs, how to call the endpoint by hand (a `curl` example), how to
+      rotate `RESET_TOKEN`, and how to turn it off.
 
 ## Notes
 
@@ -58,29 +71,32 @@ afterwards; running `make seed-neon` by hand is still possible.
 
 **Decided: it's for the public demo in production** (Railway + Neon). The
 homelab doesn't need it. Production isn't live yet, so the scheduled part
-can only be finished once it is (see `docs/deployment.md`); the command and
-its tests don't have to wait.
+can only be finished once it is (see `docs/deployment.md`); the endpoint,
+the command and their tests don't have to wait.
 
-**Recommended: a command, not an endpoint.** The first idea was an
-endpoint, but Tulsi has no admin role: every logged-in User has the same
-rights, so an endpoint behind `require_auth` would let any visitor wipe the
-demo. It would need its own secret token instead, and it would be a public
-route that deletes everything if that token leaks. A command needs nothing
-exposed over HTTP:
+**Decided: an endpoint for on demand, a command for the schedule.** Both
+call one reset function (in `crates/repositories`, or a small crate of its
+own), so they can't drift apart.
 
-- A `reset` binary in a new `crates/reset` (or a subcommand next to
-  `crates/seed`) that connects with `DATABASE_URL` and runs the reset.
-- Built into the same Docker image as the API, so a **Railway cron
-  service** can run it from that image on a schedule. Railway runs the
-  service at the cron time and expects it to exit; check its cron docs for
-  the minimum interval and that times are UTC.
-- By hand: `make reset-neon` from a laptop, or trigger the cron service
-  from the Railway dashboard.
+- **Endpoint:** `POST /admin/reset`, outside the protected routes and only
+  mounted when `RESET_ENABLED=true` (like `exposed.metrics` in
+  `crates/api/src/lib.rs`). Tulsi has no admin role, so `require_auth`
+  can't guard it: every logged-in User has the same rights, and anyone can
+  Register on the demo. It checks a `RESET_TOKEN` header instead, with a
+  constant-time compare (e.g. the `subtle` crate). Treat the token like a
+  password: anyone who has it can wipe the demo. Keep it in Railway's
+  variables and a password manager, and make it long and random
+  (`openssl rand -hex 32`).
+- **Command:** a `reset` binary in the same Docker image as the API, which
+  connects with `DATABASE_URL`. A **Railway cron service** runs it from that
+  image on a schedule. Railway runs the service at the cron time and
+  expects it to exit; check its cron docs for the minimum interval and that
+  times are UTC. The command means the cron job doesn't need the token, and
+  works even if the API is down.
 
-If calling the reset over HTTP turns out to matter, the endpoint version is
-`POST /admin/reset`, only mounted when `RESET_ENABLED=true` (like
-`exposed.metrics` in `crates/api/src/lib.rs`), checking a `RESET_TOKEN`
-header with a constant-time compare. The cron job is then a `curl`.
+Not decided: rate limiting the endpoint. A 64-character random token can't
+be guessed, so it isn't needed for safety, but failed attempts should show
+up in the logs.
 
 **How to delete.** One `TRUNCATE ... RESTART IDENTITY CASCADE` over the
 data tables is quick and gets around the foreign keys.
