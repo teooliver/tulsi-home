@@ -48,6 +48,10 @@ We want two things:
       so the API doesn't serve data that's gone.
 - [ ] A User who was logged in before a reset is sent to Log in on their
       next request, without errors.
+- [ ] `make reset-neon` in the backend runs the reset command against the
+      **dev** Neon branch in `.neon`, the same way `make seed-neon` does
+      (through `dev/neon-database-url.sh`). `make help` and
+      `docs/deployment.md` list it next to `make seed-neon`.
 - [ ] On Railway, a cron service runs the reset every night at a fixed UTC
       time, with the schedule kept in config.
 - [ ] An integration test fills a database, calls `POST /admin/reset`, and
@@ -93,6 +97,13 @@ own), so they can't drift apart.
   expects it to exit; check its cron docs for the minimum interval and that
   times are UTC. The command means the cron job doesn't need the token, and
   works even if the API is down.
+- **`make reset-neon`:** runs the same command against the **dev** Neon
+  branch, for a clean dev database (`make reset-neon && make seed-neon`
+  gives a fresh branch with sample data). It can't reach the demo: the
+  production URL only lives in Railway's variables, never in a file, and
+  `dev/neon-database-url.sh` only reads the `.env.local` that `neon
+  checkout dev` writes. The target sets `RESET_ENABLED=true` itself, since
+  running it is already the decision to reset.
 
 Not decided: rate limiting the endpoint. A 64-character random token can't
 be guessed, so it isn't needed for safety, but failed attempts should show
