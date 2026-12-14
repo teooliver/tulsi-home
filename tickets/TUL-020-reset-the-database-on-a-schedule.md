@@ -52,6 +52,10 @@ We want two things:
       **dev** Neon branch in `.neon`, the same way `make seed-neon` does
       (through `dev/neon-database-url.sh`). `make help` and
       `docs/deployment.md` list it next to `make seed-neon`.
+- [ ] `make reset-neon` refuses to run, and deletes nothing, unless
+      `NEON_BRANCH` in `.env.local` is `dev`. It prints which branch it found
+      and how to fix it, e.g. `Refusing to reset: .env.local is for branch
+      "main", not "dev". Run: neon checkout dev`.
 - [ ] On Railway, a cron service runs the reset every night at a fixed UTC
       time, with the schedule kept in config.
 - [ ] An integration test fills a database, calls `POST /admin/reset`, and
@@ -104,6 +108,13 @@ own), so they can't drift apart.
   `dev/neon-database-url.sh` only reads the `.env.local` that `neon
   checkout dev` writes. The target sets `RESET_ENABLED=true` itself, since
   running it is already the decision to reset.
+- **Why `make reset-neon` checks the branch.** `neon checkout <branch>`
+  rewrites `.env.local` for whichever branch it's given. After `neon
+  checkout` on the production branch (even just to look at something),
+  `.env.local` holds the demo's URL, and without the check `make reset-neon`
+  would wipe the demo. `.env.local` already records the branch in
+  `NEON_BRANCH`, so check that before connecting. The check could live in
+  the Makefile or in a `dev/` script beside `neon-database-url.sh`.
 
 Not decided: rate limiting the endpoint. A 64-character random token can't
 be guessed, so it isn't needed for safety, but failed attempts should show
