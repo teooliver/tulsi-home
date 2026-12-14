@@ -9,13 +9,14 @@ change a Ticket's Status and re-run the script.
 |---|---|---|
 | [TUL-011](TUL-011-spike-property-based-browser-testing-with-bombadil.md) | Spike: property-based browser testing with Bombadil | web, backend |
 
-## Ready (1)
+## Ready (2)
 
 | Ticket | Title | Repos |
 |---|---|---|
 | [TUL-016](TUL-016-show-a-home-page-that-explains-tulsi.md) | Show a Home page that explains Tulsi | web |
+| [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |
 
-## Backlog (10)
+## Backlog (9)
 
 | Ticket | Title | Repos |
 |---|---|---|
@@ -28,7 +29,6 @@ change a Ticket's Status and re-run the script.
 | [TUL-014](TUL-014-learning-rewrite-the-prefix-backfill-in-rust.md) | Learning: rewrite the Prefix backfill in Rust | backend |
 | [TUL-015](TUL-015-test-the-web-client-against-the-real-api-in-playwright.md) | Test the web client against the real API in Playwright | web, backend |
 | [TUL-018](TUL-018-publish-a-status-page.md) | Spike: choose a tool for a public status page | web, backend, new status page repo |
-| [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend, homelab-k3s |
 
 ## Done (8)
 

@@ -1,100 +1,99 @@
 # TUL-020: Reset the database on demand and on a schedule
 
-- **Status:** Backlog
-- **Repos:** tulsi-rust-backend, homelab-k3s
+- **Status:** Ready
+- **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-14
 
 ## Description
 
-Tulsi is a personal project that we want other people to try. Anyone who
-Registers can create Boards, Projects, Tasks and Labels, so a public
-deployment keeps collecting test data and maybe junk. Today the only way to
-clear it is to drop the database by hand, or recreate the Neon branch, and
-then run migrations and `cargo run -p seed` again.
+Production (Railway + Neon, `docs/deployment.md`) is going to be a **public
+demo** for a long time: anyone can Register and try Tulsi. Their Users,
+Boards, Projects, Tasks and Labels pile up, and some will be junk. Today the
+only way to clear it is to drop the database by hand, or recreate the Neon
+branch, and then run the migrations again.
 
 We want two things:
 
-1. **A way to reset on demand:** one call that deletes all the data and
-   leaves the schema (migrations) in place, ready to use.
-2. **A scheduled reset**, such as every night, so a demo deployment goes
-   back to a clean state without anyone having to remember.
-
-After a reset the app should look like a fresh install, optionally filled
-with the same sample data that `crates/seed` creates, so a visitor has
-something to look at.
+1. **A reset on demand:** one command that deletes all the data, Users
+   included, and leaves the schema (migrations) in place. Afterwards the
+   app is like a fresh install: no Users, nothing to Log in to until someone
+   Registers.
+2. **A scheduled reset**, such as every night, so the demo goes back to
+   empty without anyone having to remember.
 
 ## Acceptance criteria
 
-- [ ] There's one way to reset the database, through an endpoint or a
-      command (see Notes). It deletes every Task, Task History, Project,
-      Board, Column, Label, Saved View and Task Reference counter. Migrations
-      and the `_sqlx_migrations` table are left alone.
-- [ ] Ordinary Users can't trigger it. It needs a secret that is separate
-      from the JWT secret, and it is **off** unless the deployment turns it on
-      with an env var, so a deployment that doesn't want it can't be reset.
-- [ ] After a reset, the Redis cache is cleared too (or the reset goes
-      through the repositories), so the API doesn't serve data that's gone.
-- [ ] If sample data is turned on, a reset ends with the same data as
-      `cargo run -p seed`, and the seed User can Log in.
-- [ ] A reset runs in a single transaction: if it fails halfway, no data
-      is lost.
-- [ ] The reset runs on a schedule in the deployment that needs it, with
-      the schedule in config (e.g. a K3s `CronJob` in homelab-k3s).
-- [ ] An integration test resets a database that has data in it and checks
-      that every table is empty (or only holds the seed data) and that the
-      API still works afterwards.
-- [ ] `docs/deployment.md` (or the homelab README) says how to turn the
-      reset on, how to trigger it by hand, and when the schedule runs.
+- [ ] A reset deletes every row from the data tables: Users, Sessions
+      (`refresh_tokens`), Tasks, Task History, Projects, Boards, Columns,
+      Labels, Saved Views and Task Reference counters. The migrations and the
+      `_sqlx_migrations` table are left alone, and the API works afterwards
+      without running migrations again.
+- [ ] Ordinary Users can't trigger it. It isn't an HTTP route (see Notes);
+      it's a command that needs `DATABASE_URL`.
+- [ ] It refuses to run unless `RESET_ENABLED=true` is set, so pointing it
+      at the wrong database by mistake does nothing.
+- [ ] A reset runs in a single transaction: if it fails halfway, nothing is
+      deleted.
+- [ ] After a reset, the Redis cache is cleared too (when Redis is in use),
+      so the API doesn't serve data that's gone.
+- [ ] A User who was logged in before a reset is sent to Log in on their
+      next request, without errors.
+- [ ] `make reset-neon` in the backend runs the reset against the Neon
+      branch, like `make seed-neon`.
+- [ ] On Railway, a cron service runs the reset every night at a fixed UTC
+      time, with the schedule kept in config.
+- [ ] An integration test fills a database, resets it, and checks that every
+      data table is empty and a new User can Register and create a Board.
+- [ ] A test fails when a migration adds a table that the reset doesn't
+      list (so new tables get a deliberate decision).
+- [ ] `docs/deployment.md` says what the reset deletes, when the schedule
+      runs, how to run it by hand, and how to turn it off.
 
 ## Notes
 
-**Open question: what happens to Users?** Options:
+**Decided: delete Users too.** We want to start from scratch each time.
+Every Session ends with it (`refresh_tokens` cascades from `users`), and
+visitors have to Register again after each reset. No sample data is loaded
+afterwards; running `make seed-neon` by hand is still possible.
 
-- Delete Users as well. Simplest and closest to a fresh install, but
-  everyone has to Register again, and every Session ends (`refresh_tokens`
-  cascades from `users`).
-- Keep Users and their Sessions, delete everything else. Visitors keep their
-  account between resets, but the `users` table keeps growing.
-- Delete every User except the seed User (and maybe one admin).
+**Decided: it's for the public demo in production** (Railway + Neon). The
+homelab doesn't need it. Production isn't live yet, so the scheduled part
+can only be finished once it is (see `docs/deployment.md`); the command and
+its tests don't have to wait.
 
-**Open question: which deployment?** The homelab only runs on the local
-network, and production (Railway + Neon, `docs/deployment.md`) isn't live
-yet. Decide whether the schedule is for the homelab, for production as a
-public demo, or both. Production must not be reset by accident once it holds
-real data: keep the reset off by default.
+**Recommended: a command, not an endpoint.** The first idea was an
+endpoint, but Tulsi has no admin role: every logged-in User has the same
+rights, so an endpoint behind `require_auth` would let any visitor wipe the
+demo. It would need its own secret token instead, and it would be a public
+route that deletes everything if that token leaks. A command needs nothing
+exposed over HTTP:
 
-**Endpoint or command?** The idea was an endpoint, but Tulsi has no admin
-role: every logged-in User is the same, so the endpoint can't sit behind
-`require_auth` alone. Two ways to build it:
+- A `reset` binary in a new `crates/reset` (or a subcommand next to
+  `crates/seed`) that connects with `DATABASE_URL` and runs the reset.
+- Built into the same Docker image as the API, so a **Railway cron
+  service** can run it from that image on a schedule. Railway runs the
+  service at the cron time and expects it to exit; check its cron docs for
+  the minimum interval and that times are UTC.
+- By hand: `make reset-neon` from a laptop, or trigger the cron service
+  from the Railway dashboard.
 
-- **Endpoint** such as `POST /admin/reset`, outside the protected routes,
-  only mounted when `RESET_ENABLED=true` (like `exposed.metrics` and
-  `exposed.api_docs` in `crates/api/src/lib.rs`), and checking a
-  `RESET_TOKEN` header with a constant-time compare. The scheduled job is
-  then a `curl`. Easy to call from anywhere, but it is one more public route
-  that can wipe everything if the token leaks.
-- **Command**: a `reset` binary (or a `--reset` flag on `crates/seed`) that
-  connects with `DATABASE_URL` and runs the reset itself. The scheduled job
-  is a K3s `CronJob` (or a Railway cron service) running the API image with
-  that command. Nothing new is exposed over HTTP, and calling it by hand is
-  `kubectl create job --from=cronjob/...`. This looks safer. Leaning this
-  way unless calling it over HTTP matters.
-
-Either way, share the reset with the integration tests:
-`crates/api/tests/common/mod.rs` already runs a `TRUNCATE` over the data
-tables (line ~142) to clean up between tests.
+If calling the reset over HTTP turns out to matter, the endpoint version is
+`POST /admin/reset`, only mounted when `RESET_ENABLED=true` (like
+`exposed.metrics` in `crates/api/src/lib.rs`), checking a `RESET_TOKEN`
+header with a constant-time compare. The cron job is then a `curl`.
 
 **How to delete.** One `TRUNCATE ... RESTART IDENTITY CASCADE` over the
-data tables is quick and gets around the foreign keys. List the tables
-explicitly and don't discover them, so a new table (and `_sqlx_migrations`)
-isn't wiped without someone deciding to. Add a test that fails when a
-migration adds a table the reset doesn't list.
+data tables is quick and gets around the foreign keys.
+`crates/api/tests/common/mod.rs` (line ~142) already runs this between
+tests; move the table list somewhere both can share it. List the tables
+explicitly rather than discovering them, so `_sqlx_migrations` and any new
+table aren't wiped without someone deciding to.
 
-**Neon alternative.** Neon can reset a branch from its parent
-(`neon branches reset`). Keep a clean parent branch with the seed data and
-reset the production branch from it on a schedule. No code in Tulsi, but it
-only works on Neon, not on the homelab Postgres.
+**Neon.** A nightly reset wakes Neon's compute once a night, which is a few
+minutes of CU-hours a month. Neon can also reset a branch from a clean
+parent branch (`neon branches reset`) with no Tulsi code, but the command
+also works against local Postgres, and it can be tested.
 
-**Related.** TUL-016 (Home page): if the demo is reset regularly, the Home
-page should say so ("data is deleted every night"). TUL-015 (Playwright
-against the real API) may want the same reset between test runs.
+**Related.** TUL-016 (Home page): the Home page should tell visitors that
+the demo is wiped every night, Users included. TUL-018 (status page): a
+reset shouldn't look like an outage.
