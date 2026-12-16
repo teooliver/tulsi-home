@@ -1,7 +1,7 @@
 # TUL-000: Title
 
 - **Status:** Backlog
-- **Repos:** tulsi-rust-backend, tulsi-web, homelab-k3s, observability (keep the ones this touches)
+- **Repos:** tulsi-rust-backend, tulsi-web, observability (keep the ones this touches)
 - **Created:** YYYY-MM-DD
 
 ## Description

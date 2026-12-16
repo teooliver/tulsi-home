@@ -1,7 +1,7 @@
 # Tulsi — Home Repo
 
 Home for agent work on Tulsi, a task-management app (Rust API, Foldkit web client,
-homelab deployment, observability stack). Run the agent from here. Each repo
+observability stack). Run the agent from here. Each repo
 below is its own git repo: commit inside that repo, not here.
 
 ## Shared docs
@@ -24,7 +24,5 @@ Paths are relative to this repo; the repos sit beside it in the parent `tulsi` f
 - tulsi-web (Foldkit + Effect web client for the API): `../clients/tulsi-web`.
   Clone from https://github.com/teooliver/tulsi-web-client.git if missing.
   Read its AGENTS.md first. Regenerating its API client needs the backend on :8080.
-- homelab-k3s (K3s manifests deploying Tulsi to a Raspberry Pi): `../homelab-k3s`.
-  Clone from git@github.com:teooliver/homelab-k3s.git if missing (private repo).
 - observability (Docker Compose Grafana/Prometheus/Tempo/Loki stack for the
   backend): `../observability`. Clone from https://github.com/teooliver/tulsi-grafana.git if missing.

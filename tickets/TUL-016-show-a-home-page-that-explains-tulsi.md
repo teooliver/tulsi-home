@@ -21,8 +21,8 @@ It should say roughly:
 - What Tulsi is: a task management tool where people organise Tasks into
   Projects and track them on Kanban Boards (see `GLOSSARY.md`).
 - That it's a personal project, and what it's built with: a Rust/Axum/
-  Postgres API, a Foldkit + Effect web client, deployed with K3s on a
-  Raspberry Pi, with Grafana/Prometheus/Tempo/Loki for observability.
+  Postgres API, a Foldkit + Effect web client, deployed on Railway,
+  Cloudflare and Neon, with Grafana/Prometheus/Tempo/Loki for observability.
 - Where to go next: Log in, Register, and the source code.
 
 ## Acceptance criteria

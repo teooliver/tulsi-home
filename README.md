@@ -28,7 +28,6 @@ tulsi/
 ├── tulsi-home/                  ← this repo
 ├── backend/tulsi-rust-backend/  ← API
 ├── clients/tulsi-web/           ← web client
-├── homelab-k3s/                 ← deployment
 └── observability/               ← metrics, traces and logs
 ```
 
@@ -36,7 +35,6 @@ tulsi/
 |---|---|---|
 | **tulsi-rust-backend** | REST API built with Rust, Axum, sqlx and Postgres. JWT auth, Swagger UI. | [teooliver/tulsi-backend-rust](https://github.com/teooliver/tulsi-backend-rust) |
 | **tulsi-web** | Web client built with [Foldkit](https://foldkit.dev) and [Effect](https://effect.website). Its API client is generated from the backend. | [teooliver/tulsi-web-client](https://github.com/teooliver/tulsi-web-client) |
-| **homelab-k3s** | Kubernetes manifests that deploy Tulsi to a Raspberry Pi running K3s, with Prometheus and Grafana. | `teooliver/homelab-k3s` (private) |
 | **observability** | Docker Compose stack (Grafana, Prometheus, Tempo, Loki, OTel Collector) for local backend monitoring. | [teooliver/tulsi-grafana](https://github.com/teooliver/tulsi-grafana) |
 
 Each repo has its own README with setup steps, and an `AGENTS.md` with its
@@ -51,7 +49,6 @@ mkdir tulsi && cd tulsi
 git clone https://github.com/teooliver/tulsi-home.git tulsi-home
 git clone https://github.com/teooliver/tulsi-backend-rust.git backend/tulsi-rust-backend
 git clone https://github.com/teooliver/tulsi-web-client.git clients/tulsi-web
-git clone git@github.com:teooliver/homelab-k3s.git homelab-k3s
 git clone https://github.com/teooliver/tulsi-grafana.git observability
 ```
 
