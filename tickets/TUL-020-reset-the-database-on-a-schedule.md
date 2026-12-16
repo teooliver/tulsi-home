@@ -77,8 +77,8 @@ Every Session ends with it (`refresh_tokens` cascades from `users`), and
 visitors have to Register again after each reset. No sample data is loaded
 afterwards; running `make seed-neon` by hand is still possible.
 
-**Decided: it's for the public demo in production** (Railway + Neon). The
-homelab doesn't need it. Production isn't live yet, so the scheduled part
+**Decided: it's for the public demo in production** (Railway + Neon).
+Production isn't live yet, so the scheduled part
 can only be finished once it is (see `docs/deployment.md`); the endpoint,
 the command and their tests don't have to wait.
 

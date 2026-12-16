@@ -31,9 +31,6 @@ The components follow the production deployment described in the backend's
 | API | Railway | `GET /livez` returns `200 ok` |
 | Database | Neon | `GET /health` returns 200 (it runs `SELECT 1`) |
 
-The homelab deployment is only reachable on the local network, so it's not
-on the page.
-
 The tool we pick must meet these requirements:
 
 - **Separate from Tulsi.** The page has to keep working when Tulsi is down,
@@ -74,8 +71,7 @@ The tool we pick must meet these requirements:
    in a third-party dashboard, and free plans limit custom domains and
    branding.
 3. **Self-hosted Uptime Kuma**: nicest dashboard, but it has to run
-   somewhere public that isn't Railway. The Pi isn't reachable from outside,
-   and a status page on the homelab goes down with the house's internet.
+   somewhere public that isn't Railway.
 
 **Neon.** TUL-005 added `/livez` so that uptime checks don't wake Neon:
 compute suspends after 5 minutes idle, and the Free plan includes 100
