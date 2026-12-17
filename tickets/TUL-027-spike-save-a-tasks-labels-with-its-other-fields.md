@@ -125,9 +125,9 @@ Whatever the option, decide whether Label changes become History Events:
   `repo.find_by_id` in a separate query beforehand, possibly served from
   the cache, not from the locked row the update uses. Two updates at once
   could record the wrong old values.
-- These are independent of Labels, but if Labels move into `UpdateTask` it
-  would be a good moment to record History inside the same transaction.
-  They may deserve their own Ticket.
+- Both now have their own Tickets: TUL-028 (record Task History in the
+  same transaction as the change) and TUL-029 (record the right "before"
+  values). Label History, if added, should follow whatever they settle on.
 
 ## Acceptance criteria
 
@@ -135,8 +135,6 @@ Whatever the option, decide whether Label changes become History Events:
       concurrent edits, client complexity (web client, MCP, scripts), API
       compatibility, and the amount of backend work.
 - [ ] A decision on Label History: whether to record it and in what shape.
-- [ ] A decision on whether to move History writes into the update's
-      transaction now, later (own Ticket), or not at all.
 - [ ] The outcome is written in this Ticket's Notes (or an ADR in
       tulsi-rust-backend if it changes how the API is designed), and the
       follow-up work is captured as new Ticket(s).
