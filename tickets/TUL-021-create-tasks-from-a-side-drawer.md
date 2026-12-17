@@ -1,0 +1,57 @@
+# TUL-021: Create Tasks from a side drawer
+
+- **Status:** Backlog
+- **Repos:** tulsi-web
+- **Created:** 2026-12-17
+
+## Description
+
+Today every Column on a Board has its own "+ Add Task" button at the bottom,
+and clicking it opens the New Task form inline in that Column. A Board with
+several Columns repeats the button again and again. The inline form also
+squeezes the title, description and Project picker into the Column's narrow
+width and pushes the Column's Tasks around while it is open.
+
+Replace the per-Column buttons with a single "New Task" button in the
+Board's header, next to the "⚙ Config" link. Clicking it opens a side drawer
+that slides in from the right edge of the screen and holds the New Task
+form. The Board stays visible behind it.
+
+Because the button no longer belongs to a Column, the form has to ask which
+Column the Task goes into. The create-Task API already takes an optional
+`column_id`, so no backend change is needed.
+
+## Acceptance criteria
+
+- [ ] The Board header shows one "New Task" button next to "⚙ Config".
+      Columns no longer show a "+ Add Task" button or an inline form.
+- [ ] Clicking "New Task" opens a drawer that slides in from the right and
+      holds the form: title, description (optional), Project and Column.
+- [ ] The Column field lists the Board's Columns in Position order and
+      starts on the first Column. The button is disabled, or explains why,
+      when the Board has no Columns.
+- [ ] Sending the form creates the Task at the bottom of the chosen Column,
+      shows it on the Board and closes the drawer. A failed request keeps the
+      drawer open with the error and what was typed.
+- [ ] Escape, the drawer's close button and a click on the backdrop close
+      the drawer without creating a Task.
+- [ ] The drawer is an accessible modal dialog: focus moves to the title
+      field when it opens, stays inside the drawer while it is open, and
+      returns to the "New Task" button when it closes.
+- [ ] The slide animation is skipped when the User prefers reduced motion.
+- [ ] Scene and story tests cover opening, sending, failing and cancelling
+      the form, replacing the per-Column New Task tests.
+
+## Notes
+
+- The current form lives in `board/newTask/` in tulsi-web. Its `Open`
+  state holds a `columnId`; that becomes a field the User picks instead of
+  the Column the button was in.
+- Foldkit's `Dialog` (already used for the Task dialog in
+  `loggedIn/view.ts` and in `ui/formDialog.ts`) should give the modal
+  behaviour; the drawer is mostly a different panel position and a slide-in
+  transition.
+- Open question: should the drawer remember the last Project and Column
+  picked, so adding several Tasks in a row is quicker?
+- Open question: is a keyboard shortcut (e.g. `n`) to open the drawer
+  worth adding here, alongside the existing keyboard controls?
