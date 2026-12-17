@@ -1,6 +1,6 @@
 # TUL-016: Show a Home page that explains Tulsi
 
-- **Status:** Ready
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-13
 
@@ -27,19 +27,19 @@ It should say roughly:
 
 ## Acceptance criteria
 
-- [ ] Visiting `/` without a Session shows the Home page instead of
+- [x] Visiting `/` without a Session shows the Home page instead of
       redirecting to Log in.
-- [ ] The Home page explains what Tulsi is and what it's built with, using
+- [x] The Home page explains what Tulsi is and what it's built with, using
       the terms from `GLOSSARY.md`.
-- [ ] It has links to Log in and Register, and to the GitHub repos.
-- [ ] Routes that need a Session (`/boards`, `/projects`, ...) still
+- [x] It has links to Log in and Register, and to the GitHub repos.
+- [x] Routes that need a Session (`/boards`, `/projects`, ...) still
       redirect a logged-out visitor to Log in.
-- [ ] Logged-in Users see the same explanation at `/`, with the welcome
+- [x] Logged-in Users see the same explanation at `/`, with the welcome
       line ("Welcome, {name}.") and a link to their Boards in place of the
       Log in and Register links.
-- [ ] Log in and Register still land on Home.
-- [ ] The page reads well on a phone and a desktop width.
-- [ ] `story`/`scene` tests cover: a logged-out visitor sees the Home page
+- [x] Log in and Register still land on Home.
+- [x] The page reads well on a phone and a desktop width.
+- [x] `story`/`scene` tests cover: a logged-out visitor sees the Home page
       at `/`, and its links lead to Log in and Register.
 
 ## Notes
@@ -61,3 +61,9 @@ and the links. A screenshot of a Board would help, but it can come later.
 
 **Related.** TUL-015's Session tests expect Register to land on Home; keep
 that true.
+
+**Shipped.** Live at `https://app.tulsi.work` and `https://www.tulsi.work`
+(the same app). The page also warns that the demo is deleted every night,
+Users included, ahead of TUL-020. While the Session is restored on `/`, the
+explanation shows at once with "Loading…" in place of the links. The
+logged-in layout got a phone layout too: its sidebar stacks above the page.
