@@ -43,9 +43,16 @@ Column the Task goes into. The create-Task API already takes an optional
 - [ ] The drawer is an accessible modal dialog: focus moves to the title
       field when it opens, stays inside the drawer while it is open, and
       returns to the "New Task" button when it closes.
+- [ ] Pressing `n` on a Board opens the drawer, the same as clicking
+      "New Task". It does nothing while the User is typing in a field, while
+      a Task is being moved, while the drawer or another dialog is already
+      open, or when the Board has no Columns.
+- [ ] The "New Task" button shows the shortcut (`aria-keyshortcuts` and a
+      visible `n` hint, like the `?` hint on "⌨ Keyboard controls"), and
+      the keyboard controls popover lists it.
 - [ ] The slide animation is skipped when the User prefers reduced motion.
-- [ ] Scene and story tests cover opening, sending, failing and cancelling
-      the form, replacing the per-Column New Task tests.
+- [ ] Scene and story tests cover opening (by button and by `n`), sending,
+      failing and cancelling the form, replacing the per-Column New Task tests.
 
 ## Notes
 
@@ -58,5 +65,8 @@ Column the Task goes into. The create-Task API already takes an optional
   `loggedIn/view.ts` and in `ui/formDialog.ts`) should give the modal
   behaviour; the drawer is mostly a different panel position and a slide-in
   transition.
-- Open question: is a keyboard shortcut (e.g. `n`) to open the drawer
-  worth adding here, alongside the existing keyboard controls?
+- The `n` shortcut can be one more binding next to `?` in
+  `board/subscription.ts` (`shortcutSubscriptions`, using
+  `Dom.streamFromKeyBindings`), with the same "off while a Task is being
+  moved" rule. The popover's table is captioned "Moving Tasks with the
+  keyboard" today, so it needs a row or section for Board shortcuts.
