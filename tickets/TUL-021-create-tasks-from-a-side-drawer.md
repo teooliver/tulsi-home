@@ -27,9 +27,14 @@ Column the Task goes into. The create-Task API already takes an optional
       Columns no longer show a "+ Add Task" button or an inline form.
 - [ ] Clicking "New Task" opens a drawer that slides in from the right and
       holds the form: title, description (optional), Project and Column.
-- [ ] The Column field lists the Board's Columns in Position order and
-      starts on the first Column. The button is disabled, or explains why,
-      when the Board has no Columns.
+- [ ] The User picks the Column with a select component that lists the
+      Board's Columns in Position order and starts on the first Column. The
+      "New Task" button is disabled, or explains why, when the Board has no
+      Columns.
+- [ ] The User picks the Project with the same Project picker the form has
+      today.
+- [ ] Each time the drawer opens, the form starts empty, with the first
+      Column and no Project picked. It does not remember earlier picks.
 - [ ] Sending the form creates the Task at the bottom of the chosen Column,
       shows it on the Board and closes the drawer. A failed request keeps the
       drawer open with the error and what was typed.
@@ -47,11 +52,11 @@ Column the Task goes into. The create-Task API already takes an optional
 - The current form lives in `board/newTask/` in tulsi-web. Its `Open`
   state holds a `columnId`; that becomes a field the User picks instead of
   the Column the button was in.
+- `@foldkit/ui` has `Select` and `Listbox` components to build the Column
+  picker on. The Project picker stays the existing `Combobox`.
 - Foldkit's `Dialog` (already used for the Task dialog in
   `loggedIn/view.ts` and in `ui/formDialog.ts`) should give the modal
   behaviour; the drawer is mostly a different panel position and a slide-in
   transition.
-- Open question: should the drawer remember the last Project and Column
-  picked, so adding several Tasks in a row is quicker?
 - Open question: is a keyboard shortcut (e.g. `n`) to open the drawer
   worth adding here, alongside the existing keyboard controls?
