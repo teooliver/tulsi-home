@@ -15,7 +15,7 @@ change a Ticket's Status and re-run the script.
 |---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |
 
-## Backlog (11)
+## Backlog (12)
 
 | Ticket | Title | Repos |
 |---|---|---|
@@ -30,6 +30,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-018](TUL-018-publish-a-status-page.md) | Spike: choose a tool for a public status page | web, backend, new status page repo |
 | [TUL-021](TUL-021-create-tasks-from-a-side-drawer.md) | Create Tasks from a side drawer | web |
 | [TUL-022](TUL-022-show-a-projects-tasks-on-its-details-page.md) | Show a Project's Tasks on its details page | backend, web |
+| [TUL-023](TUL-023-add-an-mcp-server-to-the-backend.md) | Add an MCP server to the backend | backend, web |
 
 ## Done (9)
 
