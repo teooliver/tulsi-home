@@ -85,9 +85,10 @@ detaches Labels. The one gap is that it can't clear the Assignee, which
   can be moved to any Column.
 - Saving is one `PUT /tasks/{id}` for the title, description, Project,
   Assignee and Column, plus one attach or detach request per Label change.
-  These aren't one transaction, hence the "partly failed" criterion. If
-  that turns out to be clumsy, `UpdateTask` could take the full list of
-  Label ids so everything saves at once.
+  These aren't one transaction, hence the "partly failed" criterion. This
+  Ticket uses the backend as it is on purpose. Whether Labels should save
+  in the same request (and be recorded in Task History) is the spike
+  TUL-027.
 - `UpdateTask` uses plain `Option` fields, and the update query only
   touches `assigned_to` when one is sent, so `null` and "left out" look the
   same. Fix it the same way TUL-024 plans to for the estimate (e.g.
