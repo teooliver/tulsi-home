@@ -16,7 +16,7 @@ change a Ticket's Status and re-run the script.
 |---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |
 
-## Backlog (15)
+## Backlog (17)
 
 | Ticket | Title | Repos |
 |---|---|---|
@@ -35,6 +35,8 @@ change a Ticket's Status and re-run the script.
 | [TUL-025](TUL-025-export-projects-and-tasks.md) | Export Projects and Tasks | backend, web |
 | [TUL-026](TUL-026-edit-and-delete-a-task-in-the-web-client.md) | Edit and delete a Task in the web client | web, backend |
 | [TUL-027](TUL-027-spike-save-a-tasks-labels-with-its-other-fields.md) | Spike: save a Task's Labels with its other fields | backend, web |
+| [TUL-028](TUL-028-record-task-history-in-the-same-transaction-as-the-change.md) | Record Task History in the same transaction as the change | backend |
+| [TUL-029](TUL-029-record-the-right-before-values-in-task-history.md) | Record the right "before" values in Task History | backend |
 
 ## Done (9)
 
