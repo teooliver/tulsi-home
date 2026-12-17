@@ -5,52 +5,53 @@ change a Ticket's Status and re-run the script.
 
 ## In progress (2)
 
-| Ticket | Title | Repos |
-|---|---|---|
-| [TUL-011](TUL-011-spike-property-based-browser-testing-with-bombadil.md) | Spike: property-based browser testing with Bombadil | web, backend |
-| [TUL-021](TUL-021-create-tasks-from-a-side-drawer.md) | Create Tasks from a side drawer | web |
+| Ticket | Title | Repos | Depends on |
+|---|---|---|---|
+| [TUL-011](TUL-011-spike-property-based-browser-testing-with-bombadil.md) | Spike: property-based browser testing with Bombadil | web, backend |  |
+| [TUL-021](TUL-021-create-tasks-from-a-side-drawer.md) | Create Tasks from a side drawer | web |  |
 
 ## Ready (1)
 
-| Ticket | Title | Repos |
-|---|---|---|
-| [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |
+| Ticket | Title | Repos | Depends on |
+|---|---|---|---|
+| [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 
-## Backlog (17)
+## Backlog (18)
 
-| Ticket | Title | Repos |
-|---|---|---|
-| [TUL-001](TUL-001-restrict-boards-to-teams.md) | Restrict Boards to the Teams they're shared with | backend, web |
-| [TUL-007](TUL-007-name-what-history-events-refer-to.md) | Name what History Events refer to | backend, web |
-| [TUL-008](TUL-008-delete-a-column-and-move-its-tasks-in-one-request.md) | Delete a Column and Move its Tasks in one request | backend, web |
-| [TUL-009](TUL-009-save-column-positions-in-one-request.md) | Save a Board's Column Positions in one request | backend, web |
-| [TUL-010](TUL-010-fetch-a-board-with-its-columns-and-tasks.md) | Fetch a Board with its Columns and Tasks in one request | backend, web |
-| [TUL-013](TUL-013-change-a-project-prefix-after-it-has-tasks.md) | Change a Project's Prefix after it has Tasks | backend, web |
-| [TUL-014](TUL-014-learning-rewrite-the-prefix-backfill-in-rust.md) | Learning: rewrite the Prefix backfill in Rust | backend |
-| [TUL-015](TUL-015-test-the-web-client-against-the-real-api-in-playwright.md) | Test the web client against the real API in Playwright | web, backend |
-| [TUL-018](TUL-018-publish-a-status-page.md) | Spike: choose a tool for a public status page | web, backend, new status page repo |
-| [TUL-022](TUL-022-show-a-projects-tasks-on-its-details-page.md) | Show a Project's Tasks on its details page | backend, web |
-| [TUL-023](TUL-023-add-an-mcp-server-to-the-backend.md) | Add an MCP server to the backend | backend, web |
-| [TUL-024](TUL-024-give-tasks-an-estimate-in-story-points.md) | Give Tasks an estimate in story points | backend, web |
-| [TUL-025](TUL-025-export-projects-and-tasks.md) | Export Projects and Tasks | backend, web |
-| [TUL-026](TUL-026-edit-and-delete-a-task-in-the-web-client.md) | Edit and delete a Task in the web client | web, backend |
-| [TUL-027](TUL-027-spike-save-a-tasks-labels-with-its-other-fields.md) | Spike: save a Task's Labels with its other fields | backend, web |
-| [TUL-028](TUL-028-record-task-history-in-the-same-transaction-as-the-change.md) | Record Task History in the same transaction as the change | backend |
-| [TUL-029](TUL-029-record-the-right-before-values-in-task-history.md) | Record the right "before" values in Task History | backend |
+| Ticket | Title | Repos | Depends on |
+|---|---|---|---|
+| [TUL-001](TUL-001-restrict-boards-to-teams.md) | Restrict Boards to the Teams they're shared with | backend, web |  |
+| [TUL-007](TUL-007-name-what-history-events-refer-to.md) | Name what History Events refer to | backend, web |  |
+| [TUL-008](TUL-008-delete-a-column-and-move-its-tasks-in-one-request.md) | Delete a Column and Move its Tasks in one request | backend, web |  |
+| [TUL-009](TUL-009-save-column-positions-in-one-request.md) | Save a Board's Column Positions in one request | backend, web |  |
+| [TUL-010](TUL-010-fetch-a-board-with-its-columns-and-tasks.md) | Fetch a Board with its Columns and Tasks in one request | backend, web |  |
+| [TUL-013](TUL-013-change-a-project-prefix-after-it-has-tasks.md) | Change a Project's Prefix after it has Tasks | backend, web |  |
+| [TUL-014](TUL-014-learning-rewrite-the-prefix-backfill-in-rust.md) | Learning: rewrite the Prefix backfill in Rust | backend |  |
+| [TUL-015](TUL-015-test-the-web-client-against-the-real-api-in-playwright.md) | Test the web client against the real API in Playwright | web, backend |  |
+| [TUL-018](TUL-018-publish-a-status-page.md) | Spike: choose a tool for a public status page | web, backend, new status page repo |  |
+| [TUL-022](TUL-022-show-a-projects-tasks-on-its-details-page.md) | Show a Project's Tasks on its details page | backend, web |  |
+| [TUL-023](TUL-023-add-an-mcp-server-to-the-backend.md) | Add an MCP server to the backend | backend, web |  |
+| [TUL-024](TUL-024-give-tasks-an-estimate-in-story-points.md) | Give Tasks an estimate in story points | backend, web | TUL-030 (Backlog) |
+| [TUL-025](TUL-025-export-projects-and-tasks.md) | Export Projects and Tasks | backend, web |  |
+| [TUL-026](TUL-026-edit-and-delete-a-task-in-the-web-client.md) | Edit and delete a Task in the web client | web | TUL-030 (Backlog) |
+| [TUL-027](TUL-027-spike-save-a-tasks-labels-with-its-other-fields.md) | Spike: save a Task's Labels with its other fields | backend, web |  |
+| [TUL-028](TUL-028-record-task-history-in-the-same-transaction-as-the-change.md) | Record Task History in the same transaction as the change | backend |  |
+| [TUL-029](TUL-029-record-the-right-before-values-in-task-history.md) | Record the right "before" values in Task History | backend |  |
+| [TUL-030](TUL-030-let-updates-clear-optional-fields.md) | Let updates clear optional fields | backend |  |
 
 ## Done (9)
 
-| Ticket | Title | Repos |
-|---|---|---|
-| [TUL-002](archive/TUL-002-order-tasks-within-a-column.md) | Let Users order the Tasks within a Column | backend, web |
-| [TUL-003](archive/TUL-003-give-tasks-a-readable-number.md) | Give each Task a short, readable number | backend, web |
-| [TUL-004](archive/TUL-004-keep-users-signed-in-with-refresh-tokens.md) | Keep Users logged in in the web client with refresh tokens | web, backend |
-| [TUL-005](archive/TUL-005-add-a-liveness-route-that-skips-the-database.md) | Add a liveness route that doesn't query the database | backend |
-| [TUL-006](archive/TUL-006-connect-to-postgres-over-verified-tls.md) | Connect to Postgres over verified TLS, locally and in production | backend |
-| [TUL-012](archive/TUL-012-show-task-references-in-the-web-client.md) | Show Task References in the web client | web |
-| [TUL-016](archive/TUL-016-show-a-home-page-that-explains-tulsi.md) | Show a Home page that explains Tulsi | web |
-| [TUL-017](archive/TUL-017-stop-flashing-the-loading-state-on-navigation.md) | Stop flashing the loading state on navigation | web |
-| [TUL-019](archive/TUL-019-serve-the-web-client-and-api-from-one-domain.md) | Serve the web client and API from one domain so the refresh cookie works in production | web, backend |
+| Ticket | Title | Repos | Depends on |
+|---|---|---|---|
+| [TUL-002](archive/TUL-002-order-tasks-within-a-column.md) | Let Users order the Tasks within a Column | backend, web |  |
+| [TUL-003](archive/TUL-003-give-tasks-a-readable-number.md) | Give each Task a short, readable number | backend, web |  |
+| [TUL-004](archive/TUL-004-keep-users-signed-in-with-refresh-tokens.md) | Keep Users logged in in the web client with refresh tokens | web, backend |  |
+| [TUL-005](archive/TUL-005-add-a-liveness-route-that-skips-the-database.md) | Add a liveness route that doesn't query the database | backend |  |
+| [TUL-006](archive/TUL-006-connect-to-postgres-over-verified-tls.md) | Connect to Postgres over verified TLS, locally and in production | backend |  |
+| [TUL-012](archive/TUL-012-show-task-references-in-the-web-client.md) | Show Task References in the web client | web |  |
+| [TUL-016](archive/TUL-016-show-a-home-page-that-explains-tulsi.md) | Show a Home page that explains Tulsi | web |  |
+| [TUL-017](archive/TUL-017-stop-flashing-the-loading-state-on-navigation.md) | Stop flashing the loading state on navigation | web |  |
+| [TUL-019](archive/TUL-019-serve-the-web-client-and-api-from-one-domain.md) | Serve the web client and API from one domain so the refresh cookie works in production | web, backend |  |
 
 ## Dropped (0)
 

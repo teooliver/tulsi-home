@@ -146,9 +146,9 @@ Whatever the option, decide whether Label changes become History Events:
 
 - Comes from TUL-026 (edit and delete a Task). TUL-026 deliberately uses
   the backend as it is, including the partial-failure handling.
-- TUL-024 (estimate) and TUL-026 both need `UpdateTask` to tell `null`
-  apart from a missing field. Option B or C would add another optional
-  field to the same struct, so it is worth doing in the same style.
+- TUL-030 adds a shared three-state update field (left out / `null` /
+  value) to `UpdateTask`. Option B or C would add another optional field to
+  the same struct and should use it.
 - TUL-023 (MCP server): an "update Task" tool is much simpler for agents if
   Labels save in the same call.
 - TUL-025 (Export) exports `task_labels`. If Label History is added, the

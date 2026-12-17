@@ -3,8 +3,10 @@
 #
 # 1. Moves Done and Dropped Tickets into tickets/archive/, and any other
 #    Ticket found in archive/ (say, a reopened one) back to tickets/.
-# 2. Writes BOARD.md: every Ticket grouped by Status, read from each Ticket's
-#    Status and Repos fields.
+# 2. Warns about Ready and In progress Tickets whose `Depends on` Tickets
+#    aren't Done yet.
+# 3. Writes BOARD.md: every Ticket grouped by Status, read from each Ticket's
+#    Status, Repos and Depends on fields.
 #
 #   scripts/board.sh
 #
@@ -15,8 +17,19 @@ cd "$(dirname "$0")/../tickets"
 
 STATUSES=("In progress" "Ready" "Backlog" "Done" "Dropped")
 
-# Print the value of a `- **Name:** value` line in a Ticket.
-field() { grep -m1 "^- \*\*$1:\*\*" "$2" | sed "s/^- \*\*$1:\*\* *//"; }
+# Print the value of a `- **Name:** value` line in a Ticket, or nothing if
+# the Ticket has no such line.
+field() { grep -m1 "^- \*\*$1:\*\*" "$2" | sed "s/^- \*\*$1:\*\* *//" || true; }
+
+# Print the Ticket ids (TUL-030 ...) in a Ticket's `Depends on` field.
+depends_on() { field "Depends on" "$1" | grep -o 'TUL-[0-9]*' || true; }
+
+# Print the file of the Ticket with id $1 (TUL-030), or nothing if unknown.
+ticket_file() {
+  for t in $tickets; do
+    case "$(basename "$t")" in "$1"-*) echo "$t"; return ;; esac
+  done
+}
 
 # Move a Ticket, keeping git history if git tracks it.
 move() {
@@ -56,6 +69,27 @@ for f in $tickets; do
   $known || echo "warning: $f has unknown Status '$status'" >&2
 done
 
+# Warn about Tickets being picked up (or about to be) before what they depend
+# on is Done, and about dependencies that don't exist.
+for f in $tickets; do
+  status=$(field Status "$f")
+  id=$(basename "$f" | grep -o '^TUL-[0-9]*')
+  for dep in $(depends_on "$f"); do
+    dep_file=$(ticket_file "$dep")
+    if [ -z "$dep_file" ]; then
+      echo "warning: $id depends on $dep, which doesn't exist" >&2
+      continue
+    fi
+    dep_status=$(field Status "$dep_file")
+    case "$status" in
+      Ready|"In progress")
+        [ "$dep_status" = "Done" ] ||
+          echo "warning: $id is $status but depends on $dep, which is $dep_status" >&2
+        ;;
+    esac
+  done
+done
+
 {
   echo "# Board"
   echo
@@ -69,15 +103,23 @@ done
       id=$(basename "$f" | grep -o '^TUL-[0-9]*')
       title=$(head -1 "$f" | sed "s/^# $id: *//")
       repos=$(field Repos "$f" | sed 's/tulsi-rust-backend/backend/g; s/tulsi-web/web/g')
-      rows+="| [$id]($f) | $title | $repos |"$'\n'
+      # Dependencies, with their Status when they aren't Done yet.
+      deps=""
+      for dep in $(depends_on "$f"); do
+        dep_file=$(ticket_file "$dep")
+        dep_status=$([ -n "$dep_file" ] && field Status "$dep_file" || echo "missing")
+        [ "$dep_status" = "Done" ] && label="$dep" || label="$dep ($dep_status)"
+        deps+="${deps:+, }$label"
+      done
+      rows+="| [$id]($f) | $title | $repos | $deps |"$'\n'
       count=$((count + 1))
     done
     echo
     echo "## $status ($count)"
     echo
     if [ "$count" -gt 0 ]; then
-      echo "| Ticket | Title | Repos |"
-      echo "|---|---|---|"
+      echo "| Ticket | Title | Repos | Depends on |"
+      echo "|---|---|---|---|"
       printf '%s' "$rows"
     else
       echo "_None._"

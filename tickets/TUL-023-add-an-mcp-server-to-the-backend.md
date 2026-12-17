@@ -85,6 +85,9 @@ any time.
 - Left out on purpose: deleting things (Tasks, Columns, Boards, Projects)
   through MCP, managing Boards, Columns and Labels, and OAuth 2.1 login for
   MCP clients. Each could be its own Ticket later.
+- The "update a Task" tool can only clear the Assignee once TUL-030 is
+  Done (the API ignores `null` today). If this is built first, leave
+  clearing out of the tool or build TUL-030 first.
 - Related: TUL-010 (fetch a Board with its Columns and Tasks) and TUL-022
   (a Project's Tasks with their Column and Board), which the read tools can
   reuse.
