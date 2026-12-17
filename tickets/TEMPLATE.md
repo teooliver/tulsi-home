@@ -3,6 +3,7 @@
 - **Status:** Backlog
 - **Repos:** tulsi-rust-backend, tulsi-web, observability (keep the ones this touches)
 - **Created:** YYYY-MM-DD
+- **Depends on:** TUL-000, TUL-000 (optional: Tickets that must be Done first; delete the line if none)
 
 ## Description
 

@@ -1,8 +1,9 @@
 # TUL-026: Edit and delete a Task in the web client
 
 - **Status:** Backlog
-- **Repos:** tulsi-web, tulsi-rust-backend
+- **Repos:** tulsi-web
 - **Created:** 2026-12-17
+- **Depends on:** TUL-030
 
 ## Description
 
@@ -22,7 +23,7 @@ modal.
 The backend already updates the title, description, Project, Assignee and
 Column in one request, recording History for each change, and attaches and
 detaches Labels. The one gap is that it can't clear the Assignee, which
-"No one" needs.
+"No one" needs. TUL-030 fixes that, and this Ticket depends on it.
 
 ## Acceptance criteria
 
@@ -62,14 +63,6 @@ detaches Labels. The one gap is that it can't clear the Assignee, which
       gone from the Board.
 - [ ] If deleting fails, the modal stays open with the error.
 
-### Backend
-
-- [ ] Updating a Task can set its Assignee to no one. Sending `null` clears
-      it, and leaving the field out keeps the current Assignee. Clearing it
-      adds an Assignee History Event with the old User and no new one.
-- [ ] The OpenAPI spec documents the difference, and tests cover clearing
-      and keeping the Assignee.
-
 ### Tests
 
 - [ ] Web client scene and story tests cover opening the drawer from the
@@ -89,11 +82,11 @@ detaches Labels. The one gap is that it can't clear the Assignee, which
   Ticket uses the backend as it is on purpose. Whether Labels should save
   in the same request (and be recorded in Task History) is the spike
   TUL-027.
-- `UpdateTask` uses plain `Option` fields, and the update query only
-  touches `assigned_to` when one is sent, so `null` and "left out" look the
-  same. Fix it the same way TUL-024 plans to for the estimate (e.g.
-  `Option<Option<Uuid>>` with serde's `double_option`), and share the
-  approach.
+- **Depends on TUL-030.** `UpdateTask` uses plain `Option` fields, and the
+  update query only touches `assigned_to` when one is sent, so `null` and
+  "left out" look the same and the API can't clear the Assignee. Picking
+  "No one" in the Edit form would save as a success but change nothing.
+  TUL-030 fixes that for every clearable field. Build this Ticket after it.
 - Taking a Task out of every Column (so it is on no Board) isn't part of
   this Ticket.
 - Two Users editing the same Task at once: the last save wins. Detecting

@@ -47,6 +47,25 @@ so its number and history stay.
 | `Done` | All acceptance criteria are met. |
 | `Dropped` | Decided not to do it. Add a line saying why. |
 
+## Dependencies
+
+When a Ticket can't be built until another one is done, list the other
+Ticket in its `Depends on` field, under `Created`:
+
+```
+- **Depends on:** TUL-030, TUL-021
+```
+
+Leave the line out when there are none. Also say *why* in the Ticket's
+Notes, so the reason is clear when someone comes back to it.
+
+Before moving a Ticket to `In progress`, check that everything in its
+`Depends on` is `Done`. If it isn't, do the dependency first, or decide
+consciously to go ahead anyway and write that down in the Notes.
+`make board` helps: it shows each Ticket's dependencies on the board and
+prints a warning for every `Ready` or `In progress` Ticket that depends on
+one that isn't `Done`.
+
 ## Folders
 
 ```

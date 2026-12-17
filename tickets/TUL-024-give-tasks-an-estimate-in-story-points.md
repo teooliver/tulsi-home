@@ -3,6 +3,7 @@
 - **Status:** Backlog
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-17
+- **Depends on:** TUL-030
 
 ## Description
 
@@ -55,11 +56,11 @@ Task History, and Saved Views can filter by it.
 
 - Backend: a nullable `smallint` column with a `CHECK` on the allowed
   values, plus an `estimate` field on `Task`, `CreateTask` and `UpdateTask`.
-- `UpdateTask` uses plain `Option` fields today, so `null` and a missing
-  field both mean "leave unchanged" and nothing can be cleared. Clearing the
-  estimate needs the two told apart, e.g. `Option<Option<i16>>` with serde's
-  `double_option` or a `serde_with` helper. Do it in a way that could later
-  let the Assignee be cleared too.
+- **Depends on TUL-030.** `UpdateTask` uses plain `Option` fields today, so
+  `null` and a missing field both mean "leave unchanged" and nothing can be
+  cleared. TUL-030 adds a shared three-state update field (left out / `null`
+  / value). Clearing the estimate should use it instead of solving the same
+  problem again here.
 - Saved View Filters live in `SavedViewFilters` (`models/src/saved_view.rs`)
   and are applied in `find_tasks_for_saved_view`. The web client has no
   Saved Views screen yet, so the Filter is API-only for now.
