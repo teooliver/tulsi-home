@@ -16,7 +16,7 @@ change a Ticket's Status and re-run the script.
 |---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |
 
-## Backlog (13)
+## Backlog (14)
 
 | Ticket | Title | Repos |
 |---|---|---|
@@ -33,6 +33,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-023](TUL-023-add-an-mcp-server-to-the-backend.md) | Add an MCP server to the backend | backend, web |
 | [TUL-024](TUL-024-give-tasks-an-estimate-in-story-points.md) | Give Tasks an estimate in story points | backend, web |
 | [TUL-025](TUL-025-export-projects-and-tasks.md) | Export Projects and Tasks | backend, web |
+| [TUL-026](TUL-026-edit-and-delete-a-task-in-the-web-client.md) | Edit and delete a Task in the web client | web, backend |
 
 ## Done (9)
 
