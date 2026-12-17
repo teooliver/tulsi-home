@@ -1,6 +1,6 @@
 # TUL-021: Create Tasks from a side drawer
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-web
 - **Created:** 2026-12-17
 
