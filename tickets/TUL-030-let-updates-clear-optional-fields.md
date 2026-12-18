@@ -1,6 +1,6 @@
 # TUL-030: Let updates clear optional fields
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-17
 
@@ -70,25 +70,25 @@ Fields that can't be empty, where `null` must be refused:
 
 ## Acceptance criteria
 
-- [ ] There is one shared way (a type or serde helper, in `models`) for an
+- [x] There is one shared way (a type or serde helper, in `models`) for an
       update field with three states: left out, `null`, value. It's
       documented where it's defined, so new clearable fields (estimate,
       Labels in TUL-027) can reuse it.
-- [ ] `PUT /tasks/{id}` with `"assigned_to": null` removes the Assignee.
+- [x] `PUT /tasks/{id}` with `"assigned_to": null` removes the Assignee.
       Leaving it out keeps the current one. A User id sets it.
-- [ ] Clearing the Assignee records an `AssignmentChanged` History Event
+- [x] Clearing the Assignee records an `AssignmentChanged` History Event
       with the old User and no new value.
-- [ ] `PUT /labels/{id}` with `"color": null` removes the colour, and
+- [x] `PUT /labels/{id}` with `"color": null` removes the colour, and
       leaving it out keeps it.
-- [ ] `null` for a field that can't be empty (title, description, Project,
+- [x] `null` for a field that can't be empty (title, description, Project,
       Column, and the names in the other update structs) is refused with
-      400 and a message naming the field, instead of being ignored.
-- [ ] The OpenAPI spec shows which fields accept `null` and what it means,
+      422 and a message naming the field, instead of being ignored.
+- [x] The OpenAPI spec shows which fields accept `null` and what it means,
       so the generated web client types allow `null` only where it clears
       something.
-- [ ] Tests for `UpdateTask` and `UpdateLabel` cover all three states,
+- [x] Tests for `UpdateTask` and `UpdateLabel` cover all three states,
       plus a refused `null` for a field that can't be empty.
-- [ ] The web client's API client is regenerated and still builds (it
+- [x] The web client's API client is regenerated and still builds (it
       doesn't call `updateTask` or `updateLabel` today, so nothing else
       should change).
 
@@ -105,6 +105,12 @@ Fields that can't be empty, where `null` must be refused:
 - Taking a Task out of every Column (`"column_id": null`) is deliberately
   not supported here. If it is wanted later, the same three-state field
   makes it easy.
+- **422, not 400 (decided 2026-12-18).** A refused `null` gets 422 like the
+  API's other "valid JSON, wrong shape" errors (wrong type, missing
+  `project_id`, bad UUID). It's rejected while serde reads the body, so
+  Axum returns 422 with a message naming the field, e.g.
+  `title: can't be null; leave the field out to keep its current value`.
+  TUL-031 revisits 400 vs 422 for the whole API.
 - **Tickets that depend on this one:** TUL-024 (clearing an estimate) and
   TUL-026 (the Edit form's "No one" Assignee). TUL-023 (MCP update tool)
   and TUL-027 (Labels in `UpdateTask`) should reuse the same approach.
