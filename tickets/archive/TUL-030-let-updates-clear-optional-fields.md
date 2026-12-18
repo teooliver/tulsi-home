@@ -1,6 +1,6 @@
 # TUL-030: Let updates clear optional fields
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-17
 
