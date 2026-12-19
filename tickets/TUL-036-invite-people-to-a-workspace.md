@@ -40,10 +40,12 @@ let someone without an account sign up, can come later if we need them.
 
 ## Notes
 
-- **People without an account:** production keeps registration closed
-  (`REGISTRATION_ENABLED`), so a Workspace Admin can only add people who
-  already have an account. Decide before this is `Ready` how new people get
-  one, e.g. open registration, or let a System Admin create Users.
+- **Decided (2026-12-19): only people who already have an account can be
+  added.** Production keeps registration closed (`REGISTRATION_ENABLED`)
+  while Tulsi is in development, to keep it safe, so new people can't get an
+  account yet. That's accepted for now. Registration opens later, and then
+  anyone can sign up and be added. No admin screen or command to create Users
+  is planned.
 - **Revealing who has an account:** "no User with this email" tells a
   Workspace Admin whether someone uses Tulsi. That's acceptable while
   Workspace Admins are trusted people, but keep it in mind if anyone can
