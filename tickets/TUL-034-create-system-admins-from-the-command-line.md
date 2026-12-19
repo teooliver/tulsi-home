@@ -33,6 +33,8 @@ so this Ticket only manages Users.
       can't revoke themselves if they're the last one.
 - [ ] `PUT` and `DELETE /users/{id}` on another User need a System Admin.
       Everyone else can only change themselves.
+- [ ] The access token carries the System Admin flag, and `AuthUser`
+      exposes it. A refresh picks up a change to the flag.
 - [ ] `/auth/me` says whether the User is a System Admin, so the web client
       can show admin screens later.
 - [ ] `docs/deployment.md` explains how to create the first System Admin in
@@ -46,9 +48,14 @@ so this Ticket only manages Users.
 
 - ADR 0007: System Admins are made only from the command line and can't see
   what's inside a Workspace.
-- The access token holds only the User's id and email (TUL-004). Read the
-  flag from the database on the routes that need it, or add it to the token
-  and accept that revoking it only takes effect when the token expires
-  (15 minutes). Decide which while building, and write down the choice.
+- **Decided (2026-12-19): the System Admin flag goes in the access token.**
+  The access token holds only the User's id and email today (TUL-004). It
+  gets a claim saying whether the User is a System Admin, and `require_auth`
+  puts it on `AuthUser`, so admin routes don't need a database lookup. The
+  cost: making someone a System Admin, or revoking it, only takes effect at
+  their next refresh, up to 15 minutes later. That's fine while the only
+  System Admin is the project's developer. Revisit it if System Admins
+  become people we may need to remove quickly. Record it in ADR 0007 or a
+  small ADR of its own when building.
 - Railway can run a one-off command in the deployed container. Check that the
   production image includes the command.
