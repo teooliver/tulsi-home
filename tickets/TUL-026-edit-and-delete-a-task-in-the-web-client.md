@@ -1,6 +1,6 @@
 # TUL-026: Edit and delete a Task in the web client
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-web
 - **Created:** 2026-12-17
 - **Depends on:** TUL-030
