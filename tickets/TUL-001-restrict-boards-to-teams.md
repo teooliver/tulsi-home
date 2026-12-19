@@ -3,6 +3,7 @@
 - **Status:** Backlog
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-04
+- **Depends on:** TUL-032
 
 ## Description
 
@@ -52,6 +53,12 @@ Current schema: `migrations/003_create_boards.sql` (no owner),
 
 Likely tables: `teams`, `team_members (team_id, user_id)` and
 `board_teams (board_id, team_id)`.
+
+Depends on TUL-032, which puts Teams inside a Workspace, adds Workspace
+Admins (who manage Teams) and answers several of the questions below: Tasks
+follow their Project, and Projects and Boards are private until shared and
+can be shared with single Members as well as Teams. Revisit this Ticket once
+TUL-032 is settled.
 
 Open questions to settle before this is `Ready`:
 
