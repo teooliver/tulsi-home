@@ -1,6 +1,6 @@
 # TUL-032: Workspaces, roles and the first System Admin
 
-- **Status:** Backlog
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-19
 
@@ -100,11 +100,11 @@ agreed and split into build Tickets:
 
 - [x] The open questions are answered and written into this Ticket (see
       Decided).
-- [ ] `GLOSSARY.md` defines Workspace, Member, Workspace Admin, System Admin,
+- [x] `GLOSSARY.md` defines Workspace, Member, Workspace Admin, System Admin,
       Invitation and Share (Team comes with TUL-001). "Company",
       "organisation", "tenant", "account" and "personal workspace" go in its
       Avoid lists.
-- [ ] An ADR in the backend records the decision:
+- [x] An ADR in the backend records the decision:
       - Every piece of data belongs to exactly one Workspace.
       - There is a single kind of Workspace, and Projects and Boards are
         private until shared.
@@ -114,23 +114,28 @@ agreed and split into build Tickets:
       - The Workspace goes in the API path.
       - The API answers 404 (not 403) for anything outside the User's
         Workspaces or Shares.
-- [ ] Build Tickets are created, with `Depends on` set, for at least:
-      1. The System Admin flag and the `admin create` command.
+- [x] Build Tickets are created, with `Depends on` set, for at least:
+      1. The System Admin flag and the `admin create` command: TUL-034.
       2. Workspaces and Membership: tables, migrating the existing data,
          moving every route under `/workspaces/{workspace_id}`, making Labels,
          Prefixes and Task Reference counters unique per Workspace,
          Workspace-scoped cache keys, a Workspace switcher in the web
-         client, and deleting a Workspace only while it's empty.
+         client, and deleting a Workspace only while it's empty: TUL-035.
       3. Invitations: a Workspace Admin invites by email, and the invitee
-         joins (and signs up if they need to) while registration is closed.
+         joins (and signs up if they need to) while registration is closed:
+         TUL-036.
       4. Sharing Projects and Boards with Teams and Members, including
          unassigning Tasks when their Assignee loses access, and sharing
          orphaned Projects and Boards with the Workspace Admins. It writes
-         an ADR for the orphan rule. TUL-001 is
-         updated to cover this, inside a Workspace.
-- [ ] TUL-001's open questions are answered or point here.
+         an ADR for the orphan rule: TUL-001, rewritten to cover this
+         inside a Workspace.
+- [x] TUL-001's open questions are answered or point here.
 
 ## Notes
+
+The decisions are recorded in ADR 0007 in the backend
+(`docs/adr/0007-workspaces-and-shares-decide-what-a-user-sees.md`).
+
 
 ### Decided (2026-12-19)
 

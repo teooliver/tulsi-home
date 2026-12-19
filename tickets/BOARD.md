@@ -17,11 +17,11 @@ change a Ticket's Status and re-run the script.
 |---|---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 
-## Backlog (19)
+## Backlog (21)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
-| [TUL-001](TUL-001-restrict-boards-to-teams.md) | Restrict Boards to the Teams they're shared with | backend, web | TUL-032 (Backlog) |
+| [TUL-001](TUL-001-restrict-boards-to-teams.md) | Share Projects and Boards with Teams and Members | backend, web | TUL-032, TUL-035 (Backlog) |
 | [TUL-007](TUL-007-name-what-history-events-refer-to.md) | Name what History Events refer to | backend, web |  |
 | [TUL-008](TUL-008-delete-a-column-and-move-its-tasks-in-one-request.md) | Delete a Column and Move its Tasks in one request | backend, web |  |
 | [TUL-009](TUL-009-save-column-positions-in-one-request.md) | Save a Board's Column Positions in one request | backend, web |  |
@@ -38,10 +38,12 @@ change a Ticket's Status and re-run the script.
 | [TUL-028](TUL-028-record-task-history-in-the-same-transaction-as-the-change.md) | Record Task History in the same transaction as the change | backend |  |
 | [TUL-029](TUL-029-record-the-right-before-values-in-task-history.md) | Record the right "before" values in Task History | backend |  |
 | [TUL-031](TUL-031-review-how-the-api-answers-bad-requests.md) | Review how the API answers bad requests | backend, web |  |
-| [TUL-032](TUL-032-workspaces-roles-and-the-first-system-admin.md) | Workspaces, roles and the first System Admin | backend, web |  |
-| [TUL-033](TUL-033-spike-delete-a-workspace-that-isnt-empty.md) | Spike: delete a Workspace that isn't empty, and orphaned Projects | backend, web | TUL-032 (Backlog) |
+| [TUL-033](TUL-033-spike-delete-a-workspace-that-isnt-empty.md) | Spike: delete a Workspace that isn't empty, and orphaned Projects | backend, web | TUL-032 |
+| [TUL-034](TUL-034-create-system-admins-from-the-command-line.md) | Create System Admins from the command line | backend | TUL-032 |
+| [TUL-035](TUL-035-put-everything-in-a-workspace.md) | Put everything in a Workspace | backend, web | TUL-032, TUL-034 (Backlog) |
+| [TUL-036](TUL-036-invite-people-to-a-workspace.md) | Invite people to a Workspace | backend, web | TUL-035 (Backlog) |
 
-## Done (10)
+## Done (11)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -55,6 +57,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-017](archive/TUL-017-stop-flashing-the-loading-state-on-navigation.md) | Stop flashing the loading state on navigation | web |  |
 | [TUL-019](archive/TUL-019-serve-the-web-client-and-api-from-one-domain.md) | Serve the web client and API from one domain so the refresh cookie works in production | web, backend |  |
 | [TUL-030](archive/TUL-030-let-updates-clear-optional-fields.md) | Let updates clear optional fields | backend |  |
+| [TUL-032](archive/TUL-032-workspaces-roles-and-the-first-system-admin.md) | Workspaces, roles and the first System Admin | backend, web |  |
 
 ## Dropped (0)
 

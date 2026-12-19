@@ -1,76 +1,90 @@
-# TUL-001: Restrict Boards to the Teams they're shared with
+# TUL-001: Share Projects and Boards with Teams and Members
 
 - **Status:** Backlog
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-04
-- **Depends on:** TUL-032
+- **Depends on:** TUL-032, TUL-035
 
 ## Description
 
-Right now every signed-in User sees every Board. The `boards` table has no
-owner or members, and `GET /boards` returns all of them. As soon as more than
-one group of people uses Tulsi, everyone sees everyone else's work.
+After TUL-035, every Member of a Workspace sees everything in it. That's
+fine for one person, but not once a friend or a coworker joins: inviting
+someone to look at one Board would show them all your work.
 
-We want each User to see only the Boards they're part of. Access goes through
-**Teams**, not individual Users:
+This Ticket adds **Teams** and **Shares** (see `GLOSSARY.md` and ADR 0007).
+Inside a Workspace, a Project or Board is visible only to the Teams and single
+Members it's Shared with.
 
-- A **Team** is a named group of Users. A User can be in any number of Teams.
-- A Board is shared with one or more Teams. A User can see a Board if they're
-  in at least one of those Teams.
+- A **Team** is a named group of Members of one Workspace. A Member can be in
+  any number of Teams. Workspace Admins manage Teams.
+- A new Project or Board is **private until Shared**: it starts out Shared
+  only with the Member who created it.
+- A **Task is visible when its Project is.** A Board shows only the Tasks the
+  User can see.
 
-Teams mean we don't have to add every person to every Board one by one: add
-someone to a Team and they get all of that Team's Boards. Taking them off the
-Team removes that access.
-
-"Team" is a new domain term. Add it to `GLOSSARY.md` (and avoid "group",
-"organisation" and "workspace", which the glossary keeps for a possible
-top-level container).
+This Ticket was first written as Teams over one global space. TUL-032 moved
+it inside a Workspace and settled its open questions. Those answers are now
+in the criteria below.
 
 ## Acceptance criteria
 
-- [ ] A User can create a Team and add Users to it or remove them.
-- [ ] A Board can be shared with one or more Teams and unshared from them.
-- [ ] `GET /boards` returns only the Boards shared with a Team the signed-in
-      User is in.
-- [ ] `GET`, `PUT` and `DELETE /boards/{id}` return 404 for a Board the User
-      can't see, and so do the Column endpoints for its Columns. Use 404, not
-      403, so a User can't find out that a Board exists.
-- [ ] When a User creates a Board, it's shared with a Team they're in. They
-      never create a Board that nobody can see.
-- [ ] A migration keeps existing data working: existing Users go into a default
-      Team, and every existing Board is shared with it.
-- [ ] The web client lists only the User's Boards and has screens to manage
-      Teams and the Teams a Board is shared with.
-- [ ] `GLOSSARY.md` defines Team (and any other new terms).
-- [ ] Integration tests cover a User who is in a Board's Team and a User who
-      isn't.
+Teams:
+
+- [ ] A Workspace Admin can create, rename and delete a Team, and add Members
+      to it or remove them. A Workspace Admin can add themselves to any Team.
+- [ ] Teams belong to one Workspace and can only hold its Members.
+
+Shares:
+
+- [ ] A Project or Board can be Shared with Teams and with single Members of
+      its Workspace, and unShared from them. Anyone it's Shared with can
+      change its Shares.
+- [ ] A new Project or Board is Shared with the Member who created it, so
+      nobody ever creates something nobody can see.
+- [ ] Listing Projects, Boards and Tasks returns only what's Shared with the
+      User (directly or through a Team). So do Saved View Execute,
+      `/users/{id}/tasks`, Column Tasks and Task History.
+- [ ] Reading, changing or deleting a Project, Board, Column or Task the User
+      can't see answers `404`, not `403`.
+- [ ] A Board only shows the Tasks whose Project the User can see.
+
+Losing access:
+
+- [ ] Only a User who can see a Task's Project can be its Assignee.
+- [ ] A User loses access to a Project by being unShared from it or by
+      leaving the Team that gave them access. When that happens, they're
+      unassigned from its Tasks. Each unassignment is recorded in the Task's
+      History as an Assignment change, made by the User whose action caused
+      it, in the same transaction (TUL-028).
+- [ ] **Orphans:** when the last Member a Project or Board is Shared with
+      leaves or is removed from the Workspace, it's Shared with the
+      Workspace Admins. A new ADR records this temporary rule (TUL-033
+      revisits it).
+
+Migration and client:
+
+- [ ] A migration keeps existing data visible: in each Workspace, every
+      existing Project and Board is Shared with all its current Members, e.g.
+      through an "Everyone" Team.
+- [ ] The web client has screens to manage Teams and to Share a Project or
+      Board. Pickers for Assignees only offer Users who can see the Project.
+- [ ] `GLOSSARY.md` defines Team. Share is already there.
+- [ ] Integration tests cover a Member who can see something directly, one
+      who can see it through a Team, and one who can't. They also cover
+      losing access unassigning Tasks, and orphans going to the Workspace
+      Admins.
 
 ## Notes
 
-Current schema: `migrations/003_create_boards.sql` (no owner),
-`migrations/005_create_columns.sql` (Columns belong to a Board). Routes are in
-`crates/api/src/routes/board_routes.rs`.
-
-Likely tables: `teams`, `team_members (team_id, user_id)` and
-`board_teams (board_id, team_id)`.
-
-Depends on TUL-032, which puts Teams inside a Workspace, adds Workspace
-Admins (who manage Teams) and answers several of the questions below: Tasks
-follow their Project, and Projects and Boards are private until shared and
-can be shared with single Members as well as Teams. Revisit this Ticket once
-TUL-032 is settled.
-
-Open questions to settle before this is `Ready`:
-
-- **Who can manage a Team or a Board's sharing?** Anyone in the Team, or only
-  some Users (a Team admin)? Roles could be a separate Ticket.
-- **Do Tasks follow their Board?** A Task in a Column of a Board you can't see
-  should probably be hidden too. That affects `GET /tasks`, Saved View
-  results, Task History and Assignee pickers. What happens to Tasks that
-  aren't in any Column?
-- **Projects:** a Project isn't tied to a Board, and its Tasks can sit on
-  several Boards. Does a User see the whole Project, or only the Tasks they're
-  allowed to see?
-- **Direct access:** do we ever need to share a Board with a single User
-  without making a Team? One way is a Team of one. Leaving this out keeps
-  access checks to a single path.
+- ADR 0007 has the decisions.
+- Likely tables: `teams (workspace_id, …)`, `team_members (team_id, user_id)`,
+  `project_shares` and `board_shares`, each with either a `team_id` or a
+  `user_id`.
+- Routes: `crates/api/src/routes/board_routes.rs`, `project_routes.rs`,
+  `column_routes.rs`, `task_routes.rs`, `saved_view_routes.rs`.
+- Each Share check runs in almost every query, so put it in one place in the
+  repositories, e.g. a SQL view or function listing the Projects and Boards
+  a User can see.
+- Tasks that aren't in any Column are still visible through their Project.
+- This is probably big enough to split: Teams and Shares on the backend
+  first, then the web client screens.

@@ -34,7 +34,7 @@ _Avoid_: Tag, category
 
 **Board**:
 A Kanban workspace made up of an ordered set of Columns. A Task is on a Board when it is in one of that Board's Columns.
-_Avoid_: Workspace (reserved for a possible future top-level container), kanban
+_Avoid_: Workspace (the top-level container), kanban
 
 **Column**:
 One ordered stage of a Board (e.g. "To do", "In progress", "Done"). A Column belongs to exactly one Board and is gone if its Board is deleted.
@@ -48,11 +48,37 @@ _Avoid_: Order, index, rank
 Placing a Task into a different Column, optionally at a given Position (at the bottom otherwise). A Move is recorded in the Task's History.
 _Avoid_: Transition, drag
 
+### Workspaces
+
+**Workspace**:
+The top-level container in Tulsi. Every Project, Board, Label, Team and Saved View belongs to exactly one Workspace, and nothing is shared between Workspaces. There is only one kind: a User gets one when their account is created, and any User can create more. A Workspace with a single Member is still just a Workspace.
+_Avoid_: Company, organisation, tenant, account, personal workspace, shared workspace
+
+**Member**:
+A User who belongs to a Workspace. A Member sees only the Projects and Boards that are Shared with them, never the whole Workspace.
+_Avoid_: Participant, collaborator, member user
+
+**Workspace Admin**:
+A Member who manages a Workspace's people: invites and removes Members, manages Teams and renames the Workspace. A Workspace always has at least one. Being a Workspace Admin doesn't let them see Projects or Boards that aren't Shared with them.
+_Avoid_: Company admin, owner, workspace owner
+
+**System Admin**:
+A User who manages the whole Tulsi deployment: its Workspaces and Users. A System Admin can't see what's inside a Workspace unless it's Shared with them. System Admins are made only by a command run on the server.
+_Avoid_: Superuser, root, admin (alone, as it doesn't say which kind)
+
+**Invitation**:
+A Workspace Admin's offer to someone, by email, to become a Member of a Workspace. It works even while registration is closed.
+_Avoid_: Invite (as a noun), join request
+
+**Share**:
+Making a Project or Board visible to a Team or a single Member of its Workspace. A new Project or Board is Shared only with the Member who created it. Anyone it's Shared with can change who else it's Shared with. A Task is visible to whoever its Project is Shared with.
+_Avoid_: Permission, grant, access rule, ACL
+
 ### People
 
 **User**:
-A person with an account who can Log in to Tulsi.
-_Avoid_: Account, member, person
+A person with an account who can Log in to Tulsi. In a Workspace, a User is a Member.
+_Avoid_: Account, person
 
 **Log in**:
 What a User does to start a Session, by giving their email and password. Also the name of the button and page for it.
