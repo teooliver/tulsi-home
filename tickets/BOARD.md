@@ -41,7 +41,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-033](TUL-033-spike-delete-a-workspace-that-isnt-empty.md) | Spike: delete a Workspace that isn't empty, and orphaned Projects | backend, web | TUL-032 |
 | [TUL-034](TUL-034-create-system-admins-from-the-command-line.md) | Create System Admins from the command line | backend | TUL-032 |
 | [TUL-035](TUL-035-put-everything-in-a-workspace.md) | Put everything in a Workspace | backend, web | TUL-032, TUL-034 (Backlog) |
-| [TUL-036](TUL-036-invite-people-to-a-workspace.md) | Invite people to a Workspace | backend, web | TUL-035 (Backlog) |
+| [TUL-036](TUL-036-invite-people-to-a-workspace.md) | Add and remove Members of a Workspace | backend, web | TUL-035 (Backlog) |
 
 ## Done (11)
 

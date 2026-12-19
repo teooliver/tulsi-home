@@ -13,8 +13,8 @@ Prefix and Label name. This Ticket adds **Workspaces** and **Members** (see
 a User only reaches the Workspaces they're a Member of.
 
 This Ticket doesn't add Shares: inside a Workspace, every Member still sees
-everything, as today. TUL-001 adds Shares and Teams. Inviting people is
-TUL-036.
+everything, as today. TUL-001 adds Shares and Teams. Adding and removing
+Members is TUL-036.
 
 ## Acceptance criteria
 

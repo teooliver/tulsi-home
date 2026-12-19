@@ -59,16 +59,12 @@ A User who belongs to a Workspace. A Member sees only the Projects and Boards th
 _Avoid_: Participant, collaborator, member user
 
 **Workspace Admin**:
-A Member who manages a Workspace's people: invites and removes Members, manages Teams and renames the Workspace. A Workspace always has at least one. Being a Workspace Admin doesn't let them see Projects or Boards that aren't Shared with them.
+A Member who manages a Workspace's people: adds and removes Members, manages Teams and renames the Workspace. A Workspace always has at least one. Being a Workspace Admin doesn't let them see Projects or Boards that aren't Shared with them.
 _Avoid_: Company admin, owner, workspace owner
 
 **System Admin**:
 A User who manages the whole Tulsi deployment: its Workspaces and Users. A System Admin can't see what's inside a Workspace unless it's Shared with them. System Admins are made only by a command run on the server.
 _Avoid_: Superuser, root, admin (alone, as it doesn't say which kind)
-
-**Invitation**:
-A Workspace Admin's offer to someone, by email, to become a Member of a Workspace. It works even while registration is closed.
-_Avoid_: Invite (as a noun), join request
 
 **Share**:
 Making a Project or Board visible to a Team or a single Member of its Workspace. A new Project or Board is Shared only with the Member who created it. Anyone it's Shared with can change who else it's Shared with. A Task is visible to whoever its Project is Shared with.
