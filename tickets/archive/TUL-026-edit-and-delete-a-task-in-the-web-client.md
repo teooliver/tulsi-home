@@ -1,6 +1,6 @@
 # TUL-026: Edit and delete a Task in the web client
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-17
 - **Depends on:** TUL-030
@@ -29,43 +29,43 @@ detaches Labels. The one gap is that it can't clear the Assignee, which
 
 ### Editing
 
-- [ ] The Task dialog and the Task page have an "Edit" button. It opens the
+- [x] The Task dialog and the Task page have an "Edit" button. It opens the
       right-side drawer (the same one the New Task form uses, TUL-021),
       titled with the Task Reference, with the Task's current values.
-- [ ] The User can change the title and description, the Project (same
+- [x] The User can change the title and description, the Project (same
       picker as the New Task form), the Assignee (any User, or "No one"),
       the Column (any Column, grouped by Board, starting on the current one)
       and the Labels (pick any number of the existing Labels).
-- [ ] Save is only enabled when something changed and the title isn't
+- [x] Save is only enabled when something changed and the title isn't
       empty. Saving sends only what changed.
-- [ ] After a save the drawer closes, and the Task dialog or page, the
+- [x] After a save the drawer closes, and the Task dialog or page, the
       Board and the Task's History show the new values without a reload.
       A Column change moves the Task to the bottom of the new Column and is
       recorded as a Move.
-- [ ] If saving fails, the drawer stays open with the User's changes and an
+- [x] If saving fails, the drawer stays open with the User's changes and an
       error saying what didn't save. If some changes saved and others
       didn't (e.g. the Labels), the User can see which and try again.
-- [ ] Cancel, Escape, the close button and a click on the backdrop close the
+- [x] Cancel, Escape, the close button and a click on the backdrop close the
       drawer. With unsaved changes, it asks before throwing them away.
-- [ ] Changing the Project keeps the Task Reference, and the drawer says so
+- [x] Changing the Project keeps the Task Reference, and the drawer says so
       next to the Project field.
 
 ### Deleting
 
-- [ ] The Task page's "⋯" menu has "Delete Task". The Task dialog doesn't
+- [x] The Task page's "⋯" menu has "Delete Task". The Task dialog doesn't
       offer deleting.
-- [ ] Choosing it opens a confirmation modal that names the Task (Task
+- [x] Choosing it opens a confirmation modal that names the Task (Task
       Reference and title), says it will disappear from every Board and
       list while its History is kept, and has Delete and Cancel buttons.
       Cancel is focused first.
-- [ ] Confirming deletes the Task and takes the User to the Board the Task
+- [x] Confirming deletes the Task and takes the User to the Board the Task
       was on, or to the Boards page if it was in no Column. The Task is
       gone from the Board.
-- [ ] If deleting fails, the modal stays open with the error.
+- [x] If deleting fails, the modal stays open with the error.
 
 ### Tests
 
-- [ ] Web client scene and story tests cover opening the drawer from the
+- [x] Web client scene and story tests cover opening the drawer from the
       dialog and from the page, editing each field, saving, a failed save,
       a partly failed save, discarding changes, and deleting (confirmed,
       cancelled and failed).
