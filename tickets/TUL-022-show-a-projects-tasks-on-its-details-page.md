@@ -1,6 +1,6 @@
 # TUL-022: Show a Project's Tasks on its details page
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-17
 
@@ -22,9 +22,10 @@ return the Column and Board names with each Task.
 
 ## Acceptance criteria
 
-- [ ] `GET /projects/{id}/tasks` returns, for each Task, the name and id of
-      its Column and of that Column's Board, or none when the Task is in no
-      Column. It still returns 404 for a Project that doesn't exist, and is
+- [ ] `GET /projects/{id}/tasks` returns, for each Task, the name of its
+      Column and of that Column's Board (`column_name`, `board_name`), or
+      `null` when the Task is in no Column. The Task's `column_id` stays; no
+      Board id is added (ids mean nothing to a User). It still returns 404 for a Project that doesn't exist, and is
       documented in the OpenAPI spec.
 - [ ] Moving a Task, or renaming a Column or Board, shows up in that list
       the next time it is fetched (the cache doesn't keep serving the old
@@ -54,6 +55,14 @@ return the Column and Board names with each Task.
   `editProject/command.ts` to check whether a Project has Tasks. Changing
   the response type means regenerating the API client (backend on :8080)
   and updating that call.
+- Decided (2026-12-20): the list is no longer cached, rather than clearing
+  `project:{id}:tasks` on every Column or Board rename. A rename would have
+  to find every Project with a Task in that Column or Board, and a missed
+  key serves stale names. `tasks.project_id` has no index; that's logged in
+  the backend's `docs/improvements.md`.
+- Decided (2026-12-20): the web client half becomes its own Ticket once the
+  backend change is merged, since it needs the new API to regenerate its
+  client.
 - Considered instead: leave the backend alone and have the web client fetch
   all Boards and their Columns. That is one request per Board on every visit,
   which is why the Ticket changes the backend instead.
