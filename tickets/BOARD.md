@@ -16,7 +16,7 @@ change a Ticket's Status and re-run the script.
 |---|---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 
-## Backlog (20)
+## Backlog (21)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -40,6 +40,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-034](TUL-034-create-system-admins-from-the-command-line.md) | Create System Admins from the command line | backend | TUL-032 |
 | [TUL-035](TUL-035-put-everything-in-a-workspace.md) | Put everything in a Workspace | backend, web | TUL-032, TUL-034 (Backlog) |
 | [TUL-036](TUL-036-invite-people-to-a-workspace.md) | Add and remove Members of a Workspace | backend, web | TUL-035 (Backlog) |
+| [TUL-038](TUL-038-search-tasks-on-the-project-and-board-pages.md) | Search Tasks on the Project and Board pages | web | TUL-037 (In progress) |
 
 ## Done (14)
 
