@@ -1,6 +1,6 @@
 # TUL-037: Add a Project details page to the web client
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-web
 - **Created:** 2026-12-21
 - **Depends on:** TUL-022
