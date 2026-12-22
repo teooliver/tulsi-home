@@ -16,7 +16,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 | [TUL-043](TUL-043-make-every-release-safe-to-roll-back.md) | Make every release safe to roll back | backend |  |
 
-## Backlog (23)
+## Backlog (22)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -40,11 +40,10 @@ change a Ticket's Status and re-run the script.
 | [TUL-034](TUL-034-create-system-admins-from-the-command-line.md) | Create System Admins from the command line | backend | TUL-032 |
 | [TUL-035](TUL-035-put-everything-in-a-workspace.md) | Put everything in a Workspace | backend, web | TUL-032, TUL-034 (Backlog) |
 | [TUL-036](TUL-036-invite-people-to-a-workspace.md) | Add and remove Members of a Workspace | backend, web | TUL-035 (Backlog) |
-| [TUL-038](TUL-038-search-a-projects-tasks.md) | Search a Project's Tasks | backend, web | TUL-037, TUL-039 |
 | [TUL-040](TUL-040-show-task-labels-on-the-project-details-page.md) | Show each Task's Labels on the Project details page | backend, web | TUL-037 |
 | [TUL-042](TUL-042-deploy-to-staging-and-release-to-production-with-a-tag.md) | Deploy to staging on merge and release to production with a tag | backend | TUL-043 (Ready) |
 
-## Done (17)
+## Done (18)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -63,6 +62,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-030](archive/TUL-030-let-updates-clear-optional-fields.md) | Let updates clear optional fields | backend |  |
 | [TUL-032](archive/TUL-032-workspaces-roles-and-the-first-system-admin.md) | Workspaces, roles and the first System Admin | backend, web |  |
 | [TUL-037](archive/TUL-037-add-a-project-details-page-to-the-web-client.md) | Add a Project details page to the web client | web | TUL-022 |
+| [TUL-038](archive/TUL-038-search-a-projects-tasks.md) | Search a Project's Tasks | backend, web | TUL-037, TUL-039 |
 | [TUL-039](archive/TUL-039-page-through-a-projects-tasks.md) | Page through a Project's Tasks | backend, web | TUL-037 |
 | [TUL-041](archive/TUL-041-link-each-tasks-board-on-the-project-details-page.md) | Link each Task's Board on the Project details page | backend, web | TUL-037 |
 

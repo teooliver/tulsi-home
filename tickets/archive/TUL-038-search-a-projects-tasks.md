@@ -1,6 +1,6 @@
 # TUL-038: Search a Project's Tasks
 
-- **Status:** Backlog
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-21
 - **Depends on:** TUL-037, TUL-039
@@ -18,25 +18,25 @@ title or by its Task Reference (e.g. `WEB-42`).
 
 ## Acceptance criteria
 
-- [ ] `GET /projects/{id}/tasks` takes a `q` query parameter. With it, only
+- [x] `GET /projects/{id}/tasks` takes a `q` query parameter. With it, only
       the Tasks whose title or Task Reference contains `q` come back,
       ignoring case and surrounding spaces. An empty or blank `q` is the
       same as no `q`.
-- [ ] `q` works with paging (TUL-039): `limit` and `offset` page through
+- [x] `q` works with paging (TUL-039): `limit` and `offset` page through
       the matching Tasks, and the total counts only the matches. The order
       stays newest first, and Deleted Tasks stay out.
-- [ ] The Project details page has a search box above its Tasks table.
+- [x] The Project details page has a search box above its Tasks table.
       Typing in it shows the first page of matching Tasks.
-- [ ] The search is in the URL (e.g. `/projects/{id}?q=login`), so it
+- [x] The search is in the URL (e.g. `/projects/{id}?q=login`), so it
       survives a reload and can be shared. Opening such a URL fills the
       search box and shows the matching Tasks.
-- [ ] Changing the search goes back to page 1. Clearing it shows all of
+- [x] Changing the search goes back to page 1. Clearing it shows all of
       the Project's Tasks again.
-- [ ] When no Task matches, the page says so (e.g. "No Tasks match
+- [x] When no Task matches, the page says so (e.g. "No Tasks match
       'login'") instead of showing an empty table.
-- [ ] Typing quickly doesn't send a request per keystroke, and an older
+- [x] Typing quickly doesn't send a request per keystroke, and an older
       response never replaces a newer one.
-- [ ] Integration tests cover matching by title, matching by Task
+- [x] Integration tests cover matching by title, matching by Task
       Reference, case-insensitivity, a blank `q`, no matches, and `q`
       together with paging. Web client tests cover searching, loading a
       search from the URL, no matches, and clearing the search.
