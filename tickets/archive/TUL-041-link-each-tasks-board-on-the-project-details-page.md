@@ -1,6 +1,6 @@
 # TUL-041: Link each Task's Board on the Project details page
 
-- **Status:** Backlog
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-22
 - **Depends on:** TUL-037
@@ -18,15 +18,15 @@ mean fetching every Board's Columns.
 
 ## Acceptance criteria
 
-- [ ] Each Task returned by `GET /projects/{id}/tasks` has a `board_id`:
+- [x] Each Task returned by `GET /projects/{id}/tasks` has a `board_id`:
       the id of its Column's Board, or `null` when the Task is in no
       Column, exactly when `board_name` is `null`.
-- [ ] Order, Deleted Tasks and the other fields are unchanged. The OpenAPI
+- [x] Order, Deleted Tasks and the other fields are unchanged. The OpenAPI
       spec documents `board_id`.
-- [ ] On the Project details page, each Board name links to its Board
+- [x] On the Project details page, each Board name links to its Board
       (`/boards/{boardId}`). A Task in no Column still shows "Not on a
       Board", with no link.
-- [ ] Backend integration tests check `board_id` for a Task in a Column and
+- [x] Backend integration tests check `board_id` for a Task in a Column and
       one in no Column. Web client tests check the Board link and that a
       Task in no Column has none.
 
