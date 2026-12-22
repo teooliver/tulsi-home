@@ -1,6 +1,6 @@
 # TUL-039: Page through a Project's Tasks
 
-- **Status:** Backlog
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-22
 - **Depends on:** TUL-037
@@ -17,24 +17,24 @@ pages on the Project details page.
 
 ## Acceptance criteria
 
-- [ ] `GET /projects/{id}/tasks` takes `limit` and `offset` query
-      parameters. `limit` defaults to 50 and is capped at 100; `offset`
+- [x] `GET /projects/{id}/tasks` takes `limit` and `offset` query
+      parameters. `limit` defaults to 20 and is capped at 100; `offset`
       defaults to 0. Negative values or a `limit` of 0 get a 400.
-- [ ] The response includes the requested page of Tasks and the total
+- [x] The response includes the requested page of Tasks and the total
       number of Tasks in the Project, so the client can tell how many pages
       there are. The order stays newest first, Deleted Tasks stay out, and
       each Task keeps its `column_name` and `board_name`.
-- [ ] The order is stable: two Tasks created at the same moment always come
+- [x] The order is stable: two Tasks created at the same moment always come
       back in the same order, so no Task shows up on two pages or on none.
-- [ ] An `offset` past the end returns an empty page with the correct
+- [x] An `offset` past the end returns an empty page with the correct
       total, not an error.
-- [ ] The Project details page shows one page of Tasks, with controls for
+- [x] The Project details page shows one page of Tasks, with controls for
       the next and previous page and which page the User is on (e.g.
       "Page 2 of 7").
-- [ ] The page is in the URL (e.g. `/projects/{id}?page=2`), so it survives
+- [x] The page is in the URL (e.g. `/projects/{id}?page=2`), so it survives
       a reload and can be shared. A missing or invalid page number shows
       page 1.
-- [ ] Integration tests cover the defaults, the `limit` cap, invalid
+- [x] Integration tests cover the defaults, the `limit` cap, invalid
       values, an `offset` past the end, and paging through a Project
       without missing or repeating a Task. Web client tests cover moving
       between pages and loading a page from the URL.
@@ -45,6 +45,8 @@ pages on the Project details page.
   page.
 - TUL-038 (search) builds on this: a search on a paged list has to run on
   the server, against all of the Project's Tasks.
+- **Page size.** 20, both the API's default and what the web client asks
+  for: 50 rows turned out to be too many to read on the page.
 - **Follow the existing pattern.** `GET /tasks/{id}/history` already pages
   with `limit`/`offset`, defaulting to 50 and capped at 100
   (`task_history_handler.rs`). It returns a bare array with no total; this
