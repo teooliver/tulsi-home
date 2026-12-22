@@ -9,13 +9,14 @@ change a Ticket's Status and re-run the script.
 |---|---|---|---|
 | [TUL-011](TUL-011-spike-property-based-browser-testing-with-bombadil.md) | Spike: property-based browser testing with Bombadil | web, backend |  |
 
-## Ready (1)
+## Ready (2)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
+| [TUL-043](TUL-043-make-every-release-safe-to-roll-back.md) | Make every release safe to roll back | backend |  |
 
-## Backlog (24)
+## Backlog (25)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -43,6 +44,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-039](TUL-039-page-through-a-projects-tasks.md) | Page through a Project's Tasks | backend, web | TUL-037 |
 | [TUL-040](TUL-040-show-task-labels-on-the-project-details-page.md) | Show each Task's Labels on the Project details page | backend, web | TUL-037 |
 | [TUL-041](TUL-041-link-each-tasks-board-on-the-project-details-page.md) | Link each Task's Board on the Project details page | backend, web | TUL-037 |
+| [TUL-042](TUL-042-deploy-to-staging-and-release-to-production-with-a-tag.md) | Deploy to staging on merge and release to production with a tag | backend | TUL-043 (Ready) |
 
 ## Done (15)
 
