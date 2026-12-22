@@ -1,6 +1,6 @@
 # TUL-037: Add a Project details page to the web client
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-21
 - **Depends on:** TUL-022
@@ -21,16 +21,16 @@ Tasks, newest first and without Deleted Tasks, each with `column_name` and
 
 ## Acceptance criteria
 
-- [ ] The web client has a Project details route (for example
+- [x] The web client has a Project details route (for example
       `/projects/{id}`), and each Project on the Projects page links to it.
-- [ ] The page shows the Project's name, Prefix and description, and a
+- [x] The page shows the Project's name, Prefix and description, and a
       table of its Tasks with the Task Reference, title, Board and Column.
-- [ ] A Task in no Column says so (e.g. "Not on a Board") instead of
+- [x] A Task in no Column says so (e.g. "Not on a Board") instead of
       showing an empty cell.
-- [ ] Each row links to the Task's page by its Task Reference.
-- [ ] A Project with no Tasks shows an empty-state message, and a Project
+- [x] Each row links to the Task's page by its Task Reference.
+- [x] A Project with no Tasks shows an empty-state message, and a Project
       that doesn't exist shows a not-found message.
-- [ ] Web client tests cover the table, the empty state and not-found.
+- [x] Web client tests cover the table, the empty state and not-found.
 
 ## Notes
 
