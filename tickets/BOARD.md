@@ -15,7 +15,7 @@ change a Ticket's Status and re-run the script.
 |---|---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 
-## Backlog (23)
+## Backlog (24)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -42,6 +42,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-038](TUL-038-search-a-projects-tasks.md) | Search a Project's Tasks | backend, web | TUL-037, TUL-039 (Backlog) |
 | [TUL-039](TUL-039-page-through-a-projects-tasks.md) | Page through a Project's Tasks | backend, web | TUL-037 |
 | [TUL-040](TUL-040-show-task-labels-on-the-project-details-page.md) | Show each Task's Labels on the Project details page | backend, web | TUL-037 |
+| [TUL-041](TUL-041-link-each-tasks-board-on-the-project-details-page.md) | Link each Task's Board on the Project details page | backend, web | TUL-037 |
 
 ## Done (15)
 
