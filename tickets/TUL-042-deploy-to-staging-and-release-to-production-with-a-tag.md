@@ -3,7 +3,7 @@
 - **Status:** Backlog
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-22
-- **Depends on:** TUL-043
+- **Depends on:** TUL-043, TUL-050
 
 ## Description
 
@@ -37,11 +37,8 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 ## Acceptance criteria
 
-- [ ] **CI:** a GitHub Actions workflow runs `cargo clippy --workspace
-      --all-targets` and `cargo test --workspace` on PRs and pushes to `main`,
-      with Postgres (TLS required, like `db-test`) and Redis as services.
-      Railway's **Wait for CI** is on for both environments, so a red build
-      never deploys.
+- [ ] **CI:** Railway's **Wait for CI** is on for staging, so a commit that
+      fails the workflow from TUL-050 never deploys there.
 - [ ] **Neon:** a `staging` branch exists, separate from `dev`. Staging and
       laptops don't share a branch: a migration run locally that isn't merged
       yet would otherwise sit on the branch the staging server uses.
@@ -73,6 +70,9 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 - **Why it depends on TUL-043:** without it, rolling back to a release older
   than the newest migration fails on startup, so the "roll back at any time"
   promise doesn't hold.
+- **Why it depends on TUL-050:** that Ticket adds the workflow that runs the
+  tests and clippy, which is the CI gate used here. It was split out of this
+  one so it can be done sooner.
 - **Verify against Railway's docs first** (this plan was written from memory,
   not checked on 2026-12-22): Railway autodeploys follow a *branch*, not tags.
   So the release workflow either runs `railway up --environment production`
