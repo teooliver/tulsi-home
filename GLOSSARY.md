@@ -40,6 +40,10 @@ _Avoid_: Workspace (the top-level container), kanban
 One ordered stage of a Board (e.g. "To do", "In progress", "Done"). A Column belongs to exactly one Board and is gone if its Board is deleted.
 _Avoid_: Status, lane, stage, list
 
+**Default Column**:
+The Column of a Board that is picked at first when a Task is created on that Board or put on it from another; the User can pick a different one. A Board with Columns always has exactly one, and a Board without Columns has none.
+_Avoid_: First column, initial column, inbox
+
 **Position**:
 A Column's place in the left-to-right order of its Board, or a Task's place in the top-to-bottom order of its Column. Every User sees the same Positions. Changing a Task's Position within its Column is not a Move and is not recorded in its History.
 _Avoid_: Order, index, rank

@@ -17,7 +17,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 | [TUL-043](TUL-043-make-every-release-safe-to-roll-back.md) | Make every release safe to roll back | backend |  |
 
-## Backlog (24)
+## Backlog (26)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -45,6 +45,8 @@ change a Ticket's Status and re-run the script.
 | [TUL-042](TUL-042-deploy-to-staging-and-release-to-production-with-a-tag.md) | Deploy to staging on merge and release to production with a tag | backend | TUL-043 (Ready) |
 | [TUL-044](TUL-044-manage-labels-in-the-web-client.md) | Manage Labels in the web client | web |  |
 | [TUL-045](TUL-045-pick-labels-when-creating-a-task.md) | Pick Labels when creating a Task | backend, web |  |
+| [TUL-047](TUL-047-pick-a-board-when-editing-a-task.md) | Pick a Board when editing a Task | web | TUL-048 (Backlog) |
+| [TUL-048](TUL-048-give-each-board-a-default-column.md) | Give each Board a Default Column | backend, web |  |
 
 ## Done (18)
 
