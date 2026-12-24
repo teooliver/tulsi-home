@@ -1,6 +1,6 @@
 # TUL-051: Show a Board as a list
 
-- **Status:** Backlog
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-24
 
@@ -17,33 +17,36 @@ default.
 
 ## Acceptance criteria
 
-- [ ] The Board page has a control to switch between "Board" and "List". It
+- [x] The Board page has a control to switch between "Board" and "List". It
       shows which one is active and works with the keyboard and screen
       readers.
-- [ ] List shows every Column in Position order, with its name and number of
+- [x] List shows every Column in Position order, with its name and number of
       Tasks, including Columns with no Tasks. Under each are its Tasks, in
       Position order.
-- [ ] Each row shows the Task Reference, title, Assignee's name and Estimate.
+- [x] Each row shows the Task Reference, title, Assignee's name and Estimate.
       A Task with no Assignee or no Estimate leaves that place blank.
-- [ ] If the Users can't be loaded, the Board still shows, without names.
-- [ ] Dragging a row up or down in its Column changes the Task's Position.
+- [x] The header of each Column with Tasks, beside its name and number of Tasks,
+      labels the Assignee and Estimate in line with the rows. On a narrow
+      screen it labels only the Estimate.
+- [x] If the Users can't be loaded, the Board still shows, without names.
+- [x] Dragging a row up or down in its Column changes the Task's Position.
       Dragging it to another Column, including one with no Tasks, Moves it to
       where it was dropped. The list shows where it would land.
-- [ ] The same works with the keyboard, using the same keys as today, and the
+- [x] The same works with the keyboard, using the same keys as today, and the
       keyboard controls describe them correctly for the list.
-- [ ] A change of Column or Position made in one layout shows in the other. A
+- [x] A change of Column or Position made in one layout shows in the other. A
       Move that can't be saved puts the Task back and says so, as today.
-- [ ] Clicking a row's Task opens it in the Task dialog over the list.
+- [x] Clicking a row's Task opens it in the Task dialog over the list.
       Closing the dialog goes back to the list.
-- [ ] The choice is in the URL, so it survives a reload, can be shared, and
+- [x] The choice is in the URL, so it survives a reload, can be shared, and
       works with Back and Forward, including while a Task is open. A missing
       or invalid value shows the Columns side by side, so existing links work
       as before.
-- [ ] Switching doesn't fetch the Board again.
-- [ ] Creating, editing or deleting a Task updates the list without a reload.
-- [ ] A Board with no Columns shows the same message as today.
-- [ ] The list is readable on a narrow screen without scrolling sideways.
-- [ ] Route, story and scene tests cover switching, loading List from the URL,
+- [x] Switching doesn't fetch the Board again.
+- [x] Creating, editing or deleting a Task updates the list without a reload.
+- [x] A Board with no Columns shows the same message as today.
+- [x] The list is readable on a narrow screen without scrolling sideways.
+- [x] Route, story and scene tests cover switching, loading List from the URL,
       opening and closing a Task from it, reordering, Moving to another Column
       and to an empty one, a Move that fails, a Task with no Assignee, Users
       that can't be loaded, and a Board with no Columns.
