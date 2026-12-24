@@ -1,6 +1,6 @@
 # TUL-046: Filter a Project's Tasks by Board and Column
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-23
 
