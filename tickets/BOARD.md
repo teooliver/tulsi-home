@@ -17,7 +17,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-043](TUL-043-make-every-release-safe-to-roll-back.md) | Make every release safe to roll back | backend |  |
 | [TUL-050](TUL-050-run-the-backend-tests-in-ci.md) | Run the backend tests in CI | backend |  |
 
-## Backlog (26)
+## Backlog (28)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -47,6 +47,8 @@ change a Ticket's Status and re-run the script.
 | [TUL-047](TUL-047-pick-a-board-when-editing-a-task.md) | Pick a Board when editing a Task | web | TUL-048 (Backlog) |
 | [TUL-048](TUL-048-give-each-board-a-default-column.md) | Give each Board a Default Column | backend, web |  |
 | [TUL-049](TUL-049-spike-choose-techniques-to-check-ai-written-code.md) | Spike: choose techniques to check that AI-written code is correct | backend, web |  |
+| [TUL-051](TUL-051-show-a-board-as-a-list.md) | Show a Board as a list | web |  |
+| [TUL-052](TUL-052-show-the-assignee-on-board-cards.md) | Show the Assignee on a Board's Task cards | web |  |
 
 ## Done (20)
 
