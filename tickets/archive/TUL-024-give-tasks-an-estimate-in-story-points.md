@@ -1,6 +1,6 @@
 # TUL-024: Give Tasks an estimate in story points
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-17
 - **Depends on:** TUL-030
@@ -78,5 +78,5 @@ Task History, and Saved Views can filter by it.
   migration 021 replaced the scale with any number, 0 or more.
 - **The estimate Filter.** `estimate` is a list like the other Filters, and
   `null` in it matches Tasks with no estimate: `[1, 2, null]`.
-- **Branches.** Built on top of the TUL-046 branches, which weren't merged yet
-  and change the same Task model and API client. Merge TUL-046 first.
+- **Branches.** Built on top of the TUL-046 branches, which weren't merged then
+  and change the same Task model and API client. TUL-046 was merged first.
