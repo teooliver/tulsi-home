@@ -14,6 +14,10 @@ _Avoid_: Ticket, issue, card, item
 A Task's short, readable name, such as `WEB-42`: the Prefix of the Project the Task was created in, then a number counting up per Prefix. It is given when the Task is created and never changes or gets reused, even if the Task changes Project or is deleted. Use it to point people at a Task.
 _Avoid_: Task number, task key, task ID (the UUID), ticket number, issue key
 
+**Estimate**:
+A Task's relative size in story points, any number from 0 up, such as 0.1, 0.5 or 3. It is optional: a Task that hasn't been sized has no Estimate, which is not the same as an Estimate of 0.
+_Avoid_: Points (alone), size, effort, weight
+
 **Deleted Task**:
 A Task that someone has deleted. It no longer appears anywhere and can't be changed, but its History is kept.
 _Avoid_: Archived task, removed task, trashed task
@@ -111,7 +115,7 @@ One entry in a Task's History: which kind of change happened, who made it, when,
 _Avoid_: Log entry, change, activity
 
 **Event Type**:
-The kind of change a History Event records: the Task being created or deleted, or a change of its title, description, Column, Assignee or Project.
+The kind of change a History Event records: the Task being created or deleted, or a change of its title, description, Column, Assignee, Project or Estimate.
 _Avoid_: Action, change type
 
 ### Saved Views
