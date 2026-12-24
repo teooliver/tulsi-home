@@ -17,7 +17,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-043](TUL-043-make-every-release-safe-to-roll-back.md) | Make every release safe to roll back | backend |  |
 | [TUL-050](TUL-050-run-the-backend-tests-in-ci.md) | Run the backend tests in CI | backend |  |
 
-## Backlog (28)
+## Backlog (27)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -48,9 +48,8 @@ change a Ticket's Status and re-run the script.
 | [TUL-048](TUL-048-give-each-board-a-default-column.md) | Give each Board a Default Column | backend, web |  |
 | [TUL-049](TUL-049-spike-choose-techniques-to-check-ai-written-code.md) | Spike: choose techniques to check that AI-written code is correct | backend, web |  |
 | [TUL-051](TUL-051-show-a-board-as-a-list.md) | Show a Board as a list | web |  |
-| [TUL-052](TUL-052-show-the-assignee-on-board-cards.md) | Show the Assignee on a Board's Task cards | web |  |
 
-## Done (20)
+## Done (21)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -74,6 +73,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-039](archive/TUL-039-page-through-a-projects-tasks.md) | Page through a Project's Tasks | backend, web | TUL-037 |
 | [TUL-041](archive/TUL-041-link-each-tasks-board-on-the-project-details-page.md) | Link each Task's Board on the Project details page | backend, web | TUL-037 |
 | [TUL-046](archive/TUL-046-filter-a-projects-tasks.md) | Filter a Project's Tasks by Board and Column | backend, web |  |
+| [TUL-052](archive/TUL-052-show-the-assignee-on-board-cards.md) | Show the Assignee on a Board's Task cards | web |  |
 
 ## Dropped (0)
 

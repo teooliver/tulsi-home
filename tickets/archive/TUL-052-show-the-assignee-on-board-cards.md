@@ -1,6 +1,6 @@
 # TUL-052: Show the Assignee on a Board's Task cards
 
-- **Status:** Backlog
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-24
 
@@ -14,19 +14,19 @@ Show the Assignee's name on the card.
 
 ## Acceptance criteria
 
-- [ ] A card shows the name of the Task's Assignee, and screen readers
+- [x] A card shows the name of the Task's Assignee, and screen readers
       announce it as the Assignee.
-- [ ] A Task with no Assignee shows nothing extra on its card.
-- [ ] A long name is cut short rather than stretching the card, with the full
+- [x] A Task with no Assignee shows nothing extra on its card.
+- [x] A long name is cut short rather than stretching the card, with the full
       name still available.
-- [ ] Changing or clearing the Assignee in the Edit drawer updates the card
+- [x] Changing or clearing the Assignee in the Edit drawer updates the card
       without a reload.
-- [ ] The names take one request per Board, however many Tasks it has.
-- [ ] If the Users can't be loaded, the Board still shows and works, without
+- [x] The names take one request per Board, however many Tasks it has.
+- [x] If the Users can't be loaded, the Board still shows and works, without
       names.
-- [ ] The copy of the card that follows the pointer while dragging shows the
+- [x] The copy of the card that follows the pointer while dragging shows the
       Assignee too.
-- [ ] Scene tests cover a Task with an Assignee, one without, a change of
+- [x] Scene tests cover a Task with an Assignee, one without, a change of
       Assignee, and Users that can't be loaded.
 
 ## Notes
