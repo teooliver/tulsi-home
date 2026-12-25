@@ -1,6 +1,6 @@
 # TUL-053: Add a drag handle for touch screens
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-web
 - **Created:** 2026-12-24
 - **Depends on:** TUL-051
