@@ -1,4 +1,4 @@
-# TUL-032: Workspaces, roles and the first System Admin
+# TUL-032: Design: Workspaces, roles and the first System Admin
 
 - **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
