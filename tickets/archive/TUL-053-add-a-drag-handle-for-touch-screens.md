@@ -1,6 +1,6 @@
 # TUL-053: Add a drag handle for touch screens
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-24
 - **Depends on:** TUL-051
@@ -19,24 +19,24 @@ With a mouse, a Task can still be dragged from anywhere, as today.
 
 ## Acceptance criteria
 
-- [ ] On a touch screen, each Task on a Board shows a drag handle, both on the
+- [x] On a touch screen, each Task on a Board shows a drag handle, both on the
       cards and in the list.
-- [ ] Swiping on a Task outside its handle scrolls the page, or the Columns
+- [x] Swiping on a Task outside its handle scrolls the page, or the Columns
       sideways when they are side by side, and never starts a drag.
-- [ ] Dragging the handle by touch changes the Task's Position or Moves it to
+- [x] Dragging the handle by touch changes the Task's Position or Moves it to
       another Column, including one with no Tasks, and shows where it would
       land.
-- [ ] Tapping a Task outside its handle opens it. Tapping the handle doesn't.
-- [ ] The handle is easy to hit with a finger (at least 44 by 44 CSS pixels)
+- [x] Tapping a Task outside its handle opens it. Tapping the handle doesn't.
+- [x] The handle is easy to hit with a finger (at least 44 by 44 CSS pixels)
       and the list is still readable at 360px wide without scrolling sideways.
-- [ ] If the browser interrupts a touch drag, the Task goes back to its place
+- [x] If the browser interrupts a touch drag, the Task goes back to its place
       and nothing is saved.
-- [ ] With a mouse, a Task can be dragged from anywhere on it, as today.
-- [ ] The keyboard controls work as today. The handle adds no extra Tab stop
+- [x] With a mouse, a Task can be dragged from anywhere on it, as today.
+- [x] The keyboard controls work as today. The handle adds no extra Tab stop
       and isn't announced by screen readers.
-- [ ] Tests cover a touch on the handle, a touch outside it, a mouse press
+- [x] Tests cover a touch on the handle, a touch outside it, a mouse press
       outside it and an interrupted drag.
-- [ ] Checked on a real phone, or with touch emulation in a browser.
+- [x] Checked on a real phone, or with touch emulation in a browser.
 
 ## Notes
 
