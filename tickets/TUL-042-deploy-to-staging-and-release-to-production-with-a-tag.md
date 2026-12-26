@@ -50,25 +50,28 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
       `CORS_ALLOWED_ORIGINS`, and a domain on `tulsi.work` (for example
       `api-staging.tulsi.work`). Other variables as in `docs/deployment.md`.
 - [x] **Railway production** no longer deploys on pushes to `main`.
-- [ ] **Release workflow:** pushing a tag matching `v*` runs a GitHub Actions
+- [x] **Release workflow:** pushing a tag matching `v*` runs a GitHub Actions
       workflow that:
       - refuses a tag whose commit isn't on `main`;
       - waits for the CI gate on that commit;
-      - creates a Neon branch `pre-<tag>` from `production` as a restore point;
+      - creates a Neon branch `pre-<tag>-<time>` from `production` as a restore point;
       - deploys the tagged commit to Railway production;
       - is gated by a GitHub Environment `production` that needs approval.
 - [ ] **Rollback:** releasing an older tag again (re-running the workflow for
       it, or a `workflow_dispatch` input naming the tag) deploys that commit to
       production. Tried once on purpose with a release that adds a migration.
-- [ ] Secrets the workflow needs (a Railway project token, a Neon API key) are
+- [x] Secrets the workflow needs (a Railway project token, a Neon API key) are
       GitHub Environment secrets, never in the repo.
-- [ ] `docs/deployment.md` describes both environments, the release and
+- [x] `docs/deployment.md` describes both environments, the release and
       rollback steps, how to reset `staging` from `production` before a
       release that has migrations, and how to prune old `pre-*` Neon branches.
       `AGENTS.md` and the backend `CLAUDE.md` are updated to match.
 
 ## Notes
 
+- **First release: `v2026.12.26`**, on 2026-12-26. The restore point, the deploy
+  and the health check all worked. **Left:** try a rollback across a release
+  that adds a migration. No such release exists yet; do TUL-056 before it.
 - **Decided on 2026-12-26: deploy from GitHub Actions**, not with Railway's
   GitHub autodeploys, so the rules live in the repo and staging uses the same
   steps production will. A Railway project token works for one environment only,

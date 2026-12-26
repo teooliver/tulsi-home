@@ -31,7 +31,8 @@ flowchart TD
 3. **Merge into `main`.** That deploys to staging, where the API runs any new
    migrations on the staging database.
 4. **Try it on staging**, in a browser.
-5. **Release it.** Push a tag such as `v2026.12.26`. The release takes a
+5. **Release it.** Push a tag such as `v2026.12.26`, or create a GitHub Release
+   with that tag, then approve the run in GitHub. The release takes a
    restore point of the production database, then deploys that commit.
 6. **If it goes wrong**, release the previous tag. That brings back the older
    code, not the older database.
@@ -43,15 +44,14 @@ This is the flow we are building. As of 2026-12-26:
 | Part | State | Ticket |
 |---|---|---|
 | Tests and clippy in CI | Works | TUL-050 |
-| Older code runs on a newer database, so a rollback is safe | Works on staging; production needs its next deploy to get it | TUL-043 |
+| Older code runs on a newer database, so a rollback is safe | Works | TUL-043 |
 | Staging API | Works; every merge deploys it once the checks pass | TUL-042 |
 | Staging web client | Works; every merge deploys it | TUL-054 |
-| Release the API with a tag | Not started. **Until then, deploy production by hand in Railway** | TUL-042 |
+| Release the API with a tag | Works; a rollback across a migration hasn't been tried yet | TUL-042 |
 | Release the web client with a tag | Not started. **Every push to its `main` goes straight to production** | TUL-055 |
 
 The last two rows matter together: a web client change that needs a new API
-endpoint reaches Users as soon as it is merged. Deploy the API to production
-first.
+endpoint reaches Users as soon as it is merged. Release the API first.
 
 Update this table when one of these Tickets is finished.
 
