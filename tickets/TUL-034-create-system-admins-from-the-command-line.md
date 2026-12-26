@@ -9,8 +9,8 @@
 
 There's no way to get the first User into production without opening
 registration (`REGISTRATION_ENABLED`) or inserting a row by hand. And no User
-has more rights than any other: any logged-in User can update or delete any
-other User through `PUT`/`DELETE /users/{id}`.
+has more rights than any other: Users can only update or delete themselves,
+so managing someone else's account means running SQL in Neon.
 
 This Ticket adds the **System Admin** (see `GLOSSARY.md` and ADR 0007): a
 User who manages the whole Tulsi deployment. A System Admin can only be made
@@ -46,6 +46,22 @@ so this Ticket only manages Users.
 
 ## Notes
 
+- **Parked (2026-12-26).** Tulsi has one developer, who can manage Users with
+  SQL in Neon, so nobody needs a System Admin yet. Pick this up when someone
+  without database access has to manage Users, or the web client gets admin
+  screens. The part that couldn't wait, Users changing or deleting each other,
+  was fixed on its own (backend commit `e567cf5`).
+- **Built once, then thrown away (2026-12-26),** so start from `main`. What we
+  learned:
+  - The `admin create` command may not be worth it. If the account already
+    exists, this does the same:
+    `UPDATE users SET is_system_admin = true WHERE email = '…'`.
+  - There's no way to change a password yet, so a one-time password needs that
+    first. Reading the password from a hidden prompt or stdin doesn't.
+  - The last System Admin shouldn't be deletable either, not only not
+    revocable. Check it in the same transaction as the change.
+  - The criteria let a System Admin make another one over HTTP, but ADR 0007
+    and `GLOSSARY.md` say only the command can. Decide, and make them agree.
 - ADR 0007: System Admins are made only from the command line and can't see
   what's inside a Workspace.
 - **Decided (2026-12-19): the System Admin flag goes in the access token.**

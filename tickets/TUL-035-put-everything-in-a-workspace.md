@@ -3,7 +3,7 @@
 - **Status:** Backlog
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-19
-- **Depends on:** TUL-032, TUL-034
+- **Depends on:** TUL-032
 
 ## Description
 
@@ -24,11 +24,11 @@ Backend:
       user_id, is_admin)`, and a `workspace_id` on `projects`, `boards`,
       `labels` and `saved_views`.
 - [ ] The migration moves all existing data into one Workspace and makes
-      every existing User a Member. The User from TUL-034 (or the first
-      System Admin) becomes its Workspace Admin. Every existing User also
+      every existing User a Member. A User chosen by email
+      becomes its Workspace Admin. Every existing User also
       gets a Workspace of their own, with only them in it.
-- [ ] Registering, and creating a User with the `admin create` command, also
-      creates a Workspace with that User as its Workspace Admin.
+- [ ] Registering also creates a Workspace with that User as its Workspace
+      Admin.
 - [ ] A User can create more Workspaces, list theirs, and rename one if
       they're a Workspace Admin. A Workspace Admin can make another Member a
       Workspace Admin. The last Workspace Admin can't leave or step down.
@@ -36,14 +36,13 @@ Backend:
       no Projects, Boards, Labels, Teams or Saved Views, and no other
       Members. Otherwise it answers `409` and says why (see TUL-033).
 - [ ] Every route except `/auth/*`, the health and docs routes, the
-      list of the User's Workspaces and System Admin routes moves under
+      list of the User's Workspaces moves under
       `/workspaces/{workspace_id}`. One middleware checks Membership, and
       answers `404` for a Workspace the User isn't a Member of.
 - [ ] Label names, Prefixes and Task Reference counters are unique per
       Workspace. `TUL` stays reserved in every Workspace. ADR 0004 is updated.
 - [ ] Assignees must be Members of the Task's Workspace. `/users` lists only
-      the Members of the current Workspace, and all Users only for System
-      Admins.
+      the Members of the current Workspace.
 - [ ] Cache keys include the Workspace (ADR 0002, `docs/redis-caching.md`).
 - [ ] The seed data (`crates/seed`) creates at least two Workspaces.
 - [ ] Integration tests cover a User reaching their own Workspace's data, and
@@ -68,6 +67,10 @@ Docs:
 
 ## Notes
 
+- It no longer depends on TUL-034 (System Admins), which is parked. If that is
+  built first, `admin create` must also create a Workspace, System Admin
+  routes stay outside `/workspaces/{workspace_id}`, and System Admins can list
+  all Users.
 - ADR 0007 has the decisions. ADR 0004 (Task References) and ADR 0002
   (caching) need updates.
 - This is a big change to every route. Consider doing the backend in two
