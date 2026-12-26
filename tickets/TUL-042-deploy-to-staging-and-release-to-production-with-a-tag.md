@@ -67,6 +67,14 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 ## Notes
 
+- **State on 2026-12-26:** Railway no longer deploys production when `main`
+  changes (disconnected by hand), so until the release workflow exists,
+  production is deployed by hand. A second Railway environment exists, serving
+  `api-staging.tulsi.work`. Neon still has only the `production` and `dev`
+  branches, and the staging API allows production's CORS origins, so its
+  variables look copied from production. Check that its `DATABASE_URL` and
+  `JWT_SECRET` aren't production's.
+- The staging web client is TUL-054.
 - **Why it depends on TUL-043:** without it, rolling back to a release older
   than the newest migration fails on startup, so the "roll back at any time"
   promise doesn't hold.
