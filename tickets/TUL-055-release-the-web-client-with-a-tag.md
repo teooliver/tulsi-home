@@ -1,6 +1,6 @@
 # TUL-055: Release the web client to production with a tag
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-web
 - **Created:** 2026-12-26
 - **Depends on:** TUL-042, TUL-054
@@ -35,6 +35,8 @@ We want the same flow as the API: a merge into `main` deploys only to staging
 
 ## Notes
 
+- **Started before TUL-042 was Done on purpose** (2026-12-26): its release
+  workflow works, and only a rollback test is left there.
 - **Why it depends on TUL-042:** it should follow the release workflow designed
   there (tag format, approval, rollback) rather than invent a second one.
 - **Why it depends on TUL-054:** without a staging web client, a merge into
