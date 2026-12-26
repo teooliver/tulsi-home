@@ -38,8 +38,8 @@ clippy, and a failure to stop the deploy.
 ## Notes
 
 - **Wait for CI moved to TUL-042** (2026-12-26). It was a criterion here for
-  production, but production no longer deploys when `main` changes. TUL-042
-  requires it for staging.
+  production, but TUL-042 stops production deploying from `main` and requires
+  Wait for CI for staging instead.
 - **Use the repo's `docker-compose.yml`** rather than GitHub's `services:`.
   `db-test` needs a custom entrypoint and certificates from the `certs`
   service, and `services:` containers start before the repo is checked out.

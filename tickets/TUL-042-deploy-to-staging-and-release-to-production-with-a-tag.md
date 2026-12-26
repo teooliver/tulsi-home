@@ -39,7 +39,7 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 - [ ] **CI:** Railway's **Wait for CI** is on for staging, so a commit that
       fails the workflow from TUL-050 never deploys there.
-- [ ] **Neon:** a `staging` branch exists, separate from `dev`. Staging and
+- [x] **Neon:** a `staging` branch exists, separate from `dev`. Staging and
       laptops don't share a branch: a migration run locally that isn't merged
       yet would otherwise sit on the branch the staging server uses.
 - [ ] **Railway staging:** a `staging` environment whose service deploys on
@@ -67,13 +67,13 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 ## Notes
 
-- **State on 2026-12-26:** Railway no longer deploys production when `main`
-  changes (disconnected by hand), so until the release workflow exists,
-  production is deployed by hand. A second Railway environment exists, serving
-  `api-staging.tulsi.work`. Neon still has only the `production` and `dev`
-  branches, and the staging API allows production's CORS origins, so its
-  variables look copied from production. Check that its `DATABASE_URL` and
-  `JWT_SECRET` aren't production's.
+- **State on 2026-12-26:** the staging environment (named `development` in
+  Railway) runs at `api-staging.tulsi.work` on its own Neon `staging` branch (a
+  child of `production`), with its own `JWT_SECRET` and
+  `CORS_ALLOWED_ORIGINS`. Automatic deploys are the wrong way round: merging
+  backend PR #9 deployed **production** five seconds later, before the tests
+  finished, and didn't deploy staging. Production was meant to be disconnected
+  from `main`.
 - The staging web client is TUL-054.
 - **Why it depends on TUL-043:** without it, rolling back to a release older
   than the newest migration fails on startup, so the "roll back at any time"

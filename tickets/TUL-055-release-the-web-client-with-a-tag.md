@@ -8,9 +8,9 @@
 ## Description
 
 Every push to the web client's `main` goes straight to production, through
-Cloudflare Workers Builds. The API no longer does: it is deployed by hand
-today, and with a tag once TUL-042 is done. So a web client change that needs a
-new API endpoint reaches Users before the API has it, and breaks for them.
+Cloudflare Workers Builds. Once TUL-042 is done, the API is released with a tag
+instead. A web client change that needs a new API endpoint would then reach
+Users before the API has it, and break for them.
 
 We want the same flow as the API: a merge into `main` deploys only to staging
 (TUL-054), and pushing a tag releases that commit to production.
