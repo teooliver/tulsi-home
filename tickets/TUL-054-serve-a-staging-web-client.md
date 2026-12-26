@@ -16,20 +16,22 @@ the same repo with a different `VITE_API_URL`.
 
 ## Acceptance criteria
 
-- [ ] `wrangler.jsonc` has a `staging` environment: Worker
+- [x] `wrangler.jsonc` has a `staging` environment: Worker
       `tulsi-web-client-staging`, served only at `staging.tulsi.work`.
       Production's Worker and domains are unchanged.
 - [ ] Every push to `main` deploys it through its own Workers Builds
       connection, built with `VITE_API_URL=https://api-staging.tulsi.work`.
-- [ ] The staging API's `CORS_ALLOWED_ORIGINS` lists
+- [x] The staging API's `CORS_ALLOWED_ORIGINS` lists
       `https://staging.tulsi.work`.
-- [ ] Log in works on `https://staging.tulsi.work`, and reloading the page
+- [x] Log in works on `https://staging.tulsi.work`, and reloading the page
       keeps the User logged in.
-- [ ] A Task created on staging doesn't appear in production.
-- [ ] The web client's `AGENTS.md` describes the setup.
+- [x] A Task created on staging doesn't appear in production.
+- [x] The web client's `AGENTS.md` describes the setup.
 
 ## Notes
 
+- **Live since 2026-12-26.** Log in, reloading and separate data were tested in
+  a browser. Left to confirm: the next push to `main` deploys it by itself.
 - **Merge `wrangler.jsonc` before connecting the Worker.** Otherwise the
   config has no `staging` environment to deploy.
 - Production's web client still deploys on every push to `main`. Releasing it
