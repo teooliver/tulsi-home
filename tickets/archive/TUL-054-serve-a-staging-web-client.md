@@ -1,6 +1,6 @@
 # TUL-054: Serve a staging web client at staging.tulsi.work
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-26
 
@@ -19,7 +19,7 @@ the same repo with a different `VITE_API_URL`.
 - [x] `wrangler.jsonc` has a `staging` environment: Worker
       `tulsi-web-client-staging`, served only at `staging.tulsi.work`.
       Production's Worker and domains are unchanged.
-- [ ] Every push to `main` deploys it through its own Workers Builds
+- [x] Every push to `main` deploys it through its own Workers Builds
       connection, built with `VITE_API_URL=https://api-staging.tulsi.work`.
 - [x] The staging API's `CORS_ALLOWED_ORIGINS` lists
       `https://staging.tulsi.work`.
@@ -31,7 +31,7 @@ the same repo with a different `VITE_API_URL`.
 ## Notes
 
 - **Live since 2026-12-26.** Log in, reloading and separate data were tested in
-  a browser. Left to confirm: the next push to `main` deploys it by itself.
+  a browser, and a merge into `main` deployed it by itself.
 - **Merge `wrangler.jsonc` before connecting the Worker.** Otherwise the
   config has no `staging` environment to deploy.
 - Production's web client still deploys on every push to `main`. Releasing it

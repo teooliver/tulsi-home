@@ -45,7 +45,7 @@ This is the flow we are building. As of 2026-12-26:
 | Tests and clippy in CI | Works | TUL-050 |
 | Older code runs on a newer database, so a rollback is safe | Not started | TUL-043 |
 | Staging API | Running on its own Neon branch and variables. The workflow that deploys it on every merge is written, not merged | TUL-042 |
-| Staging web client | Works; still to confirm that a merge deploys it by itself | TUL-054 |
+| Staging web client | Works; every merge deploys it | TUL-054 |
 | Release the API with a tag | Not started. **Until then, deploy production by hand in Railway** | TUL-042 |
 | Release the web client with a tag | Not started. **Every push to its `main` goes straight to production** | TUL-055 |
 
