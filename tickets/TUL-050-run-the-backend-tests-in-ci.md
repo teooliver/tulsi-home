@@ -1,6 +1,6 @@
 # TUL-050: Run the backend tests in CI
 
-- **Status:** Ready
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-23
 
