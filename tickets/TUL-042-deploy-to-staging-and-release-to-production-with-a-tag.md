@@ -1,6 +1,6 @@
 # TUL-042: Deploy to staging on merge and release to production with a tag
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-22
 - **Depends on:** TUL-043, TUL-050
@@ -37,13 +37,15 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 ## Acceptance criteria
 
-- [ ] **CI:** Railway's **Wait for CI** is on for staging, so a commit that
-      fails the workflow from TUL-050 never deploys there.
+- [ ] **CI:** GitHub Actions does every deploy, with `railway up`. Staging
+      deploys only after the checks from TUL-050 pass, so a commit that fails
+      them never gets there. Railway's own automatic deploys are off in both
+      environments.
 - [x] **Neon:** a `staging` branch exists, separate from `dev`. Staging and
       laptops don't share a branch: a migration run locally that isn't merged
       yet would otherwise sit on the branch the staging server uses.
-- [ ] **Railway staging:** a `staging` environment whose service deploys on
-      every push to `main`, with its own `DATABASE_URL` (the `staging` branch's
+- [ ] **Railway staging:** a `staging` environment that GitHub Actions deploys
+      to on every push to `main`, with its own `DATABASE_URL` (the `staging` branch's
       direct URL, `sslmode=verify-full`), its own `JWT_SECRET`,
       `CORS_ALLOWED_ORIGINS`, and a domain on `tulsi.work` (for example
       `api-staging.tulsi.work`). Other variables as in `docs/deployment.md`.
@@ -67,14 +69,25 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 ## Notes
 
-- **State on 2026-12-26:** the staging environment (named `development` in
-  Railway) runs at `api-staging.tulsi.work` on its own Neon `staging` branch (a
-  child of `production`), with its own `JWT_SECRET` and
-  `CORS_ALLOWED_ORIGINS`. Automatic deploys are the wrong way round: merging
-  backend PR #9 deployed **production** five seconds later, before the tests
-  finished, and didn't deploy staging. Production was meant to be disconnected
-  from `main`.
+- **Decided on 2026-12-26: deploy from GitHub Actions**, not with Railway's
+  GitHub autodeploys, so the rules live in the repo and staging uses the same
+  steps production will. A Railway project token works for one environment only,
+  so each GitHub Environment (`staging`, `production`) has its own
+  `RAILWAY_TOKEN`. This settles the `railway up` or `production` branch
+  question below: `railway up`.
+- **Checked in Railway's docs and CLI source:** `railway up --ci` waits for the
+  deployment and fails if it crashes. The dashboard's Rollback reuses the
+  earlier deployment's image and variables, within the plan's image retention,
+  so it is the fastest rollback. Redeploy uses the same code and configuration.
+- **Why autodeploys went:** merging backend PR #9 deployed production five
+  seconds later, before the tests finished, although it was thought to be
+  disconnected. It was disconnected again afterwards; confirm it with the next
+  merge.
+- **Staging's Railway environment** has its own Neon `staging` branch,
+  `JWT_SECRET` and `CORS_ALLOWED_ORIGINS`.
 - The staging web client is TUL-054.
+- **Started before TUL-043 on purpose** (2026-12-26): the staging half doesn't
+  need it. The release workflow and rollback do, so they wait for it.
 - **Why it depends on TUL-043:** without it, rolling back to a release older
   than the newest migration fails on startup, so the "roll back at any time"
   promise doesn't hold.

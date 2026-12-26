@@ -12,7 +12,8 @@ on **staging**, and is then released to **production**.
 | **Code** | Any branch | `main` | A tagged commit on `main` |
 | **Data** | Fake; delete it freely | A copy of production; can be reset | Real; never test on it |
 
-The API runs on Railway and the web client on Cloudflare Workers.
+The API runs on Railway and the web client on Cloudflare Workers. GitHub Actions
+deploys the API; Railway's own automatic deploys stay off.
 
 ## How a change reaches Users
 
@@ -43,14 +44,14 @@ This is the flow we are building. As of 2026-12-26:
 |---|---|---|
 | Tests and clippy in CI | Works | TUL-050 |
 | Older code runs on a newer database, so a rollback is safe | Not started | TUL-043 |
-| Staging API | Running on its own Neon branch and variables, but a merge into `main` doesn't deploy it yet | TUL-042 |
+| Staging API | Running on its own Neon branch and variables. The workflow that deploys it on every merge is written, not merged | TUL-042 |
 | Staging web client | Config merged; the Worker isn't created in Cloudflare yet | TUL-054 |
-| Release the API with a tag | Not started. **A merge into `main` still deploys production, without waiting for CI** | TUL-042 |
+| Release the API with a tag | Not started. **Until then, deploy production by hand in Railway** | TUL-042 |
 | Release the web client with a tag | Not started. **Every push to its `main` goes straight to production** | TUL-055 |
 
-The last two rows matter together: both `main` branches go straight to Users.
-When a web client change needs a new API endpoint, merge the API change and
-check that it is live first.
+The last two rows matter together: a web client change that needs a new API
+endpoint reaches Users as soon as it is merged. Deploy the API to production
+first.
 
 Update this table when one of these Tickets is finished.
 
