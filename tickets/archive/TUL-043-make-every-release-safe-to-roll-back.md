@@ -1,6 +1,6 @@
 # TUL-043: Make every release safe to roll back
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-22
 
@@ -31,26 +31,26 @@ Today two things break that:
 
 ## Acceptance criteria
 
-- [ ] The server starts and serves requests against a database that has
+- [x] The server starts and serves requests against a database that has
       migrations applied which its binary doesn't know (`set_ignore_missing(true)`
       on the migrator in `crates/server/src/main.rs`). Migrations it does know
       but that were changed still fail the checksum check.
-- [ ] An integration test covers it: apply an extra migration with a higher
+- [x] An integration test covers it: apply an extra migration with a higher
       version to the test database, then run the server's migration step and
       check it succeeds. The migration step lives where the test can call it
       (for example a function in `api` that `server` uses), so the test checks
       the real code, not a copy.
-- [ ] An ADR in `docs/adr/` records the decision: no down migrations; rollback
+- [x] An ADR in `docs/adr/` records the decision: no down migrations; rollback
       means older code on the newer schema; every migration must keep the
       previous release working (expand/contract). It lists the rules with
       examples: add columns nullable or with a default; rename = add new, write
       both, switch reads, drop old in a later release; drop a column only in
       the release after the code stopped using it; add constraints after the
       code that relies on them; ship reading a new enum value before writing it.
-- [ ] `AGENTS.md` (Conventions, or the migration step of "Adding a New
+- [x] `AGENTS.md` (Conventions, or the migration step of "Adding a New
       Resource") points at the ADR in one line, so every new migration is
       checked against it.
-- [ ] `docs/deployment.md` has a short **Rollback** section: roll forward for
+- [x] `docs/deployment.md` has a short **Rollback** section: roll forward for
       small bugs; otherwise redeploy the previous deployment in Railway (or the
       previous release, once TUL-042 exists); restore data from Neon only if
       data was damaged, and what that loses.

@@ -43,7 +43,7 @@ This is the flow we are building. As of 2026-12-26:
 | Part | State | Ticket |
 |---|---|---|
 | Tests and clippy in CI | Works | TUL-050 |
-| Older code runs on a newer database, so a rollback is safe | Built, not merged | TUL-043 |
+| Older code runs on a newer database, so a rollback is safe | Works on staging; production needs its next deploy to get it | TUL-043 |
 | Staging API | Works; every merge deploys it once the checks pass | TUL-042 |
 | Staging web client | Works; every merge deploys it | TUL-054 |
 | Release the API with a tag | Not started. **Until then, deploy production by hand in Railway** | TUL-042 |
