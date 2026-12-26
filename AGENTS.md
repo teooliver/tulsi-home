@@ -8,6 +8,9 @@ below is its own git repo: commit inside that repo, not here.
 
 - `GLOSSARY.md`: Tulsi's domain language. Use its terms in code, docs and
   replies in every repo, and avoid the synonyms it lists.
+- `ENVIRONMENTS.md`: how dev, staging and production differ, and how a change
+  moves between them. Read it before touching deploys, databases or domains, and
+  update its "What works today" table when that changes.
 - `tickets/`: the backlog of planned work, one `TUL-<number>-<title>.md` file
   per Ticket. Follow `tickets/README.md` when creating or updating one, and
   start from `tickets/TEMPLATE.md`. Whenever you create a Ticket or change
