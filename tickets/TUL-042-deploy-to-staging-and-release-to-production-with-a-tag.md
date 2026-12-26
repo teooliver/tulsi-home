@@ -37,19 +37,19 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 ## Acceptance criteria
 
-- [ ] **CI:** GitHub Actions does every deploy, with `railway up`. Staging
+- [x] **CI:** GitHub Actions does every deploy, with `railway up`. Staging
       deploys only after the checks from TUL-050 pass, so a commit that fails
       them never gets there. Railway's own automatic deploys are off in both
       environments.
 - [x] **Neon:** a `staging` branch exists, separate from `dev`. Staging and
       laptops don't share a branch: a migration run locally that isn't merged
       yet would otherwise sit on the branch the staging server uses.
-- [ ] **Railway staging:** a `staging` environment that GitHub Actions deploys
+- [x] **Railway staging:** a `staging` environment that GitHub Actions deploys
       to on every push to `main`, with its own `DATABASE_URL` (the `staging` branch's
       direct URL, `sslmode=verify-full`), its own `JWT_SECRET`,
       `CORS_ALLOWED_ORIGINS`, and a domain on `tulsi.work` (for example
       `api-staging.tulsi.work`). Other variables as in `docs/deployment.md`.
-- [ ] **Railway production** no longer deploys on pushes to `main`.
+- [x] **Railway production** no longer deploys on pushes to `main`.
 - [ ] **Release workflow:** pushing a tag matching `v*` runs a GitHub Actions
       workflow that:
       - refuses a tag whose commit isn't on `main`;
@@ -81,8 +81,8 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
   so it is the fastest rollback. Redeploy uses the same code and configuration.
 - **Why autodeploys went:** merging backend PR #9 deployed production five
   seconds later, before the tests finished, although it was thought to be
-  disconnected. It was disconnected again afterwards; confirm it with the next
-  merge.
+  disconnected. Disconnected again since: merging PRs #11 and #12 deployed
+  only staging.
 - **Staging's Railway environment** has its own Neon `staging` branch,
   `JWT_SECRET` and `CORS_ALLOWED_ORIGINS`.
 - The staging web client is TUL-054.

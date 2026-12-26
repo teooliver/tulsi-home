@@ -1,6 +1,6 @@
 # TUL-043: Make every release safe to roll back
 
-- **Status:** Ready
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-22
 
@@ -57,6 +57,10 @@ Today two things break that:
 
 ## Notes
 
+- **Unknown enum values still fail to decode** (decided 2026-12-26). The ADR's
+  rule, ship reading a value before writing it, covers it.
+- **Found on the way:** a server that is already running fails with `500` when a
+  migration adds a column under it. That is TUL-056.
 - Background and the discussion behind this: the 2026-12-22 conversation that
   also produced TUL-042.
 - Independent of TUL-042 and worth doing first: it protects the single
