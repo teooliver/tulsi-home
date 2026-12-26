@@ -1,6 +1,6 @@
 # TUL-050: Run the backend tests in CI
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-23
 
@@ -21,24 +21,25 @@ clippy, and a failure to stop the deploy.
 
 ## Acceptance criteria
 
-- [ ] A GitHub Actions workflow runs on pull requests and pushes to `main`,
+- [x] A GitHub Actions workflow runs on pull requests and pushes to `main`,
       and runs `cargo test --workspace` against the test Postgres (TLS
       required) and Redis.
-- [ ] It also runs `cargo clippy --workspace --all-targets -- -D warnings`,
+- [x] It also runs `cargo clippy --workspace --all-targets -- -D warnings`,
       with any existing warnings fixed.
-- [ ] No test is skipped in CI, including the TLS tests (`db_tls_test.rs`)
+- [x] No test is skipped in CI, including the TLS tests (`db_tls_test.rs`)
       and the cache tests (`http_cache_test.rs`).
-- [ ] It uses the Rust version in `rust-toolchain.toml` (backend ADR 0003)
+- [x] It uses the Rust version in `rust-toolchain.toml` (backend ADR 0003)
       and caches the build between runs.
-- [ ] A pull request with a deliberately broken test fails the workflow
+- [x] A pull request with a deliberately broken test fails the workflow
       (tried once, then closed).
-- [ ] Railway's **Wait for CI** is on for production, so a red build on
-      `main` doesn't deploy.
-- [ ] `AGENTS.md` and `docs/deployment.md` in the backend describe the
+- [x] `AGENTS.md` and `docs/deployment.md` in the backend describe the
       workflow.
 
 ## Notes
 
+- **Wait for CI moved to TUL-042** (2026-12-26). It was a criterion here for
+  production, but production no longer deploys when `main` changes. TUL-042
+  requires it for staging.
 - **Use the repo's `docker-compose.yml`** rather than GitHub's `services:`.
   `db-test` needs a custom entrypoint and certificates from the `certs`
   service, and `services:` containers start before the repo is checked out.

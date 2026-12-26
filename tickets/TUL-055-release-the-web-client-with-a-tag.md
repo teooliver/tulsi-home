@@ -1,0 +1,45 @@
+# TUL-055: Release the web client to production with a tag
+
+- **Status:** Backlog
+- **Repos:** tulsi-web
+- **Created:** 2026-12-26
+- **Depends on:** TUL-042, TUL-054
+
+## Description
+
+Every push to the web client's `main` goes straight to production, through
+Cloudflare Workers Builds. The API no longer does: it is deployed by hand
+today, and with a tag once TUL-042 is done. So a web client change that needs a
+new API endpoint reaches Users before the API has it, and breaks for them.
+
+We want the same flow as the API: a merge into `main` deploys only to staging
+(TUL-054), and pushing a tag releases that commit to production.
+
+## Acceptance criteria
+
+- [ ] A push to `main` deploys the web client to staging only. The production
+      Worker, `tulsi-web-client`, no longer deploys from Workers Builds.
+- [ ] Pushing a tag matching `v*` runs a GitHub Actions workflow that:
+      - refuses a tag whose commit isn't on `main`;
+      - runs `pnpm check` on that commit;
+      - builds it with `VITE_API_URL=https://api.tulsi.work` and deploys it to
+        the production Worker;
+      - is gated by a GitHub Environment `production` that needs approval.
+- [ ] **Rollback:** releasing an older tag again deploys that commit to
+      production. Tried once on purpose.
+- [ ] The Cloudflare API token is a GitHub Environment secret, never in the
+      repo, and can do no more than the deploy needs.
+- [ ] `ENVIRONMENTS.md` (tulsi-home) and the web client's `AGENTS.md` describe
+      the release and rollback steps, including the order: when a change needs
+      both, release the API first and roll it back last.
+
+## Notes
+
+- **Why it depends on TUL-042:** it should follow the release workflow designed
+  there (tag format, approval, rollback) rather than invent a second one.
+- **Why it depends on TUL-054:** without a staging web client, a merge into
+  `main` would no longer be deployed anywhere.
+- Each repo has its own tags, so the same tag name in both doesn't mean they
+  were released together.
+- Until this is done, deploy the API to production before merging a web client
+  change that needs it.
