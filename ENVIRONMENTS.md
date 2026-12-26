@@ -6,7 +6,7 @@ on **staging**, and is then released to **production**.
 | | dev | staging | production |
 |---|---|---|---|
 | **For** | Writing and testing a change | Trying merged changes before Users get them | Real Users |
-| **Web client** | `http://localhost:5173` | `https://staging.tulsi.work` | `https://app.tulsi.work`, `https://www.tulsi.work` |
+| **Web client** | `http://localhost:5173` | `https://staging.tulsi.work` | `https://app.tulsi.work` (`www.tulsi.work` redirects to it) |
 | **API** | `http://localhost:8080` | `https://api-staging.tulsi.work` | `https://api.tulsi.work` |
 | **Database** | Local Docker, or the Neon `dev` branch | Neon `staging` branch | Neon `production` branch |
 | **Code** | Any branch | `main` | A tagged commit on `main` |
