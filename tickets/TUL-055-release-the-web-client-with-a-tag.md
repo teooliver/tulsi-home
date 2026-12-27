@@ -27,7 +27,7 @@ We want the same flow as the API: a merge into `main` deploys only to staging
       - is gated by a GitHub Environment `production` that needs approval.
 - [ ] **Rollback:** releasing an older tag again deploys that commit to
       production. Tried once on purpose.
-- [ ] The Cloudflare API token is a GitHub Environment secret, never in the
+- [x] The Cloudflare API token is a GitHub Environment secret, never in the
       repo, and can do no more than the deploy needs.
 - [x] `ENVIRONMENTS.md` (tulsi-home) and the web client's `AGENTS.md` describe
       the release and rollback steps, including the order: when a change needs
@@ -35,6 +35,9 @@ We want the same flow as the API: a merge into `main` deploys only to staging
 
 ## Notes
 
+- **Tokens:** staging and production each have their own, made from the Worker's
+  page in Cloudflare: "Individual Workers Editor" on that one Worker, and
+  "Workers Routes Write" on `tulsi.work`.
 - **First release:** `v2026.12.27` (2026-12-27). The rollback test needs a second
   tag, ideally one with a visible change.
 - **Started before TUL-042 was Done on purpose** (2026-12-26): its release
