@@ -48,7 +48,7 @@ This is the flow we are building. As of 2026-12-27:
 | Staging API | Works; every merge deploys it once the checks pass | TUL-042 |
 | Staging web client | Works; every merge deploys it once the checks pass | TUL-054, TUL-055 |
 | Release the API with a tag | Works; a rollback across a migration hasn't been tried yet | TUL-042 |
-| Release the web client with a tag | Set up, but no tag has been released yet. A merge no longer deploys production | TUL-055 |
+| Release the web client with a tag | Works; a rollback hasn't been tried yet | TUL-055 |
 
 The API and the web client are released separately, each with its own tags. When
 a change needs both, release the API first and roll it back last.

@@ -19,7 +19,7 @@ We want the same flow as the API: a merge into `main` deploys only to staging
 
 - [x] A push to `main` deploys the web client to staging only. The production
       Worker, `tulsi-web-client`, no longer deploys from Workers Builds.
-- [ ] Pushing a tag matching `v*` runs a GitHub Actions workflow that:
+- [x] Pushing a tag matching `v*` runs a GitHub Actions workflow that:
       - refuses a tag whose commit isn't on `main`;
       - runs `pnpm check` on that commit;
       - builds it with `VITE_API_URL=https://api.tulsi.work` and deploys it to
@@ -29,12 +29,14 @@ We want the same flow as the API: a merge into `main` deploys only to staging
       production. Tried once on purpose.
 - [ ] The Cloudflare API token is a GitHub Environment secret, never in the
       repo, and can do no more than the deploy needs.
-- [ ] `ENVIRONMENTS.md` (tulsi-home) and the web client's `AGENTS.md` describe
+- [x] `ENVIRONMENTS.md` (tulsi-home) and the web client's `AGENTS.md` describe
       the release and rollback steps, including the order: when a change needs
       both, release the API first and roll it back last.
 
 ## Notes
 
+- **First release:** `v2026.12.27` (2026-12-27). The rollback test needs a second
+  tag, ideally one with a visible change.
 - **Started before TUL-042 was Done on purpose** (2026-12-26): its release
   workflow works, and only a rollback test is left there.
 - **Why it depends on TUL-042:** it should follow the release workflow designed
