@@ -13,7 +13,7 @@ on **staging**, and is then released to **production**.
 | **Data** | Fake; delete it freely | A copy of production; can be reset | Real; never test on it |
 
 The API runs on Railway and the web client on Cloudflare Workers. GitHub Actions
-deploys the API; Railway's own automatic deploys stay off.
+deploys both; Railway's and Cloudflare's own automatic deploys stay off.
 
 ## How a change reaches Users
 
@@ -39,19 +39,19 @@ flowchart TD
 
 ## What works today
 
-This is the flow we are building. As of 2026-12-26:
+This is the flow we are building. As of 2026-12-27:
 
 | Part | State | Ticket |
 |---|---|---|
 | Tests and clippy in CI | Works | TUL-050 |
 | Older code runs on a newer database, so a rollback is safe | Works | TUL-043 |
 | Staging API | Works; every merge deploys it once the checks pass | TUL-042 |
-| Staging web client | Works; every merge deploys it | TUL-054 |
+| Staging web client | Works; every merge deploys it once the checks pass | TUL-054, TUL-055 |
 | Release the API with a tag | Works; a rollback across a migration hasn't been tried yet | TUL-042 |
-| Release the web client with a tag | Not started. **Every push to its `main` goes straight to production** | TUL-055 |
+| Release the web client with a tag | Set up, but no tag has been released yet. A merge no longer deploys production | TUL-055 |
 
-The last two rows matter together: a web client change that needs a new API
-endpoint reaches Users as soon as it is merged. Release the API first.
+The API and the web client are released separately, each with its own tags. When
+a change needs both, release the API first and roll it back last.
 
 Update this table when one of these Tickets is finished.
 
@@ -85,8 +85,8 @@ the other.
 | `DATABASE_URL` | Railway | not needed | `staging` branch | `production` branch |
 | `JWT_SECRET` | Railway | not needed | its own | its own |
 | `CORS_ALLOWED_ORIGINS` | Railway | not needed | `https://staging.tulsi.work,http://localhost:5173` | `https://app.tulsi.work,https://www.tulsi.work,http://localhost:5173` |
-| `VITE_API_URL` | Cloudflare build variable | not needed | `https://api-staging.tulsi.work` | `https://api.tulsi.work` |
-| Deploy command | Cloudflare build settings | none | `npx wrangler deploy --env staging` | `npx wrangler deploy` |
+| `VITE_API_URL` | Web client GitHub workflows | not needed | `https://api-staging.tulsi.work` | `https://api.tulsi.work` |
+| Deploy command | Web client GitHub workflows | none | `wrangler deploy --env staging` | `wrangler deploy --env=""` |
 
 - **Neon URLs:** use the direct URL (without `-pooler`), ending in
   `?sslmode=verify-full`.

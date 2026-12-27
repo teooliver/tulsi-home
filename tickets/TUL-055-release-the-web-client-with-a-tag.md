@@ -17,7 +17,7 @@ We want the same flow as the API: a merge into `main` deploys only to staging
 
 ## Acceptance criteria
 
-- [ ] A push to `main` deploys the web client to staging only. The production
+- [x] A push to `main` deploys the web client to staging only. The production
       Worker, `tulsi-web-client`, no longer deploys from Workers Builds.
 - [ ] Pushing a tag matching `v*` runs a GitHub Actions workflow that:
       - refuses a tag whose commit isn't on `main`;
@@ -43,5 +43,6 @@ We want the same flow as the API: a merge into `main` deploys only to staging
   `main` would no longer be deployed anywhere.
 - Each repo has its own tags, so the same tag name in both doesn't mean they
   were released together.
-- Until this is done, deploy the API to production before merging a web client
-  change that needs it.
+- **GitHub Actions deploys staging too** (2026-12-27), not Cloudflare Workers
+  Builds, so both repos work the same way. Both Workers are disconnected from
+  the repo in Cloudflare.
