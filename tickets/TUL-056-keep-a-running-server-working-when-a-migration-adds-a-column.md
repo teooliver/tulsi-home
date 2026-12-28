@@ -1,6 +1,6 @@
 # TUL-056: Keep a running server working when a migration adds a column
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-26
 
@@ -28,6 +28,10 @@ Found while building TUL-043: after a column was added to `tasks`,
 
 ## Notes
 
+- **Chosen: name the columns** (2026-12-28), with a test that keeps `*` out.
+- **It was worse than described:** a new column on `users` also breaks Register.
+- **Release this before a migration that adds a column.** It protects the version
+  that is running during a release, so it has to be in production first.
 - **Name the columns** instead of `SELECT *` and `RETURNING *`. Then a new
   column doesn't change the result of a prepared query. Something should stop
   `SELECT *` coming back (a test that searches the repositories, for example).
