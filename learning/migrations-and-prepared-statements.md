@@ -83,7 +83,65 @@ the same problem and the same fix.
 shape is left to break. But every query loses the speed benefit, to avoid a
 problem that only happens during releases.
 
-## 5. The general lesson: expand and contract
+## 5. How to test it
+
+The fix is easy to undo by accident: anyone can write `SELECT *` again, and every
+ordinary test would still pass. We use two tests that cover for each other.
+
+### A behaviour test: does the API keep working?
+
+It copies what happens in a release, in this order:
+
+1. Start the app on an empty, migrated database.
+2. Use every kind of resource: create, read, update and delete one of each. This
+   prepares the queries.
+3. Add a column to every table, while the app is running.
+4. Use every resource again. Every response has to be a success.
+
+The order is the whole point. Migrating before step 2, as most tests do, would
+hide the problem.
+
+### A text search: is there a `*` in our queries?
+
+This test never touches the database. It opens our own source files and looks for
+`SELECT *`, `RETURNING *` and `t.*` (simplified here):
+
+```rust
+#[test]
+fn no_repository_reads_every_column() {
+    for file in repository_files() {
+        assert!(!reads_every_column(&file), "name the columns instead");
+    }
+}
+```
+
+A test can check the code itself, not only what the code does. That suits a rule
+like "never write this", which reviewers would otherwise have to remember.
+
+### Why have both
+
+| | Behaviour test | Text search |
+|---|---|---|
+| **Proves** | The API really keeps working | Nobody wrote a pattern we know is bad |
+| **Speed** | Seconds, needs a database | Instant |
+| **Misses** | Endpoints and tables nobody added to it | Spellings it doesn't know, such as `SELECT id, *`, and SQL kept elsewhere |
+| **When it fails** | Names the request that broke | Names the file to fix |
+
+### Make sure a test can fail
+
+A test that can't fail looks the same as one that passes. Three checks we did:
+
+- **See it fail first.** The behaviour test failed on the old code, with a `500`
+  from Register. Putting one `SELECT *` back made the text search fail too.
+- **Look for ways it could pass by accident.** The behaviour test first used two
+  database connections. Prepared statements belong to one connection, so in step
+  4 a query could land on the one that had never prepared it, and work. With a
+  single connection, that can't happen.
+- **Test the search as well.** A broken search finds nothing, which looks like
+  success. So it is tried on sample queries, and fails if it found no files to
+  read.
+
+## 6. The general lesson: expand and contract
 
 **During a release, old code runs against the new database**, so each migration
 has to work with both versions. Naming columns makes *adding* one safe, but not
@@ -129,6 +187,10 @@ effect.
 ## In Tulsi
 
 - **TUL-056** fixes this in the API. See its Ticket in `tickets/` for the state.
+- **The tests** are in the backend: the text search in
+  `crates/repositories/src/row_columns.rs`, and the behaviour test in
+  `crates/api/tests/migrations_test.rs`
+  (`a_running_server_keeps_working_when_columns_are_added`).
 - **TUL-043** made it safe to run older code on a newer database. Backend
   `docs/adr/0008-rollbacks-run-older-code-on-the-newer-schema.md` explains the
   decision.
