@@ -186,7 +186,7 @@ effect.
 
 ## In Tulsi
 
-- **TUL-056** fixes this in the API. See its Ticket in `tickets/` for the state.
+- **TUL-056** fixed this in the API, by naming the columns in every query.
 - **The tests** are in the backend: the text search in
   `crates/repositories/src/row_columns.rs`, and the behaviour test in
   `crates/api/tests/migrations_test.rs`

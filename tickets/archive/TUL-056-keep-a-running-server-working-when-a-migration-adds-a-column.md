@@ -1,6 +1,6 @@
 # TUL-056: Keep a running server working when a migration adds a column
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-26
 
@@ -21,9 +21,9 @@ Found while building TUL-043: after a column was added to `tasks`,
 
 ## Acceptance criteria
 
-- [ ] An integration test starts the app, reads each kind of resource, adds a
+- [x] An integration test starts the app, reads each kind of resource, adds a
       column to its table, and reads it again without an error.
-- [ ] The "Known gap" in backend ADR 0008 and the restart advice in
+- [x] The "Known gap" in backend ADR 0008 and the restart advice in
       `docs/deployment.md` are removed.
 
 ## Notes
@@ -32,10 +32,6 @@ Found while building TUL-043: after a column was added to `tasks`,
 - **It was worse than described:** a new column on `users` also breaks Register.
 - **Release this before a migration that adds a column.** It protects the version
   that is running during a release, so it has to be in production first.
-- **Name the columns** instead of `SELECT *` and `RETURNING *`. Then a new
-  column doesn't change the result of a prepared query. Something should stop
-  `SELECT *` coming back (a test that searches the repositories, for example).
-- **Or turn off sqlx's statement cache** (`statement_cache_capacity(0)`). One
-  line, but it may cost an extra round trip to Neon per query. Measure first.
-- Until this is done, it affects every release whose migration adds a column to
-  a table that is read with `SELECT *`.
+- **Not chosen: turning off sqlx's statement cache** (`statement_cache_capacity(0)`).
+  One line, but it may cost an extra round trip to Neon per query.
+- Explained in `learning/migrations-and-prepared-statements.md`.
