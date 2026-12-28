@@ -71,8 +71,9 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 - **First release: `v2026.12.26`**, on 2026-12-26. The restore point, the deploy
   and the health check all worked. **Left:** try a rollback across a release
-  that adds a migration. No such release exists yet. Release TUL-056's
-  fix (merged 2026-12-28) to production before it.
+  that adds a migration. No such release exists yet. TUL-056's fix is
+  in production since `v2026.12.28`, so the next one with a migration will do
+  (TUL-048, for example).
 - **Decided on 2026-12-26: deploy from GitHub Actions**, not with Railway's
   GitHub autodeploys, so the rules live in the repo and staging uses the same
   steps production will. A Railway project token works for one environment only,

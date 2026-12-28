@@ -38,8 +38,9 @@ We want the same flow as the API: a merge into `main` deploys only to staging
 - **Tokens:** staging and production each have their own, made from the Worker's
   page in Cloudflare: "Individual Workers Editor" on that one Worker, and
   "Workers Routes Write" on `tulsi.work`.
-- **First release:** `v2026.12.27` (2026-12-27). The rollback test needs a second
-  tag, ideally one with a visible change.
+- **First release:** `v2026.12.27` (2026-12-27). The second, `v2026.12.28`,
+  only changed docs. The rollback test is waiting for a visible change (TUL-048,
+  for example).
 - **Started before TUL-042 was Done on purpose** (2026-12-26): its release
   workflow works, and only a rollback test is left there.
 - **Why it depends on TUL-042:** it should follow the release workflow designed
