@@ -82,6 +82,21 @@ Columns has none.
 - **API behaviour that stays.** `POST /tasks` without a `column_id` still
   creates a Task in no Column, and `PUT /tasks/{task_id}/move` still needs a
   `column_id`. Clients read the default from the Board.
+- **Older code on the new schema** (backend ADR 0008). The previous release runs
+  on the migrated database during the release, and again after a rollback. It
+  knows nothing about `default_column_id`, so:
+  - Deleting a Default Column must still work from that release. With the
+    composite foreign key, use `ON DELETE SET NULL (default_column_id)`; a plain
+    `SET NULL` would also try to clear the Board's `id`.
+  - It can leave a Board that has Columns without a default: by adding the first
+    Column, or deleting the default. Decide how the new code copes with that.
+- **Column lists.** Add the new field to `BOARD_COLUMNS` in
+  `crates/repositories/src/row_columns.rs`.
+- **Use its release for two rollback tests.** This is the first release with a
+  migration since tags were introduced, and it changes something visible. Release
+  the API first, then the web client. Then roll back the web client first
+  (TUL-055), then the API (TUL-042), check that both still work, and release the
+  new versions again. `ENVIRONMENTS.md` has the steps.
 - **Related:** TUL-047 uses the default when a Task changes Board. TUL-008 and
   TUL-009 change the same Column endpoints.
 - **Left out:** choosing where a deleted Column's Tasks go. Board settings
