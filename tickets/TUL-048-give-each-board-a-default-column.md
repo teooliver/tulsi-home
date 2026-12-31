@@ -1,6 +1,6 @@
 # TUL-048: Give each Board a Default Column
 
-- **Status:** Backlog
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-23
 
@@ -89,7 +89,11 @@ Columns has none.
     composite foreign key, use `ON DELETE SET NULL (default_column_id)`; a plain
     `SET NULL` would also try to clear the Board's `id`.
   - It can leave a Board that has Columns without a default: by adding the first
-    Column, or deleting the default. Decide how the new code copes with that.
+    Column, or deleting the default. Decided: the new code reads an empty default as the
+    leftmost Column, and stores it the next time that Board's Columns change,
+    so changing Positions can't move it. A repair at startup would miss what
+    the old server writes after the migration, and a database trigger would put
+    the rule outside the repositories.
 - **Column lists.** Add the new field to `BOARD_COLUMNS` in
   `crates/repositories/src/row_columns.rs`.
 - **Use its release for two rollback tests.** This is the first release with a
