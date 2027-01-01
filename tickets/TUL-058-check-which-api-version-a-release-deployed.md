@@ -20,16 +20,16 @@ A green deploy should mean that the commit we released is the one answering.
 
 ## Acceptance criteria
 
-- [ ] The API reports the commit it was built from, without needing a Session
+- [x] The API reports the commit it was built from, without needing a Session
       and without touching the database.
 - [ ] The release workflow fails unless `https://api.tulsi.work` reports the
       released commit within a few minutes of the deploy.
-- [ ] The staging workflow does the same for `https://api-staging.tulsi.work`.
-- [ ] Releasing a tag from before this change still works, so we can roll back
+- [x] The staging workflow does the same for `https://api-staging.tulsi.work`.
+- [x] Releasing a tag from before this change still works, so we can roll back
       to it. `docs/deployment.md` says that such a run doesn't check the version,
       because GitHub uses the workflow file stored in that tag.
 - [ ] Tried once on purpose: a deploy whose commit isn't the one answering fails.
-- [ ] `docs/deployment.md` says what the check proves, and that `/health` alone
+- [x] `docs/deployment.md` says what the check proves, and that `/health` alone
       doesn't show which version is running.
 
 ## Notes
