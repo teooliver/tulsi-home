@@ -1,6 +1,6 @@
 # TUL-055: Release the web client to production with a tag
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-web
 - **Created:** 2026-12-26
 - **Depends on:** TUL-042, TUL-054
@@ -25,7 +25,7 @@ We want the same flow as the API: a merge into `main` deploys only to staging
       - builds it with `VITE_API_URL=https://api.tulsi.work` and deploys it to
         the production Worker;
       - is gated by a GitHub Environment `production` that needs approval.
-- [ ] **Rollback:** releasing an older tag again deploys that commit to
+- [x] **Rollback:** releasing an older tag again deploys that commit to
       production. Tried once on purpose.
 - [x] The Cloudflare API token is a GitHub Environment secret, never in the
       repo, and can do no more than the deploy needs.
@@ -39,8 +39,11 @@ We want the same flow as the API: a merge into `main` deploys only to staging
   page in Cloudflare: "Individual Workers Editor" on that one Worker, and
   "Workers Routes Write" on `tulsi.work`.
 - **First release:** `v2026.12.27` (2026-12-27). The second, `v2026.12.28`,
-  only changed docs. The rollback test is waiting for a visible change (TUL-048,
-  for example).
+  only changed docs.
+- **Rollback tried** on 2027-01-01: from `v2027.01.01` (TUL-048) to
+  `v2026.12.28`, which worked, and forward again. Releasing the new version while
+  the API was still old broke the Boards page, so the order matters: the API
+  first.
 - **Started before TUL-042 was Done on purpose** (2026-12-26): its release
   workflow works, and only a rollback test is left there.
 - **Why it depends on TUL-042:** it should follow the release workflow designed

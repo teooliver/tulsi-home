@@ -39,7 +39,7 @@ flowchart TD
 
 ## What works today
 
-This is the flow we are building. As of 2026-12-27:
+This is the flow we are building. As of 2027-01-01:
 
 | Part | State | Ticket |
 |---|---|---|
@@ -47,11 +47,12 @@ This is the flow we are building. As of 2026-12-27:
 | Older code runs on a newer database, so a rollback is safe | Works | TUL-043 |
 | Staging API | Works; every merge deploys it once the checks pass | TUL-042 |
 | Staging web client | Works; every merge deploys it once the checks pass | TUL-054, TUL-055 |
-| Release the API with a tag | Works; a rollback across a migration hasn't been tried yet | TUL-042 |
-| Release the web client with a tag | Works; a rollback hasn't been tried yet | TUL-055 |
+| Release the API with a tag | Works since 2027-01-01; earlier releases went to staging by mistake. A green run doesn't prove which version is live (TUL-058). A rollback across a migration hasn't been tried yet | TUL-042 |
+| Release the web client with a tag | Works, and so does a rollback | TUL-055 |
 
 The API and the web client are released separately, each with its own tags. When
-a change needs both, release the API first and roll it back last.
+a change needs both, release the API first and roll it back last. Wait until the
+API is live before releasing the web client, or pages can break.
 
 Update this table when one of these Tickets is finished.
 
@@ -67,14 +68,22 @@ the other.
 - **Never run the seed on staging or production**, for the same reason: anyone
   could Log in as that User.
 - **Staging holds copies of real User data**, so protect it like production.
-- **Reset staging before a release with migrations**, so they are tried on
-  current data. This deletes everything on staging. From the backend repo:
+- **Deploying never changes staging's data**, apart from running new migrations.
+  Only a reset copies production's data again, and it deletes everything on
+  staging.
+- **Reset staging before releasing a migration that changes, deletes or restricts
+  existing data**, so it is tried on current data. First test the change on
+  staging as usual. Then reset, deploy again, and check that the deploy worked and
+  the data looks right. A migration that only adds something doesn't need this. From
+  the backend repo:
 
   ```sh
   neon branches reset staging --parent   # its parent must be `production`
   ```
 
-  Then redeploy the staging API in Railway, so its migrations run again.
+  Then re-run the latest `deploy-staging` workflow in GitHub. The reset also undid
+  the migrations that production doesn't have yet, and staging's API can fail
+  until this runs them again.
 - All branches share the Neon Free plan's monthly compute hours. If staging
   uses them up, production stops too.
 

@@ -69,11 +69,18 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
 
 ## Notes
 
-- **First release: `v2026.12.26`**, on 2026-12-26. The restore point, the deploy
-  and the health check all worked. **Left:** try a rollback across a release
-  that adds a migration. No such release exists yet. TUL-056's fix is
-  in production since `v2026.12.28`, so the next one with a migration will do
-  (TUL-048, for example).
+- **No release reached production before 2027-01-01.** The `RAILWAY_TOKEN` in
+  GitHub's `production` environment was for Railway's staging environment, so
+  `v2026.12.26`, `v2026.12.28` and the first tries of `v2027.01.01` were deployed
+  to staging. The runs were green because `/health` was answered by the version
+  already in production, backend PR #9. With the token replaced, `v2026.12.28`
+  and then `v2027.01.01` were released that day. Migration 022 is in the
+  production database, which shows the new server started there. TUL-058 makes
+  the workflow check this.
+- **Left:** roll production back from `v2027.01.01`, which adds a migration, to
+  `v2026.12.28`, and release `v2027.01.01` again. The rollback tried on
+  2027-01-01 only changed staging, for the reason above. Roll the web client back
+  first and release it again last.
 - **Decided on 2026-12-26: deploy from GitHub Actions**, not with Railway's
   GitHub autodeploys, so the rules live in the repo and staging uses the same
   steps production will. A Railway project token works for one environment only,

@@ -58,10 +58,10 @@ Columns has none.
 
 ## Notes
 
-- **Progress.** Both halves are merged and on staging since 2027-01-01:
-  tulsi-backend-rust#16 (migration 022) and tulsi-web-client#9. Still to do:
-  reset staging, release the API then the web client, and the two rollback tests
-  below. This client can't read Boards from an API without `default_column_id`,
+- **Progress.** Both halves are in production since 2027-01-01, as `v2027.01.01`
+  in each repo: tulsi-backend-rust#16 (migration 022) and tulsi-web-client#9.
+  The web client's rollback test is done. Still to do: the API's (TUL-042 says
+  why the first try didn't count). This client can't read Boards from an API without `default_column_id`,
   so the API goes first and is rolled back last.
 - **Where it is stored.** Decided: a nullable `default_column_id` on `boards`.
   There can then only be one per Board, and changing it is a single write. An
