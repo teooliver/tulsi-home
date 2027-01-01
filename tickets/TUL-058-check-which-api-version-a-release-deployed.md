@@ -1,6 +1,6 @@
 # TUL-058: Check which API version a deploy put live
 
-- **Status:** Ready
+- **Status:** In progress
 - **Repos:** tulsi-rust-backend
 - **Created:** 2027-01-01
 
@@ -26,7 +26,8 @@ A green deploy should mean that the commit we released is the one answering.
       released commit within a few minutes of the deploy.
 - [ ] The staging workflow does the same for `https://api-staging.tulsi.work`.
 - [ ] Releasing a tag from before this change still works, so we can roll back
-      to it. The run says that the version could not be checked.
+      to it. `docs/deployment.md` says that such a run doesn't check the version,
+      because GitHub uses the workflow file stored in that tag.
 - [ ] Tried once on purpose: a deploy whose commit isn't the one answering fails.
 - [ ] `docs/deployment.md` says what the check proves, and that `/health` alone
       doesn't show which version is running.
