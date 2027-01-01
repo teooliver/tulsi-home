@@ -22,42 +22,47 @@ Columns has none.
 
 ### Backend
 
-- [ ] Every Board in the API's responses has a `default_column_id`, `null` only
+- [x] Every Board in the API's responses has a `default_column_id`, `null` only
       when the Board has no Columns.
-- [ ] A migration gives each existing Board with Columns its leftmost Column as
+- [x] A migration gives each existing Board with Columns its leftmost Column as
       the default.
-- [ ] The first Column added to a Board becomes its default. Adding more
+- [x] The first Column added to a Board becomes its default. Adding more
       Columns, or changing Column Positions, doesn't change the default.
-- [ ] `PUT /boards/{id}` accepts an optional `default_column_id`. Left out, the
+- [x] `PUT /boards/{id}` accepts an optional `default_column_id`. Left out, the
       default stays. `null` is rejected like the endpoint's other fields, and a
       Column that doesn't exist or is on another Board gets a `422`. In both
       cases nothing changes.
-- [ ] Deleting the Default Column makes the leftmost remaining Column the
+- [x] Deleting the Default Column makes the leftmost remaining Column the
       default, in the same transaction. Deleting the last one leaves `null`.
-- [ ] The database itself refuses a default from another Board.
-- [ ] After any of these changes, `GET /boards` and `GET /boards/{id}` return
+- [x] The database itself refuses a default from another Board.
+- [x] After any of these changes, `GET /boards` and `GET /boards/{id}` return
       the new default, with the Redis cache on.
-- [ ] The OpenAPI spec documents the field and the new `422` case.
-- [ ] Integration tests cover the first and later Columns, changing the
+- [x] The OpenAPI spec documents the field and the new `422` case.
+- [x] Integration tests cover the first and later Columns, changing the
       default, a Column from another Board, an unknown Column, `null`, changing
       Positions, and deleting the default, another Column and the last Column.
 
 ### Web client
 
-- [ ] Board settings mark the Default Column, and every other Column has a
+- [x] Board settings mark the Default Column, and every other Column has a
       "Make default" action. The mark changes without a reload.
-- [ ] If changing the default fails, the page says so and still marks the old
+- [x] If changing the default fails, the page says so and still marks the old
       one.
-- [ ] After adding the first Column or deleting the default, Board settings
+- [x] After adding the first Column or deleting the default, Board settings
       mark the right Column without a reload.
-- [ ] The New Task form starts on the Default Column. The User can still pick
+- [x] The New Task form starts on the Default Column. The User can still pick
       another.
-- [ ] Story and scene tests cover the mark, changing the default, a failed
+- [x] Story and scene tests cover the mark, changing the default, a failed
       change, adding the first Column, deleting the default, and the New Task
       form's starting Column.
 
 ## Notes
 
+- **Progress.** Both halves are merged and on staging since 2027-01-01:
+  tulsi-backend-rust#16 (migration 022) and tulsi-web-client#9. Still to do:
+  reset staging, release the API then the web client, and the two rollback tests
+  below. This client can't read Boards from an API without `default_column_id`,
+  so the API goes first and is rolled back last.
 - **Where it is stored.** Decided: a nullable `default_column_id` on `boards`.
   There can then only be one per Board, and changing it is a single write. An
   `is_default` flag on `columns` would need two rows changed together. Always
@@ -89,11 +94,11 @@ Columns has none.
     composite foreign key, use `ON DELETE SET NULL (default_column_id)`; a plain
     `SET NULL` would also try to clear the Board's `id`.
   - It can leave a Board that has Columns without a default: by adding the first
-    Column, or deleting the default. Decided: the new code reads an empty default as the
-    leftmost Column, and stores it the next time that Board's Columns change,
-    so changing Positions can't move it. A repair at startup would miss what
-    the old server writes after the migration, and a database trigger would put
-    the rule outside the repositories.
+    Column, or deleting the default. Decided: the new code reads an empty
+    default as the leftmost Column, and stores it the next time that Board's
+    Columns change, so changing Positions can't move it. A repair at startup
+    would miss what the old server writes after the migration, and a database
+    trigger would put the rule outside the repositories.
 - **Column lists.** Add the new field to `BOARD_COLUMNS` in
   `crates/repositories/src/row_columns.rs`.
 - **Use its release for two rollback tests.** This is the first release with a
