@@ -75,12 +75,19 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
   to staging. The runs were green because `/health` was answered by the version
   already in production, backend PR #9. With the token replaced, `v2026.12.28`
   and then `v2027.01.01` were released that day. Migration 022 is in the
-  production database, which shows the new server started there. TUL-058 makes
-  the workflow check this.
-- **Left:** roll production back from `v2027.01.01`, which adds a migration, to
-  `v2026.12.28`, and release `v2027.01.01` again. The rollback tried on
-  2027-01-01 only changed staging, for the reason above. Roll the web client back
-  first and release it again last.
+  production database, which shows the new server started there. Since
+  `v2027.01.01.2` the workflow checks which version answers (TUL-058).
+- **Left:** roll production's API back to `v2026.12.28`, from before migration
+  022, and release the current version again. The rollback tried on 2027-01-01
+  only changed staging, for the reason above. At a quiet moment, in this order,
+  because the current web client needs the current API:
+  1. Web client: release `v2026.12.28`.
+  2. API: release `v2026.12.28`. That tag's run doesn't check the version, so look
+     at `https://api.tulsi.work/version`: it should answer `401`, because that
+     version doesn't have it. Check that Tulsi works.
+  3. API: release `v2027.01.01.2`, or a newer release if there is one. `/version`
+     should answer with its commit.
+  4. Web client: release `v2027.01.01`, or a newer release if there is one.
 - **Decided on 2026-12-26: deploy from GitHub Actions**, not with Railway's
   GitHub autodeploys, so the rules live in the repo and staging uses the same
   steps production will. A Railway project token works for one environment only,

@@ -47,7 +47,7 @@ This is the flow we are building. As of 2027-01-01:
 | Older code runs on a newer database, so a rollback is safe | Works | TUL-043 |
 | Staging API | Works; every merge deploys it once the checks pass | TUL-042 |
 | Staging web client | Works; every merge deploys it once the checks pass | TUL-054, TUL-055 |
-| Release the API with a tag | Works since 2027-01-01; earlier releases went to staging by mistake. A green run doesn't prove which version is live (TUL-058). A rollback across a migration hasn't been tried yet | TUL-042 |
+| Release the API with a tag | Works since 2027-01-01; earlier releases went to staging by mistake. Since `v2027.01.01.2`, a green run means production runs that release; `/version` shows which. A rollback across a migration hasn't been tried yet | TUL-042 |
 | Release the web client with a tag | Works, and so does a rollback | TUL-055 |
 
 The API and the web client are released separately, each with its own tags. When
