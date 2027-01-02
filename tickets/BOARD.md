@@ -9,13 +9,12 @@ change a Ticket's Status and re-run the script.
 |---|---|---|---|
 | [TUL-011](TUL-011-spike-property-based-browser-testing-with-bombadil.md) | Spike: property-based browser testing with Bombadil | web, backend |  |
 
-## Ready (3)
+## Ready (2)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 | [TUL-059](TUL-059-show-the-tag-in-release-run-titles.md) | Show the tag in release run titles | backend, web |  |
-| [TUL-060](TUL-060-stop-test-project-prefixes-from-clashing.md) | Stop test Project Prefixes from clashing | backend |  |
 
 ## Backlog (24)
 
@@ -46,7 +45,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-047](TUL-047-pick-a-board-when-editing-a-task.md) | Pick a Board when editing a Task | web | TUL-048 |
 | [TUL-049](TUL-049-spike-choose-techniques-to-check-ai-written-code.md) | Spike: choose techniques to check that AI-written code is correct | backend, web |  |
 
-## Done (32)
+## Done (33)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -82,6 +81,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-056](archive/TUL-056-keep-a-running-server-working-when-a-migration-adds-a-column.md) | Keep a running server working when a migration adds a column | backend |  |
 | [TUL-057](archive/TUL-057-refuse-to-start-without-required-settings.md) | Refuse to start in production without the required settings | backend |  |
 | [TUL-058](archive/TUL-058-check-which-api-version-a-release-deployed.md) | Check which API version a deploy put live | backend |  |
+| [TUL-060](archive/TUL-060-stop-test-project-prefixes-from-clashing.md) | Stop test Project Prefixes from clashing | backend |  |
 
 ## Dropped (0)
 

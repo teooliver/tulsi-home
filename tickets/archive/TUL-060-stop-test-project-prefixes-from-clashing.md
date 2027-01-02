@@ -1,6 +1,6 @@
 # TUL-060: Stop test Project Prefixes from clashing
 
-- **Status:** Ready
+- **Status:** Done
 - **Repos:** tulsi-rust-backend
 - **Created:** 2027-01-01
 
@@ -14,14 +14,15 @@ tests were run again.
 
 ## Acceptance criteria
 
-- [ ] Two calls to `unique_prefix()` in the same test never return the same
+- [x] Two calls to `unique_prefix()` in the same test never return the same
       Prefix.
-- [ ] Every Prefix it returns is valid: 2–5 capital letters or digits, and not
+- [x] Every Prefix it returns is valid: 2–5 capital letters or digits, and not
       `TUL`.
-- [ ] `cargo test --workspace` passes.
+- [x] `cargo test --workspace` passes.
 
 ## Notes
 
+- **Result:** `unique_prefix()` counts up from `P0000`, backend PR #20.
 - A counter shared by the test binary is enough: the database is emptied before
   each test, and a lock lets only one test use it at a time.
 - Check that no test uses a fixed Prefix the counter can also produce.
