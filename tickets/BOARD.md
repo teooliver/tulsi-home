@@ -16,7 +16,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-020](TUL-020-reset-the-database-on-a-schedule.md) | Reset the database on demand and on a schedule | backend |  |
 | [TUL-059](TUL-059-show-the-tag-in-release-run-titles.md) | Show the tag in release run titles | backend, web |  |
 
-## Backlog (25)
+## Backlog (26)
 
 | Ticket | Title | Repos | Depends on |
 |---|---|---|---|
@@ -45,6 +45,7 @@ change a Ticket's Status and re-run the script.
 | [TUL-047](TUL-047-pick-a-board-when-editing-a-task.md) | Pick a Board when editing a Task | web | TUL-048 |
 | [TUL-049](TUL-049-spike-choose-techniques-to-check-ai-written-code.md) | Spike: choose techniques to check that AI-written code is correct | backend, web |  |
 | [TUL-061](TUL-061-make-the-seed-data-realistic.md) | Make the seed data look like real usage | backend |  |
+| [TUL-062](TUL-062-add-load-testing.md) | Add load testing for the API | backend, observability |  |
 
 ## Done (33)
 
