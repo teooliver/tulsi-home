@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Refuses a commit message that credits Claude, such as a `Co-Authored-By` line:
+# GitHub would list Claude as a contributor. Mentioning Claude is fine.
+# Enable once per clone with `make hooks` (sets core.hooksPath to .githooks).
+set -euo pipefail
+
+# Git's own comments, and the diff that `git commit -v` adds, aren't part of the
+# message.
+credits=$(
+  sed -e '/^# -* >8 -*$/,$d' -e '/^#/d' "$1" |
+    grep -aiE '^[[:space:]]*co-authored-by:.*(claude|anthropic)|^[[:space:]]*claude-session:|^([^ ]+ )?generated (with|by) .*claude' ||
+    true
+)
+
+if [ -n "$credits" ]; then
+  echo "commit-msg: remove the lines that credit Claude:" >&2
+  echo "$credits" >&2
+  exit 1
+fi

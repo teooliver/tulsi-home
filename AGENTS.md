@@ -4,6 +4,14 @@ Home for agent work on Tulsi, a task-management app (Rust API, Foldkit web clien
 observability stack). Run the agent from here. Each repo
 below is its own git repo: commit inside that repo, not here.
 
+## Commits
+
+In every Tulsi repo, never credit an AI tool in a commit or pull request: no
+`Co-Authored-By` line, no "Generated with". A commit-msg hook rejects them for
+Claude; enable it once per clone (`make hooks` here and in the backend,
+`pnpm hooks` in tulsi-web, `git config core.hooksPath .githooks` in
+observability).
+
 ## Shared docs
 
 - `GLOSSARY.md`: Tulsi's domain language. Use its terms in code, docs and

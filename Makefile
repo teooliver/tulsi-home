@@ -5,7 +5,7 @@ SVC := ./scripts/services.sh
 SERVICES := db observability backend web
 
 .DEFAULT_GOAL := help
-.PHONY: help board up down restart status $(foreach s,$(SERVICES),$(s) $(s)-up $(s)-down $(s)-restart $(s)-logs)
+.PHONY: help board hooks up down restart status $(foreach s,$(SERVICES),$(s) $(s)-up $(s)-down $(s)-restart $(s)-logs)
 
 help: ## List the targets
 	@echo "Everything (db -> observability -> backend -> web):"
@@ -19,6 +19,9 @@ help: ## List the targets
 	@echo ""
 	@echo "Tickets:"
 	@echo "  make board                archive finished Tickets, regenerate tickets/BOARD.md"
+	@echo ""
+	@echo "Git:"
+	@echo "  make hooks                enable the git hooks in .githooks (run once per clone)"
 
 up:      ; @$(SVC) up all
 down:    ; @$(SVC) down all
@@ -26,6 +29,9 @@ restart: ; @$(SVC) restart all
 status:  ; @$(SVC) status all
 
 board:   ; @./scripts/board.sh
+
+# The commit-msg hook refuses messages that credit Claude.
+hooks:   ; @git config core.hooksPath .githooks
 
 $(SERVICES): %: %-up
 $(addsuffix -up,$(SERVICES)):      ; @$(SVC) up $(@:-up=)

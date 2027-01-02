@@ -54,6 +54,15 @@ git clone https://github.com/teooliver/tulsi-web-client.git clients/tulsi-web
 git clone https://github.com/teooliver/tulsi-grafana.git observability
 ```
 
+Then turn on each repo's git hooks, which refuse commits that credit Claude (in
+the backend, also unformatted code):
+
+```bash
+for repo in tulsi-home backend/tulsi-rust-backend clients/tulsi-web observability; do
+  git -C "$repo" config core.hooksPath .githooks
+done
+```
+
 ## Running Tulsi locally
 
 From this folder (needs Docker running, plus `cargo` and `pnpm`):
