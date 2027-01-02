@@ -55,9 +55,9 @@ Prevention:
 - [x] Each repo refuses a commit whose message credits Claude, through a
       `commit-msg` hook kept in the repo. Tested with one bad and one good
       message.
-- [ ] CI in tulsi-rust-backend and tulsi-web fails when a pull request has
+- [x] CI in tulsi-rust-backend and tulsi-web fails when a pull request has
       such a commit, for clones where the hook isn't enabled.
-- [ ] The `AGENTS.md` of each repo that has one says not to credit an AI tool
+- [x] The `AGENTS.md` of each repo that has one says not to credit an AI tool
       in commits or pull requests.
 
 ## Notes
@@ -112,7 +112,7 @@ Mentions that don't credit Claude can stay, such as the `CLAUDE.md` file name.
 **Progress (2027-01-02).** The history of all four repos is rewritten and
 pushed, and the 19 pull request descriptions are clean. The backups are in
 `~/Documents/code/tulsi-backup-2027-01-02`. The hook is in all four repos; for
-the backend and the web client it arrives with pull requests #21 and #10,
+the backend and the web client it came with pull requests #21 and #10 (merged),
 together with the `credits` workflow and the `AGENTS.md` rule.
 
 **GitHub still lists Claude** in the Contributors box, although the commits are
