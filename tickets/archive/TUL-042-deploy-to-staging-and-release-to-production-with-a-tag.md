@@ -1,6 +1,6 @@
 # TUL-042: Deploy to staging on merge and release to production with a tag
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend
 - **Created:** 2026-12-22
 - **Depends on:** TUL-043, TUL-050
@@ -57,7 +57,7 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
       - creates a Neon branch `pre-<tag>-<time>` from `production` as a restore point;
       - deploys the tagged commit to Railway production;
       - is gated by a GitHub Environment `production` that needs approval.
-- [ ] **Rollback:** releasing an older tag again (re-running the workflow for
+- [x] **Rollback:** releasing an older tag again (re-running the workflow for
       it, or a `workflow_dispatch` input naming the tag) deploys that commit to
       production. Tried once on purpose with a release that adds a migration.
 - [x] Secrets the workflow needs (a Railway project token, a Neon API key) are
@@ -77,17 +77,12 @@ feature branch ──PR──► main ──auto──► Railway "staging" ─�
   and then `v2027.01.01` were released that day. Migration 022 is in the
   production database, which shows the new server started there. Since
   `v2027.01.01.2` the workflow checks which version answers (TUL-058).
-- **Left:** roll production's API back to `v2026.12.28`, from before migration
-  022, and release the current version again. The rollback tried on 2027-01-01
-  only changed staging, for the reason above. At a quiet moment, in this order,
-  because the current web client needs the current API:
-  1. Web client: release `v2026.12.28`.
-  2. API: release `v2026.12.28`. That tag's run doesn't check the version, so look
-     at `https://api.tulsi.work/version`: it should answer `401`, because that
-     version doesn't have it. Check that Tulsi works.
-  3. API: release `v2027.01.01.2`, or a newer release if there is one. `/version`
-     should answer with its commit.
-  4. Web client: release `v2027.01.01`, or a newer release if there is one.
+- **Rollback tried in production on 2027-01-02.** The API went from
+  `v2027.01.01.2` to `v2026.12.28`, from before migration 022, and back. The older
+  version started on the newer database, `/health` answered `ok`, and Tulsi worked
+  on both versions. The web client was rolled back first and released again last,
+  because the current one needs the current API. An earlier try on 2027-01-01 only
+  changed staging, for the reason above.
 - **Decided on 2026-12-26: deploy from GitHub Actions**, not with Railway's
   GitHub autodeploys, so the rules live in the repo and staging uses the same
   steps production will. A Railway project token works for one environment only,

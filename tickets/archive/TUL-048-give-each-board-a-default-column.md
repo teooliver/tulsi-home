@@ -1,6 +1,6 @@
 # TUL-048: Give each Board a Default Column
 
-- **Status:** In progress
+- **Status:** Done
 - **Repos:** tulsi-rust-backend, tulsi-web
 - **Created:** 2026-12-23
 
@@ -60,9 +60,9 @@ Columns has none.
 
 - **Progress.** Both halves are in production since 2027-01-01, as `v2027.01.01`
   in each repo: tulsi-backend-rust#16 (migration 022) and tulsi-web-client#9.
-  The web client's rollback test is done. Still to do: the API's (TUL-042 says
-  why the first try didn't count). This client can't read Boards from an API without `default_column_id`,
-  so the API goes first and is rolled back last.
+  Both rollback tests are done, the API's on 2027-01-02 (TUL-042). This client
+  can't read Boards from an API without `default_column_id`, so the API goes first
+  and is rolled back last.
 - **Where it is stored.** Decided: a nullable `default_column_id` on `boards`.
   There can then only be one per Board, and changing it is a single write. An
   `is_default` flag on `columns` would need two rows changed together. Always
