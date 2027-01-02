@@ -30,29 +30,29 @@ have to be force-pushed.
 
 Clean up:
 
-- [ ] Each repo has a full backup (`git clone --mirror`) outside the `tulsi`
+- [x] Each repo has a full backup (`git clone --mirror`) outside the `tulsi`
       folder before anything is rewritten.
-- [ ] No commit on any branch or tag, locally or on GitHub, credits Claude.
+- [x] No commit on any branch or tag, locally or on GitHub, credits Claude.
       In a fresh clone of each repo this prints nothing:
       `git log --all -i -E --grep='co-authored-by:.*(claude|anthropic)' --oneline`
-- [ ] Only messages changed: in each repo, the files on `main` and at every
+- [x] Only messages changed: in each repo, the files on `main` and at every
       release tag are identical to the backup's (same `<ref>^{tree}`), and
       authors and dates are the same.
-- [ ] Every release tag still exists and points to a commit on `main`, so a
+- [x] Every release tag still exists and points to a commit on `main`, so a
       rollback still works.
-- [ ] The force-push released nothing to production.
+- [x] The force-push released nothing to production.
 - [ ] After the next release of the API, `/version` shows a commit that exists
       on the new `main`.
-- [ ] No pull request description in any of the repos says "Generated with
+- [x] No pull request description in any of the repos says "Generated with
       Claude Code" or credits Claude in another way. The rest of each
       description is unchanged.
 - [ ] GitHub no longer lists Claude as a contributor on any of the four repos.
 
 Prevention:
 
-- [ ] Claude Code's attribution setting is off for commits and pull requests,
+- [x] Claude Code's attribution setting is off for commits and pull requests,
       and a new commit made by Claude in each repo has no such line.
-- [ ] Each repo refuses a commit whose message credits Claude, through a
+- [x] Each repo refuses a commit whose message credits Claude, through a
       `commit-msg` hook kept in the repo. Tested with one bad and one good
       message.
 - [ ] CI in tulsi-rust-backend and tulsi-web fails when a pull request has
@@ -108,3 +108,18 @@ GitHub still shows the old text in a description's edit history, unless that
 revision is deleted there by hand.
 
 Mentions that don't credit Claude can stay, such as the `CLAUDE.md` file name.
+
+**Progress (2027-01-02).** The history of all four repos is rewritten and
+pushed, and the 19 pull request descriptions are clean. The backups are in
+`~/Documents/code/tulsi-backup-2027-01-02`. The hook is in all four repos; for
+the backend and the web client it arrives with pull requests #21 and #10,
+together with the `credits` workflow and the `AGENTS.md` rule.
+
+**GitHub still lists Claude** in the Contributors box, although the commits are
+clean. It looks like an old list: observability has no pull requests and two
+clean commits, and shows it too. The box loads separately from the page, so
+check it in a browser, or with
+`https://github.com/teooliver/<repo>/contributors_list?current_repository=<repo>&deferred=true`
+(send the header `X-Requested-With: XMLHttpRequest`). If it's still there after
+a day, try in this order: push a normal commit, rename `main` and back (on
+observability first), ask GitHub Support.
